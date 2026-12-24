@@ -236,19 +236,73 @@ function theirMove(m) {
 // Twelve rounds on each side. In overtime the sides swap every round.
 const sideNow = g => { const n = g.us + g.them; return (n < 24 ? n < 12 : n % 2 === 0) ? g.side : flipSide(g.side); };
 const MOMENTUM = 3;
-function playRound(m) {
-  const g = m.maps[m.cur], side = sideNow(g), f = chance(m.t, m.o, { map: g.map, side, plan: m.plans[side], lead: g.lead }), won = Math.random() < f.p;
-  won ? g.us++ : g.them++; g.log.push([won, side]);
+// --- Rounds, kill by kill ---
+// Your players are listed by their place in the five. Theirs appear only by role, so nothing here is about a real team's players.
+const weighed = (list, w) => { let r = Math.random() * list.reduce((n, x) => n + w(x), 0); for (const x of list) if ((r -= w(x)) < 0) return x; return list[list.length - 1]; };
+const mixed = list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+const GUN = [1.35, 1, .85, .95, 1.05];
+const aim = (m, us, i, attr) => us ? (byId[m.five[i]].attributes[attr] / 70) ** 1.8 : GUN[i];
+// One kill. keep is a player who survives for now.
+function kill(m, us, keep) {
+  const now = m.now, from = us ? now.us : now.them, to = us ? now.them : now.us, last = now.kills[now.kills.length - 1];
+  const by = weighed(from, i => aim(m, us, i, last ? 'firepower' : 'entry')), trade = last && last.us !== us ? last.by : -1, on = weighed(to.filter(i => us || i !== keep), i => i === trade ? 4 : 1);
+  to.splice(to.indexOf(on), 1); now.kills.push({ us, by, on, trade: on === trade, n: now.kills.filter(k => k.us === us && k.by === by).length + 1 });
+}
+// Finish the round so that the kills match the result. Most rounds end with one side wiped out, the rest on the spike or the clock.
+function playOut(m, won) {
+  const now = m.now, win = won ? now.us : now.them, lose = won ? now.them : now.us, hero = !!now.clutch, left = Math.random() < .72 ? 0 : Math.min(lose.length, Math.random() < .7 ? 1 : 2);
+  const stay = Math.max(1, hero ? win.length : weighed([1, 2, 3, 4, 5], n => [0, 20, 30, 28, 15, 7][n]));
+  let seq = [...Array(lose.length - left).fill(won), ...Array(Math.max(0, win.length - stay)).fill(!won)];
+  if (hero && !won) seq = [...Array(Math.floor(Math.random() * now.them.length)).fill(true), false];   // the last player falls, perhaps after taking someone with them
+  else { mixed(seq); if (!left) { seq.splice(seq.indexOf(won), 1); seq.push(won); } }
+  seq.forEach(us => kill(m, us)); now.won = won;
+  now.end = !lose.length ? 'wiped' : won === (now.side === 'attack') ? 'spike' : Math.random() < .6 ? 'defused' : 'time';
+}
+// Clutch: your last player against one, two or three. You see what they're doing and make the call.
+// Each call uses one of the player's stats and answers one of the things they can do.
+const CALLS = {
+  duel: { name: 'Take the duel', stat: 'firepower', beats: 'split', note: 'Best when they split up.' },
+  clock: { name: 'Wait them out', stat: 'clutch', beats: 'rush', note: 'Best when they rush.' },
+  fake: { name: 'Fake and move', stat: 'support', beats: 'hold', note: 'Best when they sit and wait.' },
+};
+const TELLS = { split: { now: 'splitting up', was: 'split up' }, rush: { now: 'rushing in', was: 'rushed in' }, hold: { now: 'sitting and waiting', was: 'sat and waited' } };
+const LAST = [0, .52, .38, .22];   // the starting odds against one, two and three
+function clutchChance(m, call) {
+  const { hero, tell } = m.now.clutch, c = CALLS[call];
+  return Math.max(.05, Math.min(.9, LAST[m.now.them.length] + (m.now.f.p - .5) * .6 + (byId[m.five[hero]].attributes[c.stat] - 75) * .006 + (c.beats === tell ? .13 : -.04)));
+}
+// At most one a half, in close games, and always on a tight match point.
+function clutchTime(g) {
+  const n = g.us + g.them, half = Math.min(2, Math.floor(n / 12)), d = Math.abs(g.us - g.them), done = g.clutches ||= [];
+  if (done.includes(half) || !(half === 2 || Math.max(g.us, g.them) >= 12 && d <= 2 || n % 12 >= 3 && d <= 5 && Math.random() < .16)) return false;
+  done.push(half); return true;
+}
+function beginRound(m) {
+  const g = m.maps[m.cur], side = sideNow(g), f = chance(m.t, m.o, { map: g.map, side, plan: m.plans[side], lead: g.lead });
+  m.now = { side, f, us: [0, 1, 2, 3, 4], them: [0, 1, 2, 3, 4], kills: [], shown: 0 };
+  if (!clutchTime(g)) return playOut(m, Math.random() < f.p);
+  const hero = weighed([0, 1, 2, 3, 4], i => aim(m, true, i, 'clutch')), against = weighed([1, 2, 3], n => [0, 45, 42, 13][n]);
+  mixed([...Array(4).fill(false), ...Array(5 - against).fill(true)]).forEach(us => kill(m, us, hero));
+  m.now.clutch = { hero, against, tell: pick(Object.keys(TELLS)) };
+}
+const waiting = m => !!m.now?.clutch && !m.now.clutch.call;
+function callClutch(m, call, auto) { if (!waiting(m) || !CALLS[call]) return false; const p = clutchChance(m, call); Object.assign(m.now.clutch, { call, auto }); playOut(m, Math.random() < p); return true; }
+// Finishes the round being played, or plays a whole one. call answers a clutch; without it the call is random.
+function playRound(m, call = () => pick(Object.keys(CALLS))) {
+  if (!m.now) beginRound(m); if (waiting(m)) callClutch(m, call(m), true);
+  const g = m.maps[m.cur], { side, f, won, kills, clutch } = m.now, tally = m.tally ||= { us: m.five.map(() => ({ k: 0, d: 0, c: 0 })), them: m.five.map(() => ({ k: 0, d: 0 })) };
+  kills.forEach(k => { tally[k.us ? 'us' : 'them'][k.by].k++; tally[k.us ? 'them' : 'us'][k.on].d++; }); if (clutch && won) tally.us[clutch.hero].c++;
+  won ? g.us++ : g.them++; g.log.push([won, side]); m.now = null;
   if (g.us + g.them === 12) g.lead = Math.abs(g.us - g.them) >= MOMENTUM ? Math.sign(g.us - g.them) : 0;
   const over = wonAt(g.us, g.them); if (over) g.us > g.them ? m.us++ : m.them++;
-  return { won, side, f, over, half: !over && g.us + g.them === 12, done: over && Math.max(m.us, m.them) === 2 };
+  return { won, side, f, over, clutch, half: !over && g.us + g.them === 12, done: over && Math.max(m.us, m.them) === 2 };
 }
 // Plays a whole series at once. brain makes your choices; without one they are random.
 const RANDOM = { map: m => pick(mapsLeft(m)), side: () => pick(['attack', 'defense']), plan: (m, side) => pick(plansFor(side)) };
 function autoMatch(S, brain = RANDOM) {
   const m = startSeries(S); let t;
   while (t = turn(m)) t.who === 'them' ? theirMove(m) : t.act === 'side' ? chooseSide(m, brain.side(m, t.map)) : vetoMap(m, brain.map(m, t.act));
-  for (;; m.cur++) { m.plans = { attack: brain.plan(m, 'attack'), defense: brain.plan(m, 'defense') }; let r; do r = playRound(m); while (!r.over); if (r.done) break; }
+  for (;; m.cur++) { m.plans = { attack: brain.plan(m, 'attack'), defense: brain.plan(m, 'defense') }; let r; do r = playRound(m, brain.call); while (!r.over); if (r.done) break; }
   return finishMatch(S, m);
 }
 const wonAt = (a, b) => Math.max(a, b) >= 13 && Math.abs(a - b) >= 2;
@@ -261,13 +315,13 @@ function finishMatch(S, m) {
   const rest = S.event.table.filter(t => t !== me && t !== opp).sort(() => Math.random() - .5);
   for (let k = 0; k < rest.length; k += 2) { const [a, b] = [rest[k], rest[k + 1]], aw = Math.random() < .5 + (a.power - b.power) * .05, d = 2 + Math.floor(Math.random() * 10); add(a, aw, aw ? d : -d); add(b, !aw, aw ? -d : d); }
   const coins = win ? 100 : 50, five = m.five.map(id => byId[id]);   // the five that started, even if you change your squad mid-series
-  const kills = five.map(c => Math.max(4, Math.round((us * 3.4 + them * 2.6) / 5 * (c.attributes.firepower / 78) * (.75 + Math.random() * .5))));
-  const mvp = five[kills.indexOf(Math.max(...kills))];
+  const line = m.tally.us, kills = line.map(p => p.k), worth = line.map(p => p.k + p.c * 3);
+  const mvp = five[worth.indexOf(Math.max(...worth))];
   const report = win && S.day < DAYS;
   S.coins += coins; if (report) S.reports++;
   S.mvps[mvp.id] = (S.mvps[mvp.id] || 0) + 1;
   S.results.push({ day: S.day, event: S.event.name, opp: m.opp, us: m.us, them: m.them, maps: played });
-  const r = { win, coins, report, kills, mvp: mvp.id, five: five.map(c => c.id) }, at = eventAt(S.day);
+  const r = { win, coins, report, kills, line, mvp: mvp.id, five: five.map(c => c.id) }, at = eventAt(S.day);
   if (at.day === EVENTS[at.i].days) {
     const p = place(S.event), bonus = S.day === DAYS ? 0 : p === 1 ? 600 : p === 2 ? 400 : p <= 4 ? 200 : 0;
     S.coins += bonus; S.places.push({ event: S.event.name, i: at.i, place: p });
@@ -307,4 +361,4 @@ function headline(S) {
   if (last.place === 2 && worst.place > 2) return `From ${ord(worst.place)} at ${worst.event} to the Champions final`;
   return titles.length ? `Won ${titles[0].event} and finished ${ord(last.place)} at Champions` : `Fought all the way to ${ord(last.place)} at Champions`;
 }
-if (typeof module !== 'undefined') module.exports = { buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };
+if (typeof module !== 'undefined') module.exports = { CALLS, TELLS, clutchChance, beginRound, callClutch, waiting, buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };
