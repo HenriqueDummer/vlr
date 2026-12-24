@@ -22,7 +22,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - **Full map veto, attack and defense, and map images** in every match.
 - **LOCK//IN, Masters and Champions use the official VCT logos** in halftone, in their original colors (purple Masters, gold Champions). Only black lettering was recolored, to read on a dark page. The stages and cups keep our own drawings, with the stages in red.
 - **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person, and its picture uses the logos' halftone effect.
-- **Focused reports show the official Valorant role icons and VCT region logos** in halftone. Roles are white, or the rarity color when a card glows; regions keep their own colors. Flex uses our own icon.
+- **Focused reports show the official Valorant role icons and VCT region logos** in halftone. Roles are white, or the rarity color when a card glows; regions keep their own colors. Flex and reports on anyone use our own icons.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
 ## Working defaults (Claude's proposals, open to change)

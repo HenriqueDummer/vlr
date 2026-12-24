@@ -3,8 +3,10 @@
 const { chromium } = require(process.argv[2] + '/index.js'), fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '../data/scout'), OUT = path.join(__dirname, '../prototype/scout-art.js');
 const FLEX = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><path fill="#fff" fill-rule="evenodd" d="M200 0a200 200 0 1 0 0 400a200 200 0 1 0 0-400zM200 50L350 200L200 350L50 200zM200 118L118 200L200 282L282 200z"/></svg>';   // our own: Riot has no flex icon
+// Also ours, for a report on anyone: a scope, cut open on four sides.
+const ANYONE = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><mask id="m"><path fill="#fff" d="M0 0h400v400H0z"/><path stroke="#000" stroke-width="44" d="M200 0V400M0 200H400"/><circle cx="200" cy="200" r="112"/></mask><circle cx="200" cy="200" r="200" fill="#fff" mask="url(#m)"/><circle cx="200" cy="200" r="62" fill="#fff"/></svg>';
 const ICONS = {   // file, the square that holds the icon in a picture of several, and how far down the symbol goes before the lettering
-  duelist: ['roles.png', [107, 286, 100, 100]], initiator: ['roles.png', [240, 286, 100, 100]], controller: ['roles.png', [107, 157, 100, 100]], sentinel: ['roles.png', [240, 157, 100, 100]], flex: [null],
+  duelist: ['roles.png', [107, 286, 100, 100]], initiator: ['roles.png', [240, 286, 100, 100]], controller: ['roles.png', [107, 157, 100, 100]], sentinel: ['roles.png', [240, 157, 100, 100]], flex: [FLEX], all: [ANYONE],
   Americas: ['americas.webp', null, .53], EMEA: ['emea.png', null, .5], Pacific: ['pacific.webp', null, .39], China: ['china.png', null, .633],
 };
 
@@ -34,7 +36,7 @@ async function convert([src, crop, end]) {
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(), out = {};
-  for (const [k, [file, crop, end]] of Object.entries(ICONS)) out[k] = await p.evaluate(convert, [file ? `data:image/${path.extname(file).slice(1)};base64,` + fs.readFileSync(path.join(DIR, file), 'base64') : 'data:image/svg+xml,' + encodeURIComponent(FLEX), crop, end]);
+  for (const [k, [file, crop, end]] of Object.entries(ICONS)) out[k] = await p.evaluate(convert, [!file.startsWith('<') ? `data:image/${path.extname(file).slice(1)};base64,` + fs.readFileSync(path.join(DIR, file), 'base64') : 'data:image/svg+xml,' + encodeURIComponent(file), crop, end]);
   await b.close();
   fs.writeFileSync(OUT, `// Built by scripts/build_scout.js. The role icons and region logos belong to Riot Games.\nconst SCOUT_ART = ${JSON.stringify(out, null, 1)};\n`);
   console.log(Object.keys(out).join(', '), Math.round(fs.statSync(OUT).size / 1024) + ' KB');

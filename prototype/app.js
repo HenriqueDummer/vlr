@@ -40,7 +40,7 @@ function duel(t, o, big) {
     <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}</span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
     ${t.n ? `<p class="muted duel-sum">${ahead ? `You lead ${ahead} of 5 stats.` : 'They lead every stat.'} Bright means ahead.</p>` : ''}</section>`;
 }
-const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), starter: (x, y) => x === y || x + y === 8 };
+const BACKS = { starter: (x, y) => x === y || x + y === 8 };
 function backArt(kind) { let on = '', off = ''; for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) BACKS[kind](x, y) ? on += dot(x, y) : off += dot(x, y); return `<svg viewBox="0 0 90 90" aria-hidden="true"><path class="unlit" d="${off}"/><path class="lit" d="${on}"/></svg>`; }
 
 // --- Pieces ---
@@ -68,11 +68,10 @@ function problem() {
   return '';
 }
 const report = () => test || S.report;
-// A focused report shows its role icon or region logo in dots. Roles take the glow color; regions keep their own.
+// A focused report shows its role icon or region logo in dots, and any other a scope. All but the regions take the glow color.
 function focusArt(focus) {
-  if (!focus) return backArt('match');
-  const src = SCOUT_ART[focus][devicePixelRatio >= 1.5 ? 'dots' : 'coarse'];
-  return ROLES.includes(focus) ? `<span class="scout-art role" style="--art:url(${src})"></span>` : `<img class="scout-art" src="${src}" alt="">`;
+  const src = SCOUT_ART[focus || 'all'][devicePixelRatio >= 1.5 ? 'dots' : 'coarse'];
+  return !REGIONS.includes(focus) ? `<span class="scout-art role" style="--art:url(${src})"></span>` : `<img class="scout-art" src="${src}" alt="">`;
 }
 const coins = n => `${num(n)} ${n === 1 ? 'coin' : 'coins'}`;
 // What it takes to sign someone, shown wherever a player is on offer.
