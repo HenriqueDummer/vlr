@@ -40,8 +40,7 @@ function duel(t, o, big) {
     <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}. Counts on ${r.on}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}<small>${r.on}</small></span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
     ${t.n ? `<p class="muted duel-sum">${ahead ? `You lead ${ahead} of 5 stats.` : 'They lead every stat.'} Bright means ahead.</p>` : ''}</section>`;
 }
-const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8, spy: (x, y) => SPY[y][x] === '#' };
-const SPY = ['..#####..', '..#####..', '#########', '.........', '#########', '###...###', '.........', '..#...#..', '###.#.###'];   // a hat, dark glasses and a collar
+const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8 };
 function backArt(kind) { let on = '', off = ''; for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) BACKS[kind](x, y) ? on += dot(x, y) : off += dot(x, y); return `<svg viewBox="0 0 90 90" aria-hidden="true"><path class="unlit" d="${off}"/><path class="lit" d="${on}"/></svg>`; }
 
 // --- Pieces ---
@@ -203,7 +202,7 @@ const likes = o => `They like ${PLANS[o.plans.attack].as} on attack and ${PLANS[
 // The spy: pay to learn how they play, before a map or at halftime.
 function spy() {
   const o = match.o, known = knows(S, o.tag), broke = S.coins < TIP_FEE;
-  return `<section class="panel spy" aria-labelledby="spy-title">${backArt('spy')}<div><h2 class="section" id="spy-title" tabindex="-1">The spy</h2>${known ? `<p>${likes(o)}</p><p class="muted">“You didn’t hear it from me.”</p>`
+  return `<section class="panel spy" aria-labelledby="spy-title"><img class="org-dots" src="${SPY_ART[devicePixelRatio >= 1.5 ? 'dots' : 'coarse']}" alt=""><div><h2 class="section" id="spy-title" tabindex="-1">The spy</h2>${known ? `<p>${likes(o)}</p><p class="muted">“You didn’t hear it from me.”</p>`
     : `<p>“I hear things. For a price, I’ll tell you how they play.”</p><p class="muted">${broke ? `A tip costs ${coins(TIP_FEE)}, and you have ${num(S.coins)}.` : `Covers attack and defense, and stays true all season.`}</p>`}</div>${known ? '' : `<button class="btn" data-act="tip" data-k="tip" type="button"${broke ? ' disabled' : ''}>Buy tip, ${coins(TIP_FEE)}</button>`}</section>`;
 }
 const mapLine = r => r.maps ? `<span class="map-line">${r.maps.map(g => `${g.map} ${g.us}:${g.them}`).join(', ')}</span>` : '';
