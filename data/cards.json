@@ -1,0 +1,3760 @@
+[
+ {
+  "id": "tenz-353",
+  "name": "TenZ",
+  "country": "ca",
+  "team": "Sentinels",
+  "tag": "SEN",
+  "region": "Americas",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "reyna",
+   "jett",
+   "raze"
+  ],
+  "rarity": "legendary",
+  "overall": 93,
+  "salary": 77,
+  "attributes": {
+   "firepower": 99,
+   "entry": 97,
+   "support": 80,
+   "consistency": 99,
+   "clutch": 70
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 9,
+   "vlr_name": "TenZ",
+   "rounds": 201,
+   "rating": 1.35,
+   "acs": 290.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "nats-466",
+  "name": "nAts",
+  "country": "ru",
+  "team": "Gambit Esports",
+  "tag": "GMB",
+  "region": "EMEA",
+  "event": "Masters Berlin 2021",
+  "year": 2021,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "viper",
+   "cypher"
+  ],
+  "rarity": "legendary",
+  "overall": 93,
+  "salary": 77,
+  "attributes": {
+   "firepower": 96,
+   "entry": 85,
+   "support": 86,
+   "consistency": 99,
+   "clutch": 96
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/466",
+   "player_id": 457,
+   "vlr_name": "nAts",
+   "rounds": 306,
+   "rating": 1.26,
+   "acs": 258.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "demon1-1657",
+  "name": "Demon1",
+  "country": "us",
+  "team": "Evil Geniuses",
+  "tag": "EG",
+  "region": "Americas",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "jett",
+   "astra",
+   "chamber"
+  ],
+  "rarity": "legendary",
+  "overall": 93,
+  "salary": 77,
+  "attributes": {
+   "firepower": 97,
+   "entry": 89,
+   "support": 53,
+   "consistency": 86,
+   "clutch": 74
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 26171,
+   "vlr_name": "Demon1",
+   "rounds": 459,
+   "rating": 1.26,
+   "acs": 243.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "leo-1494",
+  "name": "Leo",
+  "country": "se",
+  "team": "FNATIC",
+  "tag": "FNC",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "fade",
+   "skye"
+  ],
+  "rarity": "legendary",
+  "overall": 92,
+  "salary": 75,
+  "attributes": {
+   "firepower": 72,
+   "entry": 54,
+   "support": 92,
+   "consistency": 99,
+   "clutch": 84
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 1380,
+   "vlr_name": "Leo",
+   "rounds": 210,
+   "rating": 1.31,
+   "acs": 203.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "shao-1014",
+  "name": "Shao",
+  "country": "un",
+  "team": "FunPlus Phoenix",
+  "tag": "FPX",
+  "region": "EMEA",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "fade",
+   "sage",
+   "sova"
+  ],
+  "rarity": "legendary",
+  "overall": 92,
+  "salary": 75,
+  "attributes": {
+   "firepower": 83,
+   "entry": 71,
+   "support": 82,
+   "consistency": 97,
+   "clutch": 95
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 384,
+   "vlr_name": "Shao",
+   "rounds": 554,
+   "rating": 1.19,
+   "acs": 217.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "yay-926",
+  "name": "yay",
+  "country": "us",
+  "team": "OpTic Gaming",
+  "tag": "OPTC",
+  "region": "Americas",
+  "event": "Masters Reykjavik 2022",
+  "year": 2022,
+  "placement": 1,
+  "role": "sentinel",
+  "agents": [
+   "chamber",
+   "jett"
+  ],
+  "rarity": "legendary",
+  "overall": 91,
+  "salary": 73,
+  "attributes": {
+   "firepower": 95,
+   "entry": 95,
+   "support": 50,
+   "consistency": 86,
+   "clutch": 61
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/926",
+   "player_id": 881,
+   "vlr_name": "yay",
+   "rounds": 468,
+   "rating": 1.19,
+   "acs": 249.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "aspas-2283",
+  "name": "aspas",
+  "country": "br",
+  "team": "MIBR",
+  "tag": "MIBR",
+  "region": "Americas",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": 5,
+  "role": "duelist",
+  "agents": [
+   "neon",
+   "waylay",
+   "jett"
+  ],
+  "rarity": "legendary",
+  "overall": 91,
+  "salary": 73,
+  "attributes": {
+   "firepower": 99,
+   "entry": 97,
+   "support": 43,
+   "consistency": 99,
+   "clutch": 57
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 8480,
+   "vlr_name": "aspas",
+   "rounds": 330,
+   "rating": 1.33,
+   "acs": 259.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "alfajer-2282",
+  "name": "Alfajer",
+  "country": "tr",
+  "team": "FNATIC",
+  "tag": "FNC",
+  "region": "EMEA",
+  "event": "Masters Toronto 2025",
+  "year": 2025,
+  "placement": 2,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "raze",
+   "cypher"
+  ],
+  "rarity": "legendary",
+  "overall": 91,
+  "salary": 73,
+  "attributes": {
+   "firepower": 99,
+   "entry": 92,
+   "support": 44,
+   "consistency": 85,
+   "clutch": 73
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2282",
+   "player_id": 9810,
+   "vlr_name": "Alfajer",
+   "rounds": 419,
+   "rating": 1.17,
+   "acs": 257.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "pancada-1015",
+  "name": "pANcada",
+  "country": "br",
+  "team": "LOUD",
+  "tag": "LOUD",
+  "region": "Americas",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": 1,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "viper",
+   "brimstone"
+  ],
+  "rarity": "legendary",
+  "overall": 91,
+  "salary": 73,
+  "attributes": {
+   "firepower": 81,
+   "entry": 71,
+   "support": 94,
+   "consistency": 98,
+   "clutch": 80
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 683,
+   "vlr_name": "pANcada",
+   "rounds": 366,
+   "rating": 1.21,
+   "acs": 210.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "zekken-1921",
+  "name": "zekken",
+  "country": "us",
+  "team": "Sentinels",
+  "tag": "SEN",
+  "region": "Americas",
+  "event": "Masters Madrid 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "raze",
+   "jett"
+  ],
+  "rarity": "legendary",
+  "overall": 90,
+  "salary": 71,
+  "attributes": {
+   "firepower": 99,
+   "entry": 99,
+   "support": 52,
+   "consistency": 90,
+   "clutch": 81
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1921",
+   "player_id": 4004,
+   "vlr_name": "zekken",
+   "rounds": 421,
+   "rating": 1.15,
+   "acs": 260.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "smoggy-2097",
+  "name": "Smoggy",
+  "country": "cn",
+  "team": "EDward Gaming",
+  "tag": "EDG",
+  "region": "China",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "clove",
+   "brimstone"
+  ],
+  "rarity": "legendary",
+  "overall": 90,
+  "salary": 71,
+  "attributes": {
+   "firepower": 85,
+   "entry": 55,
+   "support": 89,
+   "consistency": 97,
+   "clutch": 72
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 4742,
+   "vlr_name": "Smoggy",
+   "rounds": 449,
+   "rating": 1.14,
+   "acs": 211.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "t3xture-1999",
+  "name": "t3xture",
+  "country": "kr",
+  "team": "Gen.G",
+  "tag": "GEN",
+  "region": "Pacific",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "jett",
+   "raze"
+  ],
+  "rarity": "epic",
+  "overall": 89,
+  "salary": 69,
+  "attributes": {
+   "firepower": 94,
+   "entry": 98,
+   "support": 42,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 9196,
+   "vlr_name": "t3xture",
+   "rounds": 388,
+   "rating": null,
+   "acs": 238.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "meteor-1999",
+  "name": "Meteor",
+  "country": "kr",
+  "team": "Gen.G",
+  "tag": "GEN",
+  "region": "Pacific",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "yoru",
+   "cypher"
+  ],
+  "rarity": "epic",
+  "overall": 89,
+  "salary": 69,
+  "attributes": {
+   "firepower": 91,
+   "entry": 83,
+   "support": 41,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 13039,
+   "vlr_name": "Meteor",
+   "rounds": 388,
+   "rating": null,
+   "acs": 229.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "f0rsaken-2282",
+  "name": "f0rsakeN",
+  "country": "id",
+  "team": "Paper Rex",
+  "tag": "PRX",
+  "region": "Pacific",
+  "event": "Masters Toronto 2025",
+  "year": 2025,
+  "placement": 1,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "sova",
+   "astra"
+  ],
+  "rarity": "epic",
+  "overall": 88,
+  "salary": 67,
+  "attributes": {
+   "firepower": 84,
+   "entry": 81,
+   "support": 97,
+   "consistency": 92,
+   "clutch": 96
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2282",
+   "player_id": 9801,
+   "vlr_name": "f0rsakeN",
+   "rounds": 387,
+   "rating": 1.12,
+   "acs": 209.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "xross-2760",
+  "name": "Xross",
+  "country": "kr",
+  "team": "Nongshim RedForce",
+  "tag": "NS",
+  "region": "Pacific",
+  "event": "Masters Santiago 2026",
+  "year": 2026,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "fade",
+   "sova"
+  ],
+  "rarity": "epic",
+  "overall": 88,
+  "salary": 67,
+  "attributes": {
+   "firepower": 81,
+   "entry": 64,
+   "support": 85,
+   "consistency": 99,
+   "clutch": 52
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2760",
+   "player_id": 42772,
+   "vlr_name": "Xross",
+   "rounds": 215,
+   "rating": 1.14,
+   "acs": 206.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "spring-2282",
+  "name": "Spring",
+  "country": "tw",
+  "team": "Wolves Esports",
+  "tag": "WOL",
+  "region": "China",
+  "event": "Masters Toronto 2025",
+  "year": 2025,
+  "placement": 3,
+  "role": "controller",
+  "agents": [
+   "viper",
+   "omen",
+   "astra"
+  ],
+  "rarity": "epic",
+  "overall": 88,
+  "salary": 67,
+  "attributes": {
+   "firepower": 96,
+   "entry": 86,
+   "support": 85,
+   "consistency": 92,
+   "clutch": 55
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2282",
+   "player_id": 14125,
+   "vlr_name": "Spring",
+   "rounds": 349,
+   "rating": 1.21,
+   "acs": 244.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "zeek-449",
+  "name": "zeek",
+  "country": "pl",
+  "team": "Acend",
+  "tag": "ACE",
+  "region": "EMEA",
+  "event": "Champions 2021",
+  "year": 2021,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "raze",
+   "kayo",
+   "reyna"
+  ],
+  "rarity": "epic",
+  "overall": 88,
+  "salary": 67,
+  "attributes": {
+   "firepower": 88,
+   "entry": 94,
+   "support": 90,
+   "consistency": 88,
+   "clutch": 75
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/449",
+   "player_id": 562,
+   "vlr_name": "zeek",
+   "rounds": 290,
+   "rating": 1.14,
+   "acs": 224.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "cned-449",
+  "name": "cNed",
+  "country": "tr",
+  "team": "Acend",
+  "tag": "ACE",
+  "region": "EMEA",
+  "event": "Champions 2021",
+  "year": 2021,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "jett",
+   "sage"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 90,
+   "entry": 95,
+   "support": 56,
+   "consistency": 91,
+   "clutch": 62
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/449",
+   "player_id": 573,
+   "vlr_name": "cNed",
+   "rounds": 290,
+   "rating": 1.15,
+   "acs": 226.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "johnqt-1921",
+  "name": "johnqt",
+  "country": "ma",
+  "team": "Sentinels",
+  "tag": "SEN",
+  "region": "Americas",
+  "event": "Masters Madrid 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "cypher",
+   "viper",
+   "killjoy"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 72,
+   "entry": 71,
+   "support": 68,
+   "consistency": 96,
+   "clutch": 83
+  },
+  "trait": "Rock solid",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1921",
+   "player_id": 1265,
+   "vlr_name": "johnqt",
+   "rounds": 421,
+   "rating": 1.12,
+   "acs": 198.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "zmjjkk-2097",
+  "name": "ZmjjKK",
+  "country": "cn",
+  "team": "EDward Gaming",
+  "tag": "EDG",
+  "region": "China",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "neon",
+   "jett",
+   "raze"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 98,
+   "entry": 99,
+   "support": 54,
+   "consistency": 64,
+   "clutch": 80
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 3520,
+   "vlr_name": "ZmjjKK",
+   "rounds": 449,
+   "rating": 1.1,
+   "acs": 251.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "riens-1999",
+  "name": "RieNs",
+  "country": "tr",
+  "team": "Team Heretics",
+  "tag": "TH",
+  "region": "EMEA",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": 2,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "breach",
+   "skye"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 78,
+   "entry": 59,
+   "support": 94,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 10971,
+   "vlr_name": "RieNs",
+   "rounds": 492,
+   "rating": null,
+   "acs": 208.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "mako-1188",
+  "name": "MaKo",
+  "country": "kr",
+  "team": "DRX",
+  "tag": "DRX",
+  "region": "Pacific",
+  "event": "LOCK//IN 2023",
+  "year": 2023,
+  "placement": 3,
+  "role": "controller",
+  "agents": [
+   "viper",
+   "omen",
+   "astra"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 87,
+   "entry": 78,
+   "support": 98,
+   "consistency": 93,
+   "clutch": 68
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1188",
+   "player_id": 4462,
+   "vlr_name": "MaKo",
+   "rounds": 276,
+   "rating": 1.28,
+   "acs": 240.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "ivy-2760",
+  "name": "Ivy",
+  "country": "kr",
+  "team": "Nongshim RedForce",
+  "tag": "NS",
+  "region": "Pacific",
+  "event": "Masters Santiago 2026",
+  "year": 2026,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "viper",
+   "cypher",
+   "killjoy"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 82,
+   "entry": 70,
+   "support": 67,
+   "consistency": 85,
+   "clutch": 98
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2760",
+   "player_id": 31829,
+   "vlr_name": "Ivy",
+   "rounds": 215,
+   "rating": 1.1,
+   "acs": 207.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "chichoo-2281",
+  "name": "CHICHOO",
+  "country": "cn",
+  "team": "EDward Gaming",
+  "tag": "EDG",
+  "region": "China",
+  "event": "Masters Bangkok 2025",
+  "year": 2025,
+  "placement": 3,
+  "role": "flex",
+  "agents": [
+   "vyse",
+   "viper",
+   "cypher"
+  ],
+  "rarity": "epic",
+  "overall": 87,
+  "salary": 65,
+  "attributes": {
+   "firepower": 98,
+   "entry": 67,
+   "support": 69,
+   "consistency": 72,
+   "clutch": 90
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2281",
+   "player_id": 15559,
+   "vlr_name": "CHICHOO",
+   "rounds": 313,
+   "rating": 1.23,
+   "acs": 241.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "saadhak-1015",
+  "name": "saadhak",
+  "country": "ar",
+  "team": "LOUD",
+  "tag": "LOUD",
+  "region": "Americas",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "kayo",
+   "skye",
+   "breach"
+  ],
+  "rarity": "epic",
+  "overall": 86,
+  "salary": 63,
+  "attributes": {
+   "firepower": 76,
+   "entry": 71,
+   "support": 97,
+   "consistency": 83,
+   "clutch": 60
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 727,
+   "vlr_name": "saadhak",
+   "rounds": 366,
+   "rating": 1.05,
+   "acs": 200.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "cryocells-2766",
+  "name": "Cryocells",
+  "country": "us",
+  "team": "100 Thieves",
+  "tag": "100T",
+  "region": "Americas",
+  "event": "Champions 2026",
+  "year": 2026,
+  "placement": 3,
+  "role": "sentinel",
+  "agents": [
+   "chamber",
+   "cypher"
+  ],
+  "rarity": "epic",
+  "overall": 86,
+  "salary": 63,
+  "attributes": {
+   "firepower": 91,
+   "entry": 83,
+   "support": 46,
+   "consistency": 87,
+   "clutch": 80
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2766",
+   "player_id": 4147,
+   "vlr_name": "Cryocells",
+   "rounds": 376,
+   "rating": 1.17,
+   "acs": 221.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "derke-1494",
+  "name": "Derke",
+  "country": "fi",
+  "team": "FNATIC",
+  "tag": "FNC",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "raze"
+  ],
+  "rarity": "epic",
+  "overall": 85,
+  "salary": 61,
+  "attributes": {
+   "firepower": 94,
+   "entry": 99,
+   "support": 54,
+   "consistency": 66,
+   "clutch": 99
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 5022,
+   "vlr_name": "Derke",
+   "rounds": 210,
+   "rating": 1.08,
+   "acs": 243.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "sayonara-2766",
+  "name": "Sayonara",
+  "country": "md",
+  "team": "Team Vitality",
+  "tag": "VIT",
+  "region": "EMEA",
+  "event": "Champions 2026",
+  "year": 2026,
+  "placement": 2,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "fade",
+   "viper"
+  ],
+  "rarity": "epic",
+  "overall": 85,
+  "salary": 61,
+  "attributes": {
+   "firepower": 79,
+   "entry": 73,
+   "support": 73,
+   "consistency": 78,
+   "clutch": 91
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2766",
+   "player_id": 33902,
+   "vlr_name": "Sayonara",
+   "rounds": 466,
+   "rating": 1.1,
+   "acs": 203.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "l1nk-353",
+  "name": "L1NK",
+  "country": "gb",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 4,
+  "role": "controller",
+  "agents": [
+   "brimstone",
+   "omen"
+  ],
+  "rarity": "epic",
+  "overall": 85,
+  "salary": 61,
+  "attributes": {
+   "firepower": 82,
+   "entry": 62,
+   "support": 90,
+   "consistency": 98,
+   "clutch": 75
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 99,
+   "vlr_name": "L1NK",
+   "rounds": 193,
+   "rating": 1.14,
+   "acs": 217.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "scream-353",
+  "name": "ScreaM",
+  "country": "be",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 4,
+  "role": "sentinel",
+  "agents": [
+   "sage",
+   "phoenix"
+  ],
+  "rarity": "epic",
+  "overall": 85,
+  "salary": 61,
+  "attributes": {
+   "firepower": 98,
+   "entry": 86,
+   "support": 86,
+   "consistency": 86,
+   "clutch": 55
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 92,
+   "vlr_name": "ScreaM",
+   "rounds": 193,
+   "rating": 1.22,
+   "acs": 262.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "less-1657",
+  "name": "Less",
+  "country": "br",
+  "team": "LOUD",
+  "tag": "LOUD",
+  "region": "Americas",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": 3,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "viper"
+  ],
+  "rarity": "epic",
+  "overall": 85,
+  "salary": 61,
+  "attributes": {
+   "firepower": 88,
+   "entry": 78,
+   "support": 58,
+   "consistency": 86,
+   "clutch": 84
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 8447,
+   "vlr_name": "Less",
+   "rounds": 515,
+   "rating": 1.14,
+   "acs": 223.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "aspas-1015",
+  "name": "aspas",
+  "country": "br",
+  "team": "LOUD",
+  "tag": "LOUD",
+  "region": "Americas",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": 1,
+  "role": "duelist",
+  "agents": [
+   "raze",
+   "jett",
+   "chamber"
+  ],
+  "rarity": "rare",
+  "overall": 83,
+  "salary": 53,
+  "attributes": {
+   "firepower": 83,
+   "entry": 89,
+   "support": 55,
+   "consistency": 69,
+   "clutch": 56
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 8480,
+   "vlr_name": "aspas",
+   "rounds": 366,
+   "rating": 0.99,
+   "acs": 214.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "boaster-1494",
+  "name": "Boaster",
+  "country": "gb",
+  "team": "FNATIC",
+  "tag": "FNC",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": 1,
+  "role": "controller",
+  "agents": [
+   "brimstone",
+   "astra",
+   "omen"
+  ],
+  "rarity": "rare",
+  "overall": 83,
+  "salary": 53,
+  "attributes": {
+   "firepower": 53,
+   "entry": 71,
+   "support": 96,
+   "consistency": 96,
+   "clutch": 54
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 438,
+   "vlr_name": "Boaster",
+   "rounds": 210,
+   "rating": 1.0,
+   "acs": 170.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "stax-2281",
+  "name": "stax",
+  "country": "kr",
+  "team": "T1",
+  "tag": "T1",
+  "region": "Pacific",
+  "event": "Masters Bangkok 2025",
+  "year": 2025,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "fade",
+   "kayo"
+  ],
+  "rarity": "rare",
+  "overall": 83,
+  "salary": 53,
+  "attributes": {
+   "firepower": 57,
+   "entry": 44,
+   "support": 80,
+   "consistency": 85,
+   "clutch": 80
+  },
+  "trait": "Rock solid",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2281",
+   "player_id": 485,
+   "vlr_name": "stax",
+   "rounds": 453,
+   "rating": 1.01,
+   "acs": 173.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "s1mon-2097",
+  "name": "S1Mon",
+  "country": "tw",
+  "team": "EDward Gaming",
+  "tag": "EDG",
+  "region": "China",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 1,
+  "role": "initiator",
+  "agents": [
+   "kayo",
+   "breach",
+   "fade"
+  ],
+  "rarity": "rare",
+  "overall": 83,
+  "salary": 53,
+  "attributes": {
+   "firepower": 47,
+   "entry": 55,
+   "support": 98,
+   "consistency": 97,
+   "clutch": 91
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 13768,
+   "vlr_name": "S1Mon",
+   "rounds": 449,
+   "rating": 0.99,
+   "acs": 164.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "patmen-2766",
+  "name": "PatMen",
+  "country": "ph",
+  "team": "Global Esports",
+  "tag": "GE",
+  "region": "Pacific",
+  "event": "Champions 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "omen",
+   "chamber",
+   "skye"
+  ],
+  "rarity": "rare",
+  "overall": 83,
+  "salary": 53,
+  "attributes": {
+   "firepower": 96,
+   "entry": 73,
+   "support": 81,
+   "consistency": 99,
+   "clutch": 91
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2766",
+   "player_id": 13744,
+   "vlr_name": "PatMen",
+   "rounds": 149,
+   "rating": 1.17,
+   "acs": 234.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "keznit-449",
+  "name": "keznit",
+  "country": "cl",
+  "team": "KRÜ Esports",
+  "tag": "KRÜ",
+  "region": "Americas",
+  "event": "Champions 2021",
+  "year": 2021,
+  "placement": 3,
+  "role": "duelist",
+  "agents": [
+   "reyna",
+   "raze",
+   "breach"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 95,
+   "entry": 87,
+   "support": 58,
+   "consistency": 68,
+   "clutch": 89
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/449",
+   "player_id": 2462,
+   "vlr_name": "keznit",
+   "rounds": 317,
+   "rating": 1.09,
+   "acs": 246.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "jinggg-1657",
+  "name": "Jinggg",
+  "country": "sg",
+  "team": "Paper Rex",
+  "tag": "PRX",
+  "region": "Pacific",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": 2,
+  "role": "duelist",
+  "agents": [
+   "raze",
+   "phoenix"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 96,
+   "entry": 91,
+   "support": 65,
+   "consistency": 78,
+   "clutch": 55
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 7378,
+   "vlr_name": "Jinggg",
+   "rounds": 358,
+   "rating": 1.0,
+   "acs": 238.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "something-1657",
+  "name": "something",
+  "country": "ru",
+  "team": "Paper Rex",
+  "tag": "PRX",
+  "region": "Pacific",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": 2,
+  "role": "duelist",
+  "agents": [
+   "jett",
+   "reyna",
+   "breach"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 84,
+   "entry": 93,
+   "support": 59,
+   "consistency": 78,
+   "clutch": 68
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 17086,
+   "vlr_name": "something",
+   "rounds": 358,
+   "rating": 1.07,
+   "acs": 212.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "kamo-2766",
+  "name": "kamo",
+  "country": "pl",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Champions 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "raze",
+   "phoenix",
+   "waylay"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 99,
+   "entry": 98,
+   "support": 56,
+   "consistency": 78,
+   "clutch": 68
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2766",
+   "player_id": 14681,
+   "vlr_name": "kamo",
+   "rounds": 159,
+   "rating": 1.13,
+   "acs": 245.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "vo0kashu-2765",
+  "name": "vo0kashu",
+  "country": "ru",
+  "team": "Dragon Ranger Gaming",
+  "tag": "DRG",
+  "region": "China",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "cypher",
+   "viper",
+   "vyse"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 97,
+   "entry": 76,
+   "support": 85,
+   "consistency": 98,
+   "clutch": 52
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 3741,
+   "vlr_name": "vo0kashu",
+   "rounds": 97,
+   "rating": 1.21,
+   "acs": 245.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "shyy-1188",
+  "name": "Shyy",
+  "country": "cl",
+  "team": "LEVIATÁN",
+  "tag": "LEV",
+  "region": "Americas",
+  "event": "LOCK//IN 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "killjoy"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 86,
+   "entry": 85,
+   "support": 58,
+   "consistency": 89,
+   "clutch": 69
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1188",
+   "player_id": 24007,
+   "vlr_name": "Shyy",
+   "rounds": 125,
+   "rating": 1.26,
+   "acs": 239.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "nivera-449",
+  "name": "Nivera",
+  "country": "be",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Champions 2021",
+  "year": 2021,
+  "placement": 3,
+  "role": "flex",
+  "agents": [
+   "viper",
+   "killjoy",
+   "sova"
+  ],
+  "rarity": "rare",
+  "overall": 82,
+  "salary": 49,
+  "attributes": {
+   "firepower": 76,
+   "entry": 47,
+   "support": 67,
+   "consistency": 83,
+   "clutch": 84
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/449",
+   "player_id": 14669,
+   "vlr_name": "Nivera",
+   "rounds": 187,
+   "rating": 1.11,
+   "acs": 199.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "laz-926",
+  "name": "Laz",
+  "country": "jp",
+  "team": "ZETA DIVISION",
+  "tag": "ZETA",
+  "region": "Pacific",
+  "event": "Masters Reykjavik 2022",
+  "year": 2022,
+  "placement": 3,
+  "role": "flex",
+  "agents": [
+   "chamber",
+   "viper",
+   "killjoy"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 81,
+   "entry": 94,
+   "support": 58,
+   "consistency": 78,
+   "clutch": 74
+  },
+  "trait": "Entry",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/926",
+   "player_id": 999,
+   "vlr_name": "Laz",
+   "rounds": 431,
+   "rating": 1.02,
+   "acs": 215.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "ethan-2283",
+  "name": "Ethan",
+  "country": "us",
+  "team": "NRG",
+  "tag": "NRG",
+  "region": "Americas",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": 1,
+  "role": "flex",
+  "agents": [
+   "omen",
+   "kayo",
+   "fade"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 62,
+   "entry": 64,
+   "support": 96,
+   "consistency": 82,
+   "clutch": 87
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 11225,
+   "vlr_name": "Ethan",
+   "rounds": 377,
+   "rating": 0.98,
+   "acs": 178.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "rb-2760",
+  "name": "Rb",
+  "country": "kr",
+  "team": "Nongshim RedForce",
+  "tag": "NS",
+  "region": "Pacific",
+  "event": "Masters Santiago 2026",
+  "year": 2026,
+  "placement": 1,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "brimstone"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 48,
+   "entry": 64,
+   "support": 98,
+   "consistency": 94,
+   "clutch": 68
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2760",
+   "player_id": 488,
+   "vlr_name": "Rb",
+   "rounds": 215,
+   "rating": 0.95,
+   "acs": 165.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "whzy-2282",
+  "name": "whzy",
+  "country": "cn",
+  "team": "Bilibili Gaming",
+  "tag": "BLG",
+  "region": "China",
+  "event": "Masters Toronto 2025",
+  "year": 2025,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "neon",
+   "jett",
+   "raze"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 97,
+   "entry": 96,
+   "support": 50,
+   "consistency": 61,
+   "clutch": 77
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2282",
+   "player_id": 4885,
+   "vlr_name": "whzy",
+   "rounds": 179,
+   "rating": 1.13,
+   "acs": 253.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "jamppi-926",
+  "name": "Jamppi",
+  "country": "fi",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Masters Reykjavik 2022",
+  "year": 2022,
+  "placement": 7,
+  "role": "initiator",
+  "agents": [
+   "breach",
+   "jett",
+   "sova"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 90,
+   "entry": 89,
+   "support": 51,
+   "consistency": 75,
+   "clutch": 74
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/926",
+   "player_id": 9780,
+   "vlr_name": "Jamppi",
+   "rounds": 243,
+   "rating": 1.1,
+   "acs": 236.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "peri-353",
+  "name": "peri",
+  "country": "kr",
+  "team": "NUTURN",
+  "tag": "NU",
+  "region": "Pacific",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 3,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "astra"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 70,
+   "entry": 68,
+   "support": 55,
+   "consistency": 73,
+   "clutch": 70
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 4560,
+   "vlr_name": "peri",
+   "rounds": 222,
+   "rating": 1.0,
+   "acs": 190.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "free1ng-2281",
+  "name": "free1ng",
+  "country": "kr",
+  "team": "DRX",
+  "tag": "DRX",
+  "region": "Pacific",
+  "event": "Masters Bangkok 2025",
+  "year": 2025,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "tejo"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 90,
+   "entry": 85,
+   "support": 67,
+   "consistency": 96,
+   "clutch": 53
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2281",
+   "player_id": 1916,
+   "vlr_name": "free1ng",
+   "rounds": 149,
+   "rating": 1.1,
+   "acs": 225.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "profek-2765",
+  "name": "PROFEK",
+  "country": "pl",
+  "team": "Team Vitality",
+  "tag": "VIT",
+  "region": "EMEA",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": 4,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "harbor",
+   "brimstone"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 69,
+   "entry": 69,
+   "support": 98,
+   "consistency": 77,
+   "clutch": 70
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 5554,
+   "vlr_name": "PROFEK",
+   "rounds": 260,
+   "rating": 1.06,
+   "acs": 185.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "primmie-2097",
+  "name": "primmie",
+  "country": "th",
+  "team": "TALON",
+  "tag": "TLN",
+  "region": "Pacific",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "yoru",
+   "sage",
+   "clove"
+  ],
+  "rarity": "rare",
+  "overall": 81,
+  "salary": 46,
+  "attributes": {
+   "firepower": 95,
+   "entry": 69,
+   "support": 67,
+   "consistency": 90,
+   "clutch": 63
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 25255,
+   "vlr_name": "primmie",
+   "rounds": 85,
+   "rating": 1.22,
+   "acs": 244.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "kai-2097",
+  "name": "Kai",
+  "country": "cn",
+  "team": "Trace Esports",
+  "tag": "TE",
+  "region": "China",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 7,
+  "role": "sentinel",
+  "agents": [
+   "cypher",
+   "jett",
+   "killjoy"
+  ],
+  "rarity": "rare",
+  "overall": 80,
+  "salary": 42,
+  "attributes": {
+   "firepower": 88,
+   "entry": 91,
+   "support": 46,
+   "consistency": 70,
+   "clutch": 47
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 37494,
+   "vlr_name": "Kai",
+   "rounds": 208,
+   "rating": 1.1,
+   "acs": 216.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "verno-2283",
+  "name": "Verno",
+  "country": "us",
+  "team": "MIBR",
+  "tag": "MIBR",
+  "region": "Americas",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": 5,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "fade"
+  ],
+  "rarity": "rare",
+  "overall": 80,
+  "salary": 42,
+  "attributes": {
+   "firepower": 76,
+   "entry": 76,
+   "support": 84,
+   "consistency": 95,
+   "clutch": 87
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 21668,
+   "vlr_name": "Verno",
+   "rounds": 330,
+   "rating": 1.05,
+   "acs": 195.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "hoody-1657",
+  "name": "hoody",
+  "country": "fi",
+  "team": "Giants Gaming",
+  "tag": "GIA",
+  "region": "EMEA",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "viper",
+   "kayo"
+  ],
+  "rarity": "rare",
+  "overall": 80,
+  "salary": 42,
+  "attributes": {
+   "firepower": 77,
+   "entry": 78,
+   "support": 94,
+   "consistency": 86,
+   "clutch": 68
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 2690,
+   "vlr_name": "hoody",
+   "rounds": 161,
+   "rating": 1.08,
+   "acs": 206.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "klaus-353",
+  "name": "Klaus",
+  "country": "ar",
+  "team": "KRÜ Esports",
+  "tag": "KRÜ",
+  "region": "Americas",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 7,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "skye"
+  ],
+  "rarity": "rare",
+  "overall": 80,
+  "salary": 42,
+  "attributes": {
+   "firepower": 93,
+   "entry": 90,
+   "support": 66,
+   "consistency": 92,
+   "clutch": 53
+  },
+  "trait": "Star power",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 2610,
+   "vlr_name": "Klaus",
+   "rounds": 109,
+   "rating": 1.14,
+   "acs": 238.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "zellsis-353",
+  "name": "Zellsis",
+  "country": "us",
+  "team": "Version1",
+  "tag": "V1",
+  "region": "Americas",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 5,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "phoenix"
+  ],
+  "rarity": "rare",
+  "overall": 79,
+  "salary": 40,
+  "attributes": {
+   "firepower": 85,
+   "entry": 74,
+   "support": 77,
+   "consistency": 81,
+   "clutch": 81
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 729,
+   "vlr_name": "Zellsis",
+   "rounds": 233,
+   "rating": 1.09,
+   "acs": 224.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "nicc-2765",
+  "name": "Nicc",
+  "country": "tw",
+  "team": "Dragon Ranger Gaming",
+  "tag": "DRG",
+  "region": "China",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "skye",
+   "fade",
+   "sova"
+  ],
+  "rarity": "rare",
+  "overall": 78,
+  "salary": 37,
+  "attributes": {
+   "firepower": 72,
+   "entry": 45,
+   "support": 70,
+   "consistency": 71,
+   "clutch": 99
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 11524,
+   "vlr_name": "Nicc",
+   "rounds": 97,
+   "rating": 1.08,
+   "acs": 191.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "sscary-1014",
+  "name": "sScary",
+  "country": "th",
+  "team": "XERXIA",
+  "tag": "XIA",
+  "region": "Pacific",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "astra",
+   "viper",
+   "omen"
+  ],
+  "rarity": "rare",
+  "overall": 78,
+  "salary": 37,
+  "attributes": {
+   "firepower": 73,
+   "entry": 71,
+   "support": 92,
+   "consistency": 67,
+   "clutch": 95
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 4382,
+   "vlr_name": "sScary",
+   "rounds": 142,
+   "rating": 1.05,
+   "acs": 199.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "benjyfishy-1921",
+  "name": "benjyfishy",
+  "country": "gb",
+  "team": "Team Heretics",
+  "tag": "TH",
+  "region": "EMEA",
+  "event": "Masters Madrid 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "cypher",
+   "killjoy",
+   "viper"
+  ],
+  "rarity": "rare",
+  "overall": 78,
+  "salary": 37,
+  "attributes": {
+   "firepower": 78,
+   "entry": 78,
+   "support": 58,
+   "consistency": 75,
+   "clutch": 71
+  },
+  "trait": "Star power",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1921",
+   "player_id": 29873,
+   "vlr_name": "benjyfishy",
+   "rounds": 130,
+   "rating": 1.06,
+   "acs": 214.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "dep-926",
+  "name": "Dep",
+  "country": "jp",
+  "team": "ZETA DIVISION",
+  "tag": "ZETA",
+  "region": "Pacific",
+  "event": "Masters Reykjavik 2022",
+  "year": 2022,
+  "placement": 3,
+  "role": "flex",
+  "agents": [
+   "jett",
+   "sage",
+   "viper"
+  ],
+  "rarity": "rare",
+  "overall": 77,
+  "salary": 34,
+  "attributes": {
+   "firepower": 69,
+   "entry": 76,
+   "support": 67,
+   "consistency": 55,
+   "clutch": 55
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/926",
+   "player_id": 424,
+   "vlr_name": "Dep",
+   "rounds": 431,
+   "rating": 0.93,
+   "acs": 197.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "jemkin-2283",
+  "name": "Jemkin",
+  "country": "ru",
+  "team": "Rex Regum Qeon",
+  "tag": "RRQ",
+  "region": "Pacific",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "jett",
+   "yoru",
+   "waylay"
+  ],
+  "rarity": "common",
+  "overall": 75,
+  "salary": 30,
+  "attributes": {
+   "firepower": 87,
+   "entry": 94,
+   "support": 43,
+   "consistency": 44,
+   "clutch": 57
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 24895,
+   "vlr_name": "Jemkin",
+   "rounds": 137,
+   "rating": 0.97,
+   "acs": 213.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "adverso-1014",
+  "name": "adverso",
+  "country": "cl",
+  "team": "LEVIATÁN",
+  "tag": "LEV",
+  "region": "Americas",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": 5,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "breach",
+   "viper"
+  ],
+  "rarity": "common",
+  "overall": 75,
+  "salary": 30,
+  "attributes": {
+   "firepower": 77,
+   "entry": 82,
+   "support": 71,
+   "consistency": 64,
+   "clutch": 58
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 3826,
+   "vlr_name": "adverso",
+   "rounds": 222,
+   "rating": 0.96,
+   "acs": 207.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "haodong-1657",
+  "name": "Haodong",
+  "country": "cn",
+  "team": "EDward Gaming",
+  "tag": "EDG",
+  "region": "China",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": 5,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "brimstone",
+   "astra"
+  ],
+  "rarity": "common",
+  "overall": 75,
+  "salary": 30,
+  "attributes": {
+   "firepower": 54,
+   "entry": 55,
+   "support": 95,
+   "consistency": 90,
+   "clutch": 84
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 4720,
+   "vlr_name": "Haodong",
+   "rounds": 358,
+   "rating": 0.89,
+   "acs": 170.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "neth-353",
+  "name": "neth",
+  "country": "jp",
+  "team": "Crazy Raccoon",
+  "tag": "CR",
+  "region": "Pacific",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 9,
+  "role": "sentinel",
+  "agents": [
+   "killjoy"
+  ],
+  "rarity": "common",
+  "overall": 75,
+  "salary": 30,
+  "attributes": {
+   "firepower": 72,
+   "entry": 60,
+   "support": 49,
+   "consistency": 53,
+   "clutch": 78
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 1970,
+   "vlr_name": "neth",
+   "rounds": 87,
+   "rating": 1.02,
+   "acs": 196.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "atakaptan-1494",
+  "name": "AtaKaptan",
+  "country": "tr",
+  "team": "FUT Esports",
+  "tag": "FUT",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "breach",
+   "viper",
+   "brimstone"
+  ],
+  "rarity": "common",
+  "overall": 75,
+  "salary": 30,
+  "attributes": {
+   "firepower": 62,
+   "entry": 64,
+   "support": 93,
+   "consistency": 71,
+   "clutch": 75
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 6510,
+   "vlr_name": "AtaKaptan",
+   "rounds": 162,
+   "rating": 1.02,
+   "acs": 185.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "fns-1015",
+  "name": "FNS",
+  "country": "ca",
+  "team": "OpTic Gaming",
+  "tag": "OPTC",
+  "region": "Americas",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": 2,
+  "role": "flex",
+  "agents": [
+   "viper",
+   "killjoy",
+   "breach"
+  ],
+  "rarity": "common",
+  "overall": 74,
+  "salary": 28,
+  "attributes": {
+   "firepower": 44,
+   "entry": 44,
+   "support": 85,
+   "consistency": 69,
+   "clutch": 56
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 817,
+   "vlr_name": "FiNESSE",
+   "rounds": 492,
+   "rating": 0.85,
+   "acs": 162.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "spiritz1-2765",
+  "name": "SpiritZ1",
+  "country": "tw",
+  "team": "Dragon Ranger Gaming",
+  "tag": "DRG",
+  "region": "China",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "waylay",
+   "jett"
+  ],
+  "rarity": "common",
+  "overall": 73,
+  "salary": 26,
+  "attributes": {
+   "firepower": 77,
+   "entry": 85,
+   "support": 45,
+   "consistency": 45,
+   "clutch": 70
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 31753,
+   "vlr_name": "SpiritZ1",
+   "rounds": 97,
+   "rating": 0.84,
+   "acs": 197.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "mrfalin-2097",
+  "name": "MrFaliN",
+  "country": "tr",
+  "team": "FUT Esports",
+  "tag": "FUT",
+  "region": "EMEA",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "gekko",
+   "omen",
+   "breach"
+  ],
+  "rarity": "common",
+  "overall": 73,
+  "salary": 26,
+  "attributes": {
+   "firepower": 52,
+   "entry": 55,
+   "support": 85,
+   "consistency": 70,
+   "clutch": 63
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 8044,
+   "vlr_name": "MrFaliN",
+   "rounds": 88,
+   "rating": 0.78,
+   "acs": 173.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "mindfreak-1015",
+  "name": "mindfreak",
+  "country": "id",
+  "team": "Paper Rex",
+  "tag": "PRX",
+  "region": "Pacific",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "astra",
+   "viper",
+   "brimstone"
+  ],
+  "rarity": "common",
+  "overall": 73,
+  "salary": 26,
+  "attributes": {
+   "firepower": 47,
+   "entry": 55,
+   "support": 74,
+   "consistency": 69,
+   "clutch": 77
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 9800,
+   "vlr_name": "mindfreak",
+   "rounds": 174,
+   "rating": 0.92,
+   "acs": 164.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "tex-2097",
+  "name": "tex",
+  "country": "de",
+  "team": "LEVIATÁN",
+  "tag": "LEV",
+  "region": "Americas",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 3,
+  "role": "sentinel",
+  "agents": [
+   "cypher",
+   "killjoy",
+   "gekko"
+  ],
+  "rarity": "common",
+  "overall": 73,
+  "salary": 26,
+  "attributes": {
+   "firepower": 75,
+   "entry": 84,
+   "support": 51,
+   "consistency": 51,
+   "clutch": 76
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 1818,
+   "vlr_name": "tex",
+   "rounds": 407,
+   "rating": 0.88,
+   "acs": 196.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "flickless-2283",
+  "name": "Flickless",
+  "country": "be",
+  "team": "GIANTX",
+  "tag": "GX",
+  "region": "EMEA",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": 7,
+  "role": "flex",
+  "agents": [
+   "viper",
+   "breach",
+   "kayo"
+  ],
+  "rarity": "common",
+  "overall": 73,
+  "salary": 26,
+  "attributes": {
+   "firepower": 58,
+   "entry": 59,
+   "support": 98,
+   "consistency": 90,
+   "clutch": 60
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 6959,
+   "vlr_name": "Flickless",
+   "rounds": 261,
+   "rating": 0.92,
+   "acs": 173.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "xffero-2283",
+  "name": "xffero",
+  "country": "id",
+  "team": "Rex Regum Qeon",
+  "tag": "RRQ",
+  "region": "Pacific",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "cypher",
+   "viper"
+  ],
+  "rarity": "common",
+  "overall": 72,
+  "salary": 24,
+  "attributes": {
+   "firepower": 56,
+   "entry": 83,
+   "support": 57,
+   "consistency": 52,
+   "clutch": 57
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 4871,
+   "vlr_name": "xffero",
+   "rounds": 137,
+   "rating": 0.85,
+   "acs": 172.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "stellar-1188",
+  "name": "stellar",
+  "country": "us",
+  "team": "100 Thieves",
+  "tag": "100T",
+  "region": "Americas",
+  "event": "LOCK//IN 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "cypher"
+  ],
+  "rarity": "common",
+  "overall": 72,
+  "salary": 24,
+  "attributes": {
+   "firepower": 51,
+   "entry": 53,
+   "support": 63,
+   "consistency": 53,
+   "clutch": 65
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1188",
+   "player_id": 733,
+   "vlr_name": "stellar",
+   "rounds": 175,
+   "rating": 1.01,
+   "acs": 196.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "mojj-1494",
+  "name": "MOJJ",
+  "country": "tr",
+  "team": "FUT Esports",
+  "tag": "FUT",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "killjoy",
+   "cypher",
+   "viper"
+  ],
+  "rarity": "common",
+  "overall": 72,
+  "salary": 24,
+  "attributes": {
+   "firepower": 61,
+   "entry": 60,
+   "support": 50,
+   "consistency": 59,
+   "clutch": 62
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 3604,
+   "vlr_name": "MOJJ",
+   "rounds": 162,
+   "rating": 0.93,
+   "acs": 184.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "alym-2760",
+  "name": "alym",
+  "country": "kg",
+  "team": "FURIA",
+  "tag": "FUR",
+  "region": "Americas",
+  "event": "Masters Santiago 2026",
+  "year": 2026,
+  "placement": 7,
+  "role": "duelist",
+  "agents": [
+   "neon",
+   "waylay"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 59,
+   "entry": 95,
+   "support": 63,
+   "consistency": 43,
+   "clutch": 47
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2760",
+   "player_id": 48025,
+   "vlr_name": "alym",
+   "rounds": 126,
+   "rating": 0.76,
+   "acs": 181.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "shiba-466",
+  "name": "shiba",
+  "country": "sg",
+  "team": "Paper Rex",
+  "tag": "PRX",
+  "region": "Pacific",
+  "event": "Masters Berlin 2021",
+  "year": 2021,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "sage"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 42,
+   "entry": 48,
+   "support": 81,
+   "consistency": 58,
+   "clutch": 75
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/466",
+   "player_id": 10703,
+   "vlr_name": "shiba",
+   "rounds": 110,
+   "rating": 0.76,
+   "acs": 138.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "berlin-1657",
+  "name": "BerLIN",
+  "country": "tw",
+  "team": "FunPlus Phoenix",
+  "tag": "FPX",
+  "region": "China",
+  "event": "Champions 2023",
+  "year": 2023,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "harbor",
+   "raze"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 47,
+   "entry": 86,
+   "support": 83,
+   "consistency": 52,
+   "clutch": 50
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1657",
+   "player_id": 7857,
+   "vlr_name": "BerLIN",
+   "rounds": 85,
+   "rating": 0.68,
+   "acs": 155.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "nagz-1014",
+  "name": "NagZ",
+  "country": "cl",
+  "team": "KRÜ Esports",
+  "tag": "KRÜ",
+  "region": "Americas",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "chamber"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 58,
+   "entry": 82,
+   "support": 41,
+   "consistency": 64,
+   "clutch": 56
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 1294,
+   "vlr_name": "NagZ",
+   "rounds": 182,
+   "rating": 0.91,
+   "acs": 179.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "jitboys-2765",
+  "name": "JitBoyS",
+  "country": "th",
+  "team": "FULL SENSE",
+  "tag": "FS",
+  "region": "Pacific",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "neon",
+   "sage",
+   "phoenix"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 46,
+   "entry": 69,
+   "support": 89,
+   "consistency": 52,
+   "clutch": 52
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 13788,
+   "vlr_name": "JitBoyS",
+   "rounds": 100,
+   "rating": 0.71,
+   "acs": 160.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "efina-466",
+  "name": "Efina",
+  "country": "kr",
+  "team": "F4Q",
+  "tag": "F4Q",
+  "region": "Pacific",
+  "event": "Masters Berlin 2021",
+  "year": 2021,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "killjoy"
+  ],
+  "rarity": "common",
+  "overall": 71,
+  "salary": 22,
+  "attributes": {
+   "firepower": 48,
+   "entry": 58,
+   "support": 46,
+   "consistency": 51,
+   "clutch": 95
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/466",
+   "player_id": 985,
+   "vlr_name": "Efina",
+   "rounds": 190,
+   "rating": 0.75,
+   "acs": 155.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "wo0t-2765",
+  "name": "Wo0t",
+  "country": "tr",
+  "team": "Team Heretics",
+  "tag": "TH",
+  "region": "EMEA",
+  "event": "Masters London 2026",
+  "year": 2026,
+  "placement": 7,
+  "role": "duelist",
+  "agents": [
+   "raze",
+   "chamber",
+   "jett"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 48,
+   "entry": 69,
+   "support": 41,
+   "consistency": 41,
+   "clutch": 52
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2765",
+   "player_id": 21328,
+   "vlr_name": "Wo0t",
+   "rounds": 98,
+   "rating": 0.67,
+   "acs": 163.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "mazin-1015",
+  "name": "mazin",
+  "country": "br",
+  "team": "FURIA",
+  "tag": "FUR",
+  "region": "Americas",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "kayo",
+   "breach",
+   "jett"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 42,
+   "entry": 49,
+   "support": 88,
+   "consistency": 43,
+   "clutch": 56
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 8872,
+   "vlr_name": "mazin",
+   "rounds": 113,
+   "rating": 0.7,
+   "acs": 159.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "redgar-1494",
+  "name": "Redgar",
+  "country": "ru",
+  "team": "Team Liquid",
+  "tag": "TL",
+  "region": "EMEA",
+  "event": "Masters Tokyo 2023",
+  "year": 2023,
+  "placement": 5,
+  "role": "controller",
+  "agents": [
+   "omen"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 42,
+   "entry": 71,
+   "support": 88,
+   "consistency": 59,
+   "clutch": 63
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1494",
+   "player_id": 1427,
+   "vlr_name": "Redgar",
+   "rounds": 169,
+   "rating": 0.76,
+   "acs": 140.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "jhow-449",
+  "name": "JhoW",
+  "country": "br",
+  "team": "Team Vikings",
+  "tag": "VKS",
+  "region": "Americas",
+  "event": "Champions 2021",
+  "year": 2021,
+  "placement": null,
+  "role": "sentinel",
+  "agents": [
+   "sage",
+   "viper",
+   "cypher"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 44,
+   "entry": 73,
+   "support": 71,
+   "consistency": 46,
+   "clutch": 55
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/449",
+   "player_id": 937,
+   "vlr_name": "JhoW",
+   "rounds": 98,
+   "rating": 0.63,
+   "acs": 152.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "crazyguy-2283",
+  "name": "crazyguy",
+  "country": "vn",
+  "team": "Rex Regum Qeon",
+  "tag": "RRQ",
+  "region": "Pacific",
+  "event": "Champions 2025",
+  "year": 2025,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "sova",
+   "omen",
+   "tejo"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 45,
+   "entry": 48,
+   "support": 84,
+   "consistency": 62,
+   "clutch": 71
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2283",
+   "player_id": 1430,
+   "vlr_name": "crazyguy",
+   "rounds": 137,
+   "rating": 0.82,
+   "acs": 153.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "fra-353",
+  "name": "fra",
+  "country": "br",
+  "team": "Sharks Esports",
+  "tag": "SHK",
+  "region": "Americas",
+  "event": "Masters Reykjavik 2021",
+  "year": 2021,
+  "placement": 9,
+  "role": "flex",
+  "agents": [
+   "killjoy",
+   "skye",
+   "sage"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 41,
+   "entry": 41,
+   "support": 55,
+   "consistency": 46,
+   "clutch": 62
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/353",
+   "player_id": 950,
+   "vlr_name": "fra",
+   "rounds": 91,
+   "rating": 0.6,
+   "acs": 122.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "blackwiz-1014",
+  "name": "BlackWiz",
+  "country": "jp",
+  "team": "NORTHEPTION",
+  "tag": "NTH",
+  "region": "Pacific",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "astra",
+   "omen",
+   "fade"
+  ],
+  "rarity": "common",
+  "overall": 69,
+  "salary": 19,
+  "attributes": {
+   "firepower": 47,
+   "entry": 66,
+   "support": 60,
+   "consistency": 46,
+   "clutch": 47
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 7888,
+   "vlr_name": "BlackWiz",
+   "rounds": 150,
+   "rating": 0.72,
+   "acs": 158.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "life-2097",
+  "name": "Life",
+  "country": "cn",
+  "team": "FunPlus Phoenix",
+  "tag": "FPX",
+  "region": "China",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "yoru",
+   "raze",
+   "viper"
+  ],
+  "rarity": "common",
+  "overall": 68,
+  "salary": 18,
+  "attributes": {
+   "firepower": 54,
+   "entry": 88,
+   "support": 42,
+   "consistency": 43,
+   "clutch": 63
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 3028,
+   "vlr_name": "Life",
+   "rounds": 115,
+   "rating": 0.71,
+   "acs": 175.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "reita-466",
+  "name": "Reita",
+  "country": "jp",
+  "team": "ZETA DIVISION",
+  "tag": "ZETA",
+  "region": "Pacific",
+  "event": "Masters Berlin 2021",
+  "year": 2021,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "jett"
+  ],
+  "rarity": "common",
+  "overall": 68,
+  "salary": 18,
+  "attributes": {
+   "firepower": 47,
+   "entry": 72,
+   "support": 46,
+   "consistency": 44,
+   "clutch": 98
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/466",
+   "player_id": 1003,
+   "vlr_name": "Reita",
+   "rounds": 92,
+   "rating": 0.57,
+   "acs": 152.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "crow-1015",
+  "name": "crow",
+  "country": "jp",
+  "team": "ZETA DIVISION",
+  "tag": "ZETA",
+  "region": "Pacific",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "breach",
+   "fade",
+   "skye"
+  ],
+  "rarity": "common",
+  "overall": 68,
+  "salary": 18,
+  "attributes": {
+   "firepower": 41,
+   "entry": 44,
+   "support": 82,
+   "consistency": 56,
+   "clutch": 77
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 1000,
+   "vlr_name": "crow",
+   "rounds": 148,
+   "rating": 0.69,
+   "acs": 138.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "lysoar-1999",
+  "name": "Lysoar",
+  "country": "cn",
+  "team": "FunPlus Phoenix",
+  "tag": "FPX",
+  "region": "China",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "killjoy"
+  ],
+  "rarity": "common",
+  "overall": 68,
+  "salary": 18,
+  "attributes": {
+   "firepower": 45,
+   "entry": 59,
+   "support": 59,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 37489,
+   "vlr_name": "Lysoar",
+   "rounds": 211,
+   "rating": null,
+   "acs": 148.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "crws-2097",
+  "name": "Crws",
+  "country": "th",
+  "team": "TALON",
+  "tag": "TLN",
+  "region": "Pacific",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "fade",
+   "omen",
+   "kayo"
+  ],
+  "rarity": "common",
+  "overall": 68,
+  "salary": 18,
+  "attributes": {
+   "firepower": 43,
+   "entry": 50,
+   "support": 59,
+   "consistency": 43,
+   "clutch": 80
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 3977,
+   "vlr_name": "Crws",
+   "rounds": 85,
+   "rating": 0.51,
+   "acs": 134.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "lakia-2097",
+  "name": "Lakia",
+  "country": "kr",
+  "team": "Gen.G",
+  "tag": "GEN",
+  "region": "Pacific",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "skye",
+   "sova",
+   "fade"
+  ],
+  "rarity": "common",
+  "overall": 67,
+  "salary": 17,
+  "attributes": {
+   "firepower": 41,
+   "entry": 50,
+   "support": 75,
+   "consistency": 64,
+   "clutch": 96
+  },
+  "trait": "Clutch",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 773,
+   "vlr_name": "Lakia",
+   "rounds": 153,
+   "rating": 0.61,
+   "acs": 119.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "russ-1014",
+  "name": "Russ",
+  "country": "gb",
+  "team": "Guild Esports",
+  "tag": "GLD",
+  "region": "EMEA",
+  "event": "Masters Copenhagen 2022",
+  "year": 2022,
+  "placement": 7,
+  "role": "flex",
+  "agents": [
+   "sage",
+   "kayo",
+   "viper"
+  ],
+  "rarity": "common",
+  "overall": 67,
+  "salary": 17,
+  "attributes": {
+   "firepower": 42,
+   "entry": 78,
+   "support": 91,
+   "consistency": 64,
+   "clutch": 56
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1014",
+   "player_id": 1162,
+   "vlr_name": "Russ",
+   "rounds": 229,
+   "rating": 0.66,
+   "acs": 147.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "c0m-1999",
+  "name": "C0M",
+  "country": "us",
+  "team": "LEVIATÁN",
+  "tag": "LEV",
+  "region": "Americas",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "initiator",
+  "agents": [
+   "sova",
+   "fade",
+   "cypher"
+  ],
+  "rarity": "common",
+  "overall": 67,
+  "salary": 17,
+  "attributes": {
+   "firepower": 44,
+   "entry": 65,
+   "support": 70,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Playmaker",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 619,
+   "vlr_name": "C0M",
+   "rounds": 162,
+   "rating": null,
+   "acs": 144.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "shion7-1999",
+  "name": "Shion7",
+  "country": "cn",
+  "team": "Dragon Ranger Gaming",
+  "tag": "DRG",
+  "region": "China",
+  "event": "Masters Shanghai 2024",
+  "year": 2024,
+  "placement": null,
+  "role": "flex",
+  "agents": [
+   "harbor",
+   "gekko",
+   "sova"
+  ],
+  "rarity": "common",
+  "overall": 67,
+  "salary": 17,
+  "attributes": {
+   "firepower": 41,
+   "entry": 42,
+   "support": 57,
+   "consistency": 60,
+   "clutch": 60
+  },
+  "trait": "Rock solid",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1999",
+   "player_id": 41774,
+   "vlr_name": "Shion7",
+   "rounds": 85,
+   "rating": null,
+   "acs": 126.0,
+   "overall_estimated": true
+  }
+ },
+ {
+  "id": "ange1-1015",
+  "name": "ANGE1",
+  "country": "ua",
+  "team": "FunPlus Phoenix",
+  "tag": "FPX",
+  "region": "EMEA",
+  "event": "Champions 2022",
+  "year": 2022,
+  "placement": 4,
+  "role": "controller",
+  "agents": [
+   "omen",
+   "fade",
+   "brimstone"
+  ],
+  "rarity": "common",
+  "overall": 66,
+  "salary": 15,
+  "attributes": {
+   "firepower": 41,
+   "entry": 71,
+   "support": 74,
+   "consistency": 49,
+   "clutch": 65
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/1015",
+   "player_id": 109,
+   "vlr_name": "ANGE1",
+   "rounds": 357,
+   "rating": 0.68,
+   "acs": 158.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "noman-2766",
+  "name": "NoMan",
+  "country": "hk",
+  "team": "Xi Lai Gaming",
+  "tag": "XLG",
+  "region": "China",
+  "event": "Champions 2026",
+  "year": 2026,
+  "placement": null,
+  "role": "duelist",
+  "agents": [
+   "waylay"
+  ],
+  "rarity": "common",
+  "overall": 66,
+  "salary": 15,
+  "attributes": {
+   "firepower": 44,
+   "entry": 79,
+   "support": 52,
+   "consistency": 42,
+   "clutch": 47
+  },
+  "trait": "Entry",
+  "igl_unverified": false,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2766",
+   "player_id": 11527,
+   "vlr_name": "NoMan",
+   "rounds": 83,
+   "rating": 0.52,
+   "acs": 150.0,
+   "overall_estimated": false
+  }
+ },
+ {
+  "id": "boaster-2097",
+  "name": "Boaster",
+  "country": "gb",
+  "team": "FNATIC",
+  "tag": "FNC",
+  "region": "EMEA",
+  "event": "Champions 2024",
+  "year": 2024,
+  "placement": 5,
+  "role": "controller",
+  "agents": [
+   "astra",
+   "omen"
+  ],
+  "rarity": "common",
+  "overall": 65,
+  "salary": 14,
+  "attributes": {
+   "firepower": 42,
+   "entry": 55,
+   "support": 79,
+   "consistency": 70,
+   "clutch": 67
+  },
+  "trait": "Playmaker",
+  "igl_unverified": true,
+  "source": {
+   "url": "https://www.vlr.gg/event/stats/2097",
+   "player_id": 438,
+   "vlr_name": "Boaster",
+   "rounds": 293,
+   "rating": 0.71,
+   "acs": 123.0,
+   "overall_estimated": false
+  }
+ }
+]

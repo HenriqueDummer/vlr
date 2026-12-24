@@ -1,0 +1,194 @@
+[
+ {
+  "id": 120,
+  "tag": "100T",
+  "name": "100 Thieves",
+  "region": "Americas"
+ },
+ {
+  "id": 11058,
+  "tag": "G2",
+  "name": "G2 Esports",
+  "region": "Americas"
+ },
+ {
+  "id": 2355,
+  "tag": "KRÜ",
+  "name": "KRÜ Esports",
+  "region": "Americas"
+ },
+ {
+  "id": 2359,
+  "tag": "LEV",
+  "name": "LEVIATÁN",
+  "region": "Americas"
+ },
+ {
+  "id": 6961,
+  "tag": "LOUD",
+  "name": "LOUD",
+  "region": "Americas"
+ },
+ {
+  "id": 7386,
+  "tag": "MIBR",
+  "name": "MIBR",
+  "region": "Americas"
+ },
+ {
+  "id": 1034,
+  "tag": "NRG",
+  "name": "NRG",
+  "region": "Americas"
+ },
+ {
+  "id": 2,
+  "tag": "SEN",
+  "name": "Sentinels",
+  "region": "Americas"
+ },
+ {
+  "id": 397,
+  "tag": "BBL",
+  "name": "BBL Esports",
+  "region": "EMEA"
+ },
+ {
+  "id": 2593,
+  "tag": "FNC",
+  "name": "FNATIC",
+  "region": "EMEA"
+ },
+ {
+  "id": 1184,
+  "tag": "FUT",
+  "name": "FUT Esports",
+  "region": "EMEA"
+ },
+ {
+  "id": 12694,
+  "tag": "M8",
+  "name": "Gentle Mates",
+  "region": "EMEA"
+ },
+ {
+  "id": 8877,
+  "tag": "KC",
+  "name": "Karmine Corp",
+  "region": "EMEA"
+ },
+ {
+  "id": 1001,
+  "tag": "TH",
+  "name": "Team Heretics",
+  "region": "EMEA"
+ },
+ {
+  "id": 474,
+  "tag": "TL",
+  "name": "Team Liquid",
+  "region": "EMEA"
+ },
+ {
+  "id": 2059,
+  "tag": "VIT",
+  "name": "Team Vitality",
+  "region": "EMEA"
+ },
+ {
+  "id": 277,
+  "tag": "CR",
+  "name": "Crazy Raccoon",
+  "region": "Pacific"
+ },
+ {
+  "id": 4050,
+  "tag": "FS",
+  "name": "FULL SENSE",
+  "region": "Pacific"
+ },
+ {
+  "id": 23700,
+  "tag": "GAM",
+  "name": "GAM Esports",
+  "region": "Pacific"
+ },
+ {
+  "id": 17,
+  "tag": "GEN",
+  "name": "Gen.G",
+  "region": "Pacific"
+ },
+ {
+  "id": 624,
+  "tag": "PRX",
+  "name": "Paper Rex",
+  "region": "Pacific"
+ },
+ {
+  "id": 878,
+  "tag": "RRQ",
+  "name": "Team RRQ",
+  "region": "Pacific"
+ },
+ {
+  "id": 14,
+  "tag": "T1",
+  "name": "T1",
+  "region": "Pacific"
+ },
+ {
+  "id": 5448,
+  "tag": "ZETA",
+  "name": "ZETA DIVISION",
+  "region": "Pacific"
+ },
+ {
+  "id": 1119,
+  "tag": "AG",
+  "name": "All Gamers",
+  "region": "China"
+ },
+ {
+  "id": 12010,
+  "tag": "BLG",
+  "name": "Bilibili Gaming",
+  "region": "China"
+ },
+ {
+  "id": 1120,
+  "tag": "EDG",
+  "name": "EDward Gaming",
+  "region": "China"
+ },
+ {
+  "id": 13576,
+  "tag": "JDG",
+  "name": "JD Gaming",
+  "region": "China"
+ },
+ {
+  "id": 12685,
+  "tag": "TE",
+  "name": "Trace Esports",
+  "region": "China"
+ },
+ {
+  "id": 731,
+  "tag": "TYL",
+  "name": "TYLOO",
+  "region": "China"
+ },
+ {
+  "id": 1224,
+  "tag": "WBG",
+  "name": "Weibo Gaming",
+  "region": "China"
+ },
+ {
+  "id": 13581,
+  "tag": "XLG",
+  "name": "Xi Lai Gaming",
+  "region": "China"
+ }
+]

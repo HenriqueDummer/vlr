@@ -1,0 +1,101 @@
+overall,rarity,name,role,team,region,event,placement,agents,trait,igl_unverified,salary
+93,legendary,TenZ,duelist,Sentinels,Americas,Masters Reykjavik 2021,1,reyna jett raze,Star power,False,77
+93,legendary,nAts,flex,Gambit Esports,EMEA,Masters Berlin 2021,1,viper cypher,Rock solid,False,77
+93,legendary,Demon1,flex,Evil Geniuses,Americas,Champions 2023,1,jett astra chamber,Star power,False,77
+92,legendary,Leo,initiator,FNATIC,EMEA,Masters Tokyo 2023,1,fade skye,Rock solid,False,75
+92,legendary,Shao,initiator,FunPlus Phoenix,EMEA,Masters Copenhagen 2022,1,fade sage sova,Rock solid,False,75
+91,legendary,yay,sentinel,OpTic Gaming,Americas,Masters Reykjavik 2022,1,chamber jett,Star power,False,73
+91,legendary,aspas,duelist,MIBR,Americas,Champions 2025,5,neon waylay jett,Star power,False,73
+91,legendary,Alfajer,sentinel,FNATIC,EMEA,Masters Toronto 2025,2,killjoy raze cypher,Star power,False,73
+91,legendary,pANcada,controller,LOUD,Americas,Champions 2022,1,omen viper brimstone,Rock solid,False,73
+90,legendary,zekken,duelist,Sentinels,Americas,Masters Madrid 2024,1,raze jett,Star power,False,71
+90,legendary,Smoggy,controller,EDward Gaming,China,Champions 2024,1,omen clove brimstone,Rock solid,False,71
+89,epic,t3xture,duelist,Gen.G,Pacific,Masters Shanghai 2024,1,jett raze,Entry,False,69
+89,epic,Meteor,sentinel,Gen.G,Pacific,Masters Shanghai 2024,1,killjoy yoru cypher,Star power,False,69
+88,epic,f0rsakeN,controller,Paper Rex,Pacific,Masters Toronto 2025,1,omen sova astra,Playmaker,False,67
+88,epic,Xross,initiator,Nongshim RedForce,Pacific,Masters Santiago 2026,1,fade sova,Rock solid,False,67
+88,epic,Spring,controller,Wolves Esports,China,Masters Toronto 2025,3,viper omen astra,Star power,False,67
+88,epic,zeek,flex,Acend,EMEA,Champions 2021,1,raze kayo reyna,Entry,False,67
+87,epic,cNed,duelist,Acend,EMEA,Champions 2021,1,jett sage,Entry,False,65
+87,epic,johnqt,flex,Sentinels,Americas,Masters Madrid 2024,1,cypher viper killjoy,Rock solid,True,65
+87,epic,ZmjjKK,duelist,EDward Gaming,China,Champions 2024,1,neon jett raze,Entry,False,65
+87,epic,RieNs,initiator,Team Heretics,EMEA,Masters Shanghai 2024,2,sova breach skye,Playmaker,False,65
+87,epic,MaKo,controller,DRX,Pacific,LOCK//IN 2023,3,viper omen astra,Playmaker,False,65
+87,epic,Ivy,flex,Nongshim RedForce,Pacific,Masters Santiago 2026,1,viper cypher killjoy,Clutch,False,65
+87,epic,CHICHOO,flex,EDward Gaming,China,Masters Bangkok 2025,3,vyse viper cypher,Star power,False,65
+86,epic,saadhak,initiator,LOUD,Americas,Champions 2022,1,kayo skye breach,Playmaker,True,63
+86,epic,Cryocells,sentinel,100 Thieves,Americas,Champions 2026,3,chamber cypher,Star power,False,63
+85,epic,Derke,duelist,FNATIC,EMEA,Masters Tokyo 2023,1,raze,Entry,False,61
+85,epic,Sayonara,initiator,Team Vitality,EMEA,Champions 2026,2,sova fade viper,Clutch,False,61
+85,epic,L1NK,controller,Team Liquid,EMEA,Masters Reykjavik 2021,4,brimstone omen,Rock solid,False,61
+85,epic,ScreaM,sentinel,Team Liquid,EMEA,Masters Reykjavik 2021,4,sage phoenix,Star power,False,61
+85,epic,Less,sentinel,LOUD,Americas,Champions 2023,3,killjoy viper,Star power,False,61
+83,rare,aspas,duelist,LOUD,Americas,Champions 2022,1,raze jett chamber,Entry,False,53
+83,rare,Boaster,controller,FNATIC,EMEA,Masters Tokyo 2023,1,brimstone astra omen,Playmaker,True,53
+83,rare,stax,initiator,T1,Pacific,Masters Bangkok 2025,1,sova fade kayo,Rock solid,True,53
+83,rare,S1Mon,initiator,EDward Gaming,China,Champions 2024,1,kayo breach fade,Playmaker,False,53
+83,rare,PatMen,flex,Global Esports,Pacific,Champions 2026,,omen chamber skye,Rock solid,False,53
+82,rare,keznit,duelist,KRÜ Esports,Americas,Champions 2021,3,reyna raze breach,Star power,False,49
+82,rare,Jinggg,duelist,Paper Rex,Pacific,Champions 2023,2,raze phoenix,Star power,False,49
+82,rare,something,duelist,Paper Rex,Pacific,Champions 2023,2,jett reyna breach,Entry,False,49
+82,rare,kamo,duelist,Team Liquid,EMEA,Champions 2026,,raze phoenix waylay,Star power,False,49
+82,rare,vo0kashu,sentinel,Dragon Ranger Gaming,China,Masters London 2026,,cypher viper vyse,Rock solid,False,49
+82,rare,Shyy,sentinel,LEVIATÁN,Americas,LOCK//IN 2023,,killjoy,Rock solid,False,49
+82,rare,Nivera,flex,Team Liquid,EMEA,Champions 2021,3,viper killjoy sova,Clutch,False,49
+81,rare,Laz,flex,ZETA DIVISION,Pacific,Masters Reykjavik 2022,3,chamber viper killjoy,Entry,True,46
+81,rare,Ethan,flex,NRG,Americas,Champions 2025,1,omen kayo fade,Playmaker,True,46
+81,rare,Rb,controller,Nongshim RedForce,Pacific,Masters Santiago 2026,1,omen brimstone,Playmaker,False,46
+81,rare,whzy,duelist,Bilibili Gaming,China,Masters Toronto 2025,,neon jett raze,Star power,False,46
+81,rare,Jamppi,initiator,Team Liquid,EMEA,Masters Reykjavik 2022,7,breach jett sova,Star power,False,46
+81,rare,peri,controller,NUTURN,Pacific,Masters Reykjavik 2021,3,omen astra,Rock solid,False,46
+81,rare,free1ng,initiator,DRX,Pacific,Masters Bangkok 2025,,tejo,Rock solid,False,46
+81,rare,PROFEK,controller,Team Vitality,EMEA,Masters London 2026,4,omen harbor brimstone,Playmaker,False,46
+81,rare,primmie,flex,TALON,Pacific,Champions 2024,,yoru sage clove,Star power,False,46
+80,rare,Kai,sentinel,Trace Esports,China,Champions 2024,7,cypher jett killjoy,Entry,False,42
+80,rare,Verno,initiator,MIBR,Americas,Champions 2025,5,sova fade,Rock solid,False,42
+80,rare,hoody,controller,Giants Gaming,EMEA,Champions 2023,,omen viper kayo,Playmaker,False,42
+80,rare,Klaus,sentinel,KRÜ Esports,Americas,Masters Reykjavik 2021,7,killjoy skye,Star power,True,42
+79,rare,Zellsis,sentinel,Version1,Americas,Masters Reykjavik 2021,5,killjoy phoenix,Star power,False,40
+78,rare,Nicc,initiator,Dragon Ranger Gaming,China,Masters London 2026,,skye fade sova,Clutch,False,37
+78,rare,sScary,controller,XERXIA,Pacific,Masters Copenhagen 2022,,astra viper omen,Clutch,False,37
+78,rare,benjyfishy,sentinel,Team Heretics,EMEA,Masters Madrid 2024,,cypher killjoy viper,Star power,False,37
+77,rare,Dep,flex,ZETA DIVISION,Pacific,Masters Reykjavik 2022,3,jett sage viper,Entry,False,34
+75,common,Jemkin,duelist,Rex Regum Qeon,Pacific,Champions 2025,,jett yoru waylay,Entry,False,30
+75,common,adverso,initiator,LEVIATÁN,Americas,Masters Copenhagen 2022,5,sova breach viper,Entry,False,30
+75,common,Haodong,controller,EDward Gaming,China,Champions 2023,5,omen brimstone astra,Playmaker,True,30
+75,common,neth,sentinel,Crazy Raccoon,Pacific,Masters Reykjavik 2021,9,killjoy,Clutch,False,30
+75,common,AtaKaptan,flex,FUT Esports,EMEA,Masters Tokyo 2023,,breach viper brimstone,Playmaker,False,30
+74,common,FNS,flex,OpTic Gaming,Americas,Champions 2022,2,viper killjoy breach,Playmaker,True,28
+73,common,SpiritZ1,duelist,Dragon Ranger Gaming,China,Masters London 2026,,waylay jett,Entry,False,26
+73,common,MrFaliN,initiator,FUT Esports,EMEA,Champions 2024,,gekko omen breach,Playmaker,False,26
+73,common,mindfreak,controller,Paper Rex,Pacific,Champions 2022,,astra viper brimstone,Clutch,False,26
+73,common,tex,sentinel,LEVIATÁN,Americas,Champions 2024,3,cypher killjoy gekko,Entry,False,26
+73,common,Flickless,flex,GIANTX,EMEA,Champions 2025,7,viper breach kayo,Playmaker,False,26
+72,common,xffero,sentinel,Rex Regum Qeon,Pacific,Champions 2025,,cypher viper,Entry,False,24
+72,common,stellar,sentinel,100 Thieves,Americas,LOCK//IN 2023,,killjoy cypher,Clutch,False,24
+72,common,MOJJ,sentinel,FUT Esports,EMEA,Masters Tokyo 2023,,killjoy cypher viper,Clutch,False,24
+71,common,alym,duelist,FURIA,Americas,Masters Santiago 2026,7,neon waylay,Entry,False,22
+71,common,shiba,initiator,Paper Rex,Pacific,Masters Berlin 2021,,sova sage,Playmaker,False,22
+71,common,BerLIN,controller,FunPlus Phoenix,China,Champions 2023,,omen harbor raze,Entry,False,22
+71,common,NagZ,sentinel,KRÜ Esports,Americas,Masters Copenhagen 2022,,chamber,Entry,False,22
+71,common,JitBoyS,flex,FULL SENSE,Pacific,Masters London 2026,,neon sage phoenix,Playmaker,False,22
+71,common,Efina,sentinel,F4Q,Pacific,Masters Berlin 2021,,killjoy,Clutch,False,22
+69,common,Wo0t,duelist,Team Heretics,EMEA,Masters London 2026,7,raze chamber jett,Entry,False,19
+69,common,mazin,initiator,FURIA,Americas,Champions 2022,,kayo breach jett,Playmaker,False,19
+69,common,Redgar,controller,Team Liquid,EMEA,Masters Tokyo 2023,5,omen,Playmaker,True,19
+69,common,JhoW,sentinel,Team Vikings,Americas,Champions 2021,,sage viper cypher,Entry,False,19
+69,common,crazyguy,flex,Rex Regum Qeon,Pacific,Champions 2025,,sova omen tejo,Playmaker,False,19
+69,common,fra,flex,Sharks Esports,Americas,Masters Reykjavik 2021,9,killjoy skye sage,Clutch,False,19
+69,common,BlackWiz,controller,NORTHEPTION,Pacific,Masters Copenhagen 2022,,astra omen fade,Entry,False,19
+68,common,Life,duelist,FunPlus Phoenix,China,Champions 2024,,yoru raze viper,Entry,False,18
+68,common,Reita,duelist,ZETA DIVISION,Pacific,Masters Berlin 2021,,jett,Clutch,False,18
+68,common,crow,initiator,ZETA DIVISION,Pacific,Champions 2022,,breach fade skye,Playmaker,False,18
+68,common,Lysoar,controller,FunPlus Phoenix,China,Masters Shanghai 2024,,omen killjoy,Rock solid,False,18
+68,common,Crws,initiator,TALON,Pacific,Champions 2024,,fade omen kayo,Clutch,False,18
+67,common,Lakia,initiator,Gen.G,Pacific,Champions 2024,,skye sova fade,Clutch,False,17
+67,common,Russ,flex,Guild Esports,EMEA,Masters Copenhagen 2022,7,sage kayo viper,Playmaker,False,17
+67,common,C0M,initiator,LEVIATÁN,Americas,Masters Shanghai 2024,,sova fade cypher,Playmaker,False,17
+67,common,Shion7,flex,Dragon Ranger Gaming,China,Masters Shanghai 2024,,harbor gekko sova,Rock solid,False,17
+66,common,ANGE1,controller,FunPlus Phoenix,EMEA,Champions 2022,4,omen fade brimstone,Playmaker,True,15
+66,common,NoMan,duelist,Xi Lai Gaming,China,Champions 2026,,waylay,Entry,False,15
+65,common,Boaster,controller,FNATIC,EMEA,Champions 2024,5,astra omen,Playmaker,True,14

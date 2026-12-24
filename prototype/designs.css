@@ -1,0 +1,78 @@
+/* Styles for each card design being compared. Sizes use cqi, so they follow the card's width. */
+.card .card-in{overflow:clip;border-radius:11px}
+.card .gap{flex:1}
+.card .no-photo{display:grid;place-items:center}.card .no-photo svg{width:78%}
+.card .pic{filter:grayscale(1) contrast(1.08);object-fit:cover;object-position:50% 0;pointer-events:none}
+.card .no-photo.pic{filter:none}
+.d-portrait .card-in,.d-halftone .card-in,.d-poster .card-in{position:relative}
+.d-portrait .card-in>:not(.pic),.d-halftone .card-in>:not(.pic),.d-poster .card-in>:not(.pic){position:relative}
+
+/* Portrait */
+.d-portrait .pic,.d-halftone .pic{position:absolute;top:calc(7cqi + 14px);left:50%;width:124cqi;max-width:none;height:112cqi;margin-left:-62cqi;clip-path:inset(0 12cqi)}
+.d-portrait img.pic,.d-halftone img.pic{-webkit-mask-image:linear-gradient(#000 42%,#0005 64%,#0002 78%,transparent 90%);mask-image:linear-gradient(#000 42%,#0005 64%,#0002 78%,transparent 90%)}
+.d-portrait .no-photo,.d-halftone .no-photo{top:20cqi;left:0;margin:0;width:100%;height:64cqi;clip-path:none}
+.d-portrait .card-name,.d-halftone .card-name{font-size:clamp(18px,15cqi,38px)}
+
+/* Halftone: a white dot screen of the photo, tinted with the rarity color by an SVG filter from app.js */
+.d-halftone img.pic{filter:var(--tint)}
+.d-halftone [data-rarity=common],.d-halftone[data-rarity=common]{--tint:url(#tint-common)}
+.d-halftone [data-rarity=rare],.d-halftone[data-rarity=rare]{--tint:url(#tint-rare)}
+.d-halftone [data-rarity=epic],.d-halftone[data-rarity=epic]{--tint:url(#tint-epic)}
+.d-halftone [data-rarity=legendary],.d-halftone[data-rarity=legendary]{--tint:url(#tint-legendary)}
+
+/* Halftone stats: --peek turns them on, for mouse hover or keyboard focus. On touch screens, tapping a card opens its details. */
+@media (hover:hover){.d-halftone:hover:not(.flip *),.flip[data-open=true]:not([data-quiet]):hover .d-halftone{--peek:1}}
+button.d-halftone:focus-visible{--peek:1}
+.d-halftone .pic{opacity:calc(1 - .84*var(--peek,0));transition:opacity .18s}
+.d-halftone .gap{min-height:0}
+.peek{position:absolute;inset:1px 0 0;display:grid;align-content:space-evenly;opacity:var(--peek,0);transform:translateY(calc(6px - 6px*var(--peek,0)));transition:opacity .18s,transform .18s;pointer-events:none}
+.peek>span{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:4px}
+.peek i{font:400 12px/15px var(--font-sans);color:var(--ink)}
+.peek b{font:500 clamp(12px,7cqi,16px)/15px var(--font-mono);color:var(--ink)}
+.peek u{display:none;grid-column:1/-1;height:2px;margin-top:2px;border-radius:1px;background:linear-gradient(var(--tier),var(--tier)) 0 0/calc(var(--v)*1%) 100% no-repeat var(--line)}
+@container (min-width:200px){.peek u{display:block}}
+
+/* Stat sheet */
+.d-sheet .pic{flex:1;min-height:0;width:100%;object-fit:contain;object-position:64% 100%;margin:calc(20px - clamp(22px,18cqi,44px)) 0 0;border-bottom:1px solid var(--line)}
+.d-sheet .no-photo{width:100%;margin:4px 0 0;padding-bottom:3cqi}.d-sheet .no-photo svg{width:auto;max-width:100%;height:100%}
+.d-sheet .card-top{position:relative;z-index:1}
+.d-sheet .card-name{margin-top:3cqi}.d-sheet .card-event{display:none}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);margin-top:3cqi}
+.nums>span{display:grid}
+.nums b{font:500 clamp(13px,8.4cqi,20px)/1.2 var(--font-mono);letter-spacing:-.04em}
+.nums i{font:400 11px/14px var(--font-mono);letter-spacing:-.04em;color:var(--ink-muted)}
+.d-sheet .card-foot{margin-top:2.5cqi;padding-top:3cqi}
+
+/* Poster */
+.d-poster .card-in{padding-left:25cqi}
+/* The name is vertical, so its sizes use cqw: cqi would follow the wrong axis. */
+.d-poster .side{position:absolute!important;left:3cqw;bottom:25cqw;height:108cqw;width:20cqw;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font:600 min(21cqw,calc(176cqw / var(--n)))/1 var(--font-sans);letter-spacing:-.05em;white-space:nowrap;color:var(--tier)}
+.d-poster .pic{position:absolute;top:calc(7cqi + 14px);left:22cqi;width:78cqi;height:88cqi;-webkit-mask-image:linear-gradient(#000 45%,#0005 66%,#0002 84%,transparent 96%);mask-image:linear-gradient(#000 45%,#0005 66%,#0002 84%,transparent 96%)}
+.d-poster .no-photo{left:26cqi;width:66cqi;height:60cqi;-webkit-mask:none;mask:none}
+.d-poster .card-role{text-align:right}
+.d-poster .card-ovr{font-size:clamp(32px,30cqi,76px);line-height:.9}
+.d-poster .card-foot{margin-left:-18cqi}
+
+/* Color window */
+.d-window .card-in{padding:4cqi 4cqi 5cqi}
+.d-window .win-box{position:relative;flex:1;min-height:0;display:block;overflow:hidden;border-radius:7px;background:var(--tier);color:#000}
+.d-window .win-box .card-top{position:absolute;inset:3cqi 4cqi auto}
+.d-window .win-box .card-role{color:#000}
+.d-window .pic{position:absolute;left:2cqi;top:calc(3cqi + 14px);width:96cqi;max-width:none;height:96cqi}
+.d-window .no-photo{left:0;top:0;width:100%;height:100%;padding-top:14cqi;--tier:#000}.d-window .no-photo .unlit{stroke:#0003}
+.d-window .card-name{margin-top:3cqi}
+.d-window .card-name,.d-window .card-meta,.d-window .card-foot{margin-left:3cqi;margin-right:3cqi}
+.d-window .card-foot{margin-top:3cqi;padding-top:3cqi}
+@container (max-width:159px){.card .card-event{display:none}}
+
+/* Comparison screen */
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.option{display:grid;gap:16px;align-content:start}
+.option>div:first-child{min-height:64px}
+.option .big{width:min(100%,240px);margin:0 auto}
+.option .small{display:grid;grid-template-columns:repeat(2,136px);gap:8px;justify-content:center}
+.option[data-on=true]{border-color:var(--ink)}
+.pickbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;align-items:center}
+.pickbar .btn[aria-pressed=true]{background:var(--action);color:var(--on-action);border-color:var(--action)}
+@media (max-width:1000px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.lab{grid-template-columns:minmax(0,1fr)}}

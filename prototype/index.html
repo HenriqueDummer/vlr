@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Valorant card game</title>
+<meta name="claude:search" content="Playable prototype of a Valorant esports card game. Scout pro players, sign and sell them, build a five under a salary cap, choose a map ban and game plan, play matches through a 28-day season and save a recap image. Black interface with dot-pattern cards. Also: ultimate team, scouting, transfers, fantasy manager.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="system.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="designs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">Valorant card game</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <p class="mono coins"><span id="crest"></span><span><span id="coins">0</span> coins</span></p>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer class="foot-line"><div class="wrap foot">
+  <p class="muted">Prototype. Cards and stats are real; matches, results and team form are made up. Not affiliated with Riot Games or any org shown.</p>
+  <div class="row"><button class="btn btn-ghost" data-go="designs" type="button">Card designs</button><button class="btn btn-ghost" data-act="new-player" type="button">Start as a new player</button><button class="btn btn-ghost" data-act="skip" type="button">Skip to season end</button><button class="btn btn-ghost" data-act="reset" type="button">Reset demo</button></div>
+</div></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<p id="say" class="sr" aria-live="polite"></p>
+<script src="cards.js"></script>
+<script src="orgs.js"></script>
+<script src="maps.js"></script>
+<script src="game.js"></script>
+<script src="event-logos.js"></script>
+<script src="emblems.js"></script>
+<script src="photos.js"></script>
+<script src="photo-dots.js"></script>
+<script src="designs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
