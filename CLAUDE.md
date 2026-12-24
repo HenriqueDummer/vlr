@@ -24,6 +24,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person, and its picture uses the logos' halftone effect.
 - **Focused reports show the official Valorant role icons and VCT region logos** in halftone. Roles are white, or the rarity color when a card glows; regions keep their own colors. Flex and reports on anyone use our own icons.
 - **Opening a report is interactive.** You tear it open and turn each card by dragging or pressing, with halftone light effects that grow with rarity.
+- **The interface borrows from shadcn/ui**, copied by hand into the prototype: icon toggles, a drawer for player details on phones, a confirmation before selling a legendary, and toasts. Move to React, Tailwind and the real components when building the actual game. Cards, reports, veto and other game pieces stay custom.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
 ## Working defaults (Claude's proposals, open to change)
@@ -51,6 +52,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - Rarity also shows as one to four filled dots, for color-blind players.
 - Geist and Geist Mono. Newsreader only for one big moment per screen.
 - Comparing two teams: you on the left, them on the right, numbers at the ends, bars growing from the middle. Bright means ahead, gray means behind.
+- Toasts say what just happened. Problems the player must fix stay on the page.
 - One primary button per screen, thin borders instead of shadows, sentence case, no emoji.
 - Must work at 390px wide, with 44px touch targets. Hover is never the only way to reach something: tapping a card opens its details.
 - No agent art, and no Riot branding beyond the three event logos, the role icons, the region logos and the map images, which keep their original colors under a light dot screen (banned maps turn red). Org logos are allowed, always white or gray: dots above 48px, solid `mark` below. Our own event drawings stay white or gray, except the red stage icons.

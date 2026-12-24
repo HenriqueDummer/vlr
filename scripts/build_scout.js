@@ -31,7 +31,9 @@ async function convert([src, crop, end]) {
     }
     return out.toDataURL('image/webp', 1);
   };
-  return { dots: print(60, 6), coarse: print(40, 3) };
+  // Solid, for the small buttons, where dots would blur.
+  const m = canvas(64, 64), mz = 64 / Math.max(w, h), mg = m.getContext('2d'); mg.imageSmoothingQuality = 'high'; mg.drawImage(c, x0, y0, w, h, (64 - w * mz) / 2, (64 - h * mz) / 2, w * mz, h * mz);
+  return { dots: print(60, 6), coarse: print(40, 3), mark: m.toDataURL('image/webp', 1) };
 }
 
 (async () => {

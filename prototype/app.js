@@ -1,6 +1,6 @@
 // Screens. Each one is a function that returns HTML; clicks go through ACTS.
 {
-const $ = id => document.getElementById(id), app = $('app'), sheet = $('sheet');
+const $ = id => document.getElementById(id), app = $('app'), sheet = $('sheet'), ask = $('ask');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const KEY = 'vcg-demo-3', LOOK = 'vcg-card-design-2';
 let design = 'halftone', sample = 'aspas-2283';
@@ -13,6 +13,20 @@ const save = () => { S.live = match && match.state !== 'done' ? match : null; tr
 const valid = s => s && 'org' in s && (!s.org || s.event) && Array.isArray(s.moves) && s.owned.every(i => byId[i]) ? s : null;
 const load = () => { try { return valid(JSON.parse(localStorage.getItem(KEY)?.replaceAll('"Kickoff"', '"LOCK//IN"'))); } catch { return null; } };
 const say = t => { $('say').textContent = t; };
+// A short message that leaves by itself. Problems that need fixing stay on the page instead.
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function toast(title, text = '') {
+  const t = document.createElement('li'), list = $('toasts'); let wait = 0, at = null;
+  t.className = 'toast'; t.innerHTML = `<div><p><b>${esc(title)}</b></p>${text ? `<p class="muted">${esc(text)}</p>` : ''}</div><button class="btn btn-ghost" aria-label="Dismiss" type="button">${CROSS}</button>`;
+  const leave = () => { clearTimeout(wait); t.dataset.out = ''; setTimeout(() => t.remove(), calm.matches ? 0 : 200); }, start = () => { clearTimeout(wait); wait = setTimeout(leave, 5000); }, hold = () => clearTimeout(wait);
+  t.lastElementChild.onclick = leave;
+  t.onpointerenter = t.onfocus = hold; t.onpointerleave = start; t.addEventListener('focusin', hold); t.addEventListener('focusout', start);
+  // Swipe it sideways to dismiss it.
+  t.onpointerdown = e => { at = e.clientX; };
+  t.onpointermove = e => { if (at === null) return; const dx = e.clientX - at; if (Math.abs(dx) < 6 && !t.style.translate) return; t.setPointerCapture(e.pointerId); t.style.translate = `${dx}px`; t.style.opacity = 1 - Math.min(.8, Math.abs(dx) / 260); };
+  t.onpointerup = t.onpointercancel = e => { const far = at !== null && Math.abs(e.clientX - at) > 70 && e.type === 'pointerup'; at = null; if (far) leave(); else t.style.translate = t.style.opacity = ''; };
+  list.append(t); while (list.children.length > 3) list.firstElementChild.remove(); start();
+}
 const num = n => n.toLocaleString('en-US');
 
 // --- Orgs ---
@@ -131,12 +145,12 @@ const SCREENS = {
   },
   scouting() {
     if (report()) return stage();
-    const n = S.reports, free = ROSTER - S.owned.length, aim = ui.focus, broke = aim && S.coins < FOCUS_FEE, opt = v => `<option value="${v}"${v === aim ? ' selected' : ''}>${cap1(v)}</option>`;
+    const n = S.reports, free = ROSTER - S.owned.length, aim = ui.focus, broke = aim && S.coins < FOCUS_FEE, tile = v => `<label class="toggle"><input type="radio" name="focus" value="${v}" data-k="focus-${v || 'all'}"${v === aim ? ' checked' : ''}>${REGIONS.includes(v) ? `<img src="${SCOUT_ART[v].mark}" alt="">` : `<i style="--art:url(${SCOUT_ART[v || 'all'].mark})"></i>`}<span>${v ? cap1(v) : 'Anyone'}</span></label>`;
     const main = S.over ? `<div><h2 class="title">Transfers are closed</h2><p class="muted">Your roster is final. Scouting opens again next season.</p></div><button class="btn btn-primary btn-lg" data-go="recap" type="button">See your season</button>`
       : S.starter ? `<div><h2 class="title">Meet your first five</h2><p class="muted">One player for each role, for free.</p></div><button class="btn btn-primary btn-lg" data-act="open-starter" type="button">Meet them</button>`
-      : `<div><h2 class="title">${n ? `${n} ${n === 1 ? 'report' : 'reports'} ready` : 'No reports waiting'}</h2><p class="muted">You get one for every win, and one when an event starts.</p></div>${n ? `<label class="field"><span class="mono muted">Focus</span><select id="focus"><option value="">Anyone, free</option><optgroup label="Role, ${FOCUS_FEE} coins">${ROLES.map(opt).join('')}</optgroup><optgroup label="Region, ${FOCUS_FEE} coins">${REGIONS.map(opt).join('')}</optgroup></select></label><button class="btn btn-primary btn-lg" data-act="scout" data-k="scout" type="button"${broke ? ' disabled' : ''}>${aim ? `Open for ${FOCUS_FEE} coins` : 'Open report'}</button>${broke ? `<p class="muted">You need ${coins(FOCUS_FEE - S.coins)} more to choose a focus.</p>` : ''}` : '<button class="btn btn-primary btn-lg" data-go="home" type="button">Go to your next match</button>'}`;
+      : `<div><h2 class="title">${n ? `${n} ${n === 1 ? 'report' : 'reports'} ready` : 'No reports waiting'}</h2><p class="muted">You get one for every win, and one when an event starts.</p></div>${n ? `<fieldset class="toggles"><legend>Who to look for</legend><p class="muted">Anyone is free. A role or region costs ${FOCUS_FEE} coins.</p><div class="toggle-row">${['', ...ROLES].map(tile).join('')}</div><div class="toggle-row four">${REGIONS.map(tile).join('')}</div></fieldset><button class="btn btn-primary btn-lg" data-act="scout" data-k="scout" type="button"${broke ? ' disabled' : ''}>${aim ? `Open for ${FOCUS_FEE} coins` : 'Open report'}</button>${broke ? `<p class="muted">You need ${coins(FOCUS_FEE - S.coins)} more to choose a focus.</p>` : ''}` : '<button class="btn btn-primary btn-lg" data-go="home" type="button">Go to your next match</button>'}`;
     const c = S.short && byId[S.short.id];
-    return `${head('Scouting', 'Each report finds five players you don’t have. Sign one, shortlist one or pass.')}${ui.msg ? `<p id="msg" style="margin:-12px 0 16px">${esc(ui.msg)}</p>` : ''}
+    return `${head('Scouting', 'Each report finds five players you don’t have. Sign one, shortlist one or pass.')}
       <div class="hero"><section class="panel next scout"><div class="pack-art">${focusArt(aim)}</div><div class="stack">${main}</div></section>
       <div class="stack"><section class="panel"><h2 class="section">Shortlist</h2>${c && !S.over ? `<div class="short-row">${card(c.id, 'detail')}<div><p class="muted">${until()}</p>${offer(c.id)}</div></div>` : '<p class="muted">Found someone you can’t afford? Shortlist them, and they wait while you save.</p>'}</section>
       <section class="panel between"><div><h2 class="section">${S.owned.length} of ${ROSTER} players</h2><p class="muted">${free ? `${free} free ${free === 1 ? 'spot' : 'spots'}` : 'Sell someone before you sign'}</p></div><button class="btn" data-go="squad" type="button">Squad</button></section></div></div>
@@ -163,7 +177,7 @@ const SCREENS = {
     if (match) return { veto: vetoView, plans: plansView, live: liveView, half: liveView, done: resultView }[match.state]();
     if (S.over) return SCREENS.home();
     const bad = problem(), t = totals(S.squad), o = opponent(S), at = eventAt(S.day);
-    return `<div class="live" style="max-width:860px"><div class="head"><p class="mono muted event-line">${EMBLEMS.icon(S.event.name)}${esc(S.event.name)}, day ${at.day}</p><h1>${esc(orgOf(S.org).name)} vs ${esc(o.name)}</h1><p class="muted">Best of three maps. ${likes(o)}</p></div>
+    return `<div class="live" style="max-width:860px"><div class="head"><p class="mono muted event-line">${EMBLEMS.icon(S.event.name)}${esc(S.event.name)}, day ${at.day}</p><h1>${esc(orgOf(S.org).name)} vs ${esc(o.name)}</h1><p class="muted">Best of three maps.${knows(S, o.tag) ? ` ${likes(o)}` : ''}</p></div>
       <div class="stack" style="gap:32px">${duel(t, o, true)}
       <div>${lastChance(S) ? `<p class="muted">Playing this match clears ${esc(byId[S.short.id].name)} from your shortlist.</p>` : ''}<p class="muted">Your five is locked in once the veto starts.</p><p id="msg" class="error" style="min-height:20px;margin-bottom:8px">${esc(ui.msg || bad)}</p><div class="row"><button class="btn btn-primary btn-lg" data-act="start-veto" data-k="start-veto" type="button">Start the map veto</button><button class="btn btn-ghost btn-lg" data-go="squad" type="button">Edit squad</button></div></div></div></div>`;
   },
@@ -390,7 +404,7 @@ function detail(id) {
   if (!sheet.open) from = document.activeElement;
   const offered = !test && S.report?.kind === 'report' && S.report.i >= S.report.ids.length && S.report.ids.includes(id);
   const sale = S.over ? '' : canSell(S, id) ? `<button class="btn" data-act="sell" data-id="${id}" type="button">Sell for ${num(worth(id))}</button>` : '', keep = S.over || sale ? '' : `<p class="muted" style="margin-top:12px">You can’t sell ${esc(c.name)} right now, because the rest couldn’t fill five roles under the cap.</p>`;
-  sheet.innerHTML = `<div class="between" style="margin-bottom:16px"><h2 class="title" id="sheet-title">${esc(c.name)}</h2><button class="btn" data-act="close" type="button">Close</button></div><div class="detail" data-rarity="${c.rarity}">${card(id)}<div><p>${esc(c.team)}, ${esc(c.event)}</p><p class="muted">${c.placement ? `Finished ${ord(c.placement)}. ` : ''}Played mostly ${c.agents.map(a => a === 'kayo' ? 'KAY/O' : cap1(a)).join(', ')}.</p>
+  sheet.innerHTML = `<div class="grab" aria-hidden="true"></div><div class="between" style="margin-bottom:16px"><h2 class="title" id="sheet-title">${esc(c.name)}</h2><button class="btn" data-act="close" type="button">Close</button></div><div class="detail" data-rarity="${c.rarity}">${card(id)}<div><p>${esc(c.team)}, ${esc(c.event)}</p><p class="muted">${c.placement ? `Finished ${ord(c.placement)}. ` : ''}Played mostly ${c.agents.map(a => a === 'kayo' ? 'KAY/O' : cap1(a)).join(', ')}.</p>
     <div style="margin:16px 0">${ATTRS.map(a => `<div class="attr"><span>${cap1(a)}</span><span class="bar"><i style="width:${c.attributes[a]}%"></i></span><span class="mono">${c.attributes[a]}</span></div>`).join('')}</div>
     ${own ? S.over ? `<p class="muted">${at ? `Finished the season in your five as ${at}.` : 'Finished the season on your bench.'}</p>` : `<p class="muted">${at ? `In your five as ${at}.` : 'On your bench.'}</p><div class="row" style="margin-top:12px">${at ? `<button class="btn" data-act="drop" data-id="${at}" type="button">Move to bench</button>` : `<button class="btn btn-primary" data-act="add" data-id="${id}" type="button">Play as ${slot}</button>`}${sale}</div>${keep}`
       : offered ? offer(id, 'btn btn-primary', true) : S.short?.id === id && !S.over ? `<p class="muted">On your shortlist.</p>${offer(id, 'btn btn-primary')}` : `<p class="muted">Signing fee: ${coins(fee(id))}. Look for them in scouting reports.</p>`}</div></div>`;
@@ -401,21 +415,23 @@ function detail(id) {
 function makeRoom(id) {
   const c = byId[id], used = Object.values(S.squad), short = S.coins < fee(id), outs = makesRoom(S, id).sort((a, b) => used.includes(a) - used.includes(b) || worth(a) - worth(b));
   if (!sheet.open) from = document.activeElement;
-  sheet.innerHTML = `<div class="between" style="margin-bottom:8px"><h2 class="title" id="sheet-title">Sell someone to sign ${esc(c.name)}</h2><button class="btn" data-act="close" type="button">Cancel</button></div><p class="muted">${esc(c.name)} costs ${coins(fee(id))}. You have ${coins(S.coins)}${S.owned.length >= ROSTER ? ' and no free spot' : ''}. Selling any of these players is enough${short ? '' : ' to make room'}.</p>
+  sheet.innerHTML = `<div class="grab" aria-hidden="true"></div><div class="between" style="margin-bottom:8px"><h2 class="title" id="sheet-title">Sell someone to sign ${esc(c.name)}</h2><button class="btn" data-act="close" type="button">Cancel</button></div><p class="muted">${esc(c.name)} costs ${coins(fee(id))}. You have ${coins(S.coins)}${S.owned.length >= ROSTER ? ' and no free spot' : ''}. Selling any of these players is enough${short ? '' : ' to make room'}.</p>
     <ul class="list room" style="margin-top:16px">${outs.map(o => { const p = byId[o]; return `<li data-rarity="${p.rarity}"><span><b>${esc(p.name)}</b> <span class="mono">${p.overall}</span><span class="mono muted">${cap1(p.role)}${used.includes(o) ? ', in your five' : ''}. Leaves ${coins(S.coins + worth(o) - fee(id))}</span></span>${rarity(p.rarity)}<button class="btn" data-act="sell-sign" data-id="${id}" data-out="${o}" aria-label="Sell ${esc(p.name)} for ${coins(worth(o))} and sign ${esc(c.name)}" type="button">Sell for ${num(worth(o))}</button></li>`; }).join('')}</ul>`;
   if (!sheet.open) sheet.showModal();
 }
-// Selling a legendary takes a second press.
-function sure(b) {
-  const id = b.dataset.out || b.dataset.id, at = +b.dataset.asked || 0;
-  if (byId[id].rarity !== 'legendary' || at && Date.now() - at > 350) return true;
-  if (!at) { b.dataset.asked = Date.now(); b.textContent = `Confirm sale for ${num(worth(id))}`; b.setAttribute('aria-label', `Confirm: sell ${byId[id].name}, a legendary, for ${coins(worth(id))}`); say(`Press again to sell ${byId[id].name}.`); }
-  return false;
+// Selling a legendary asks first. joining is who the sale makes room for, if anyone.
+let onYes = null, asked = 0;
+function sure(id, yes, joining) {
+  const c = byId[id], at = ROLES.find(r => S.squad[r] === id), deal = joining ? `Sell for ${num(worth(id))} and sign` : `Sell for ${num(worth(id))}`;
+  if (c.rarity !== 'legendary') return yes();
+  onYes = yes; asked = Date.now();
+  ask.innerHTML = `<h2 class="section" id="ask-title">Sell ${esc(c.name)}?</h2><div data-rarity="${c.rarity}" style="margin-top:8px">${rarity(c.rarity)}</div><p class="muted" id="ask-text">You get ${coins(worth(id))}, half their signing fee${joining ? `, and sign ${esc(byId[joining].name)} for ${coins(fee(joining))}` : ''}. ${at ? `They play ${at} in your five. ` : ''}To get them back, you’d have to find them in a report and pay ${coins(fee(id))}.</p><div class="ask-row"><button class="btn" data-act="ask-no" type="button" autofocus>Keep ${esc(c.name)}</button><button class="btn btn-primary" data-act="ask-ok" type="button">${deal}</button></div>`;
+  ask.showModal();
 }
 function signed(id, out) {
   const c = byId[id], at = ROLES.find(r => S.squad[r] === id);
-  ui.slot = null; ui.msg = `${out ? `${byId[out].name} is sold and ` : ''}${c.name} signs for ${coins(fee(id))}. ${at ? `They join your five as ${at}.` : 'They’re on your bench.'}${problem() ? ` ${problem()}` : ''}`; ui.bad = !!problem();
-  save(); say(ui.msg); if (sheet.open) { from = null; sheet.close(); } go('squad'); app.focus({ preventScroll: true });
+  ui.slot = null; ui.msg = ''; ui.bad = !!problem(); toast(`${c.name} signs for ${coins(fee(id))}`, `${out ? `${byId[out].name} is sold. ` : ''}${at ? `They join your five as ${at}.` : 'They’re on your bench.'}`);
+  save(); if (sheet.open) { from = null; sheet.close(); } go('squad'); app.focus({ preventScroll: true });
 }
 
 // --- Actions ---
@@ -423,8 +439,8 @@ function put(id, slot) {
   const c = byId[id], old = S.squad[slot], twin = ROLES.find(r => r !== slot && S.squad[r] && byId[S.squad[r]].pid === c.pid);
   if (twin) delete S.squad[twin];
   S.squad[slot] = id; const t = totals(S.squad), over = t.salary - CAP;
-  ui.bad = over > 0; ui.msg = `${c.name} ${old ? `replaces ${byId[old].name}` : `joins as ${slot}`}.${twin ? ` The other ${c.name} card moves to the bench.` : ''}${over > 0 ? ` You're ${over} over the cap, so swap in someone cheaper before you play.` : ''}`;
-  ui.slot = null; save(); say(ui.msg);
+  ui.bad = over > 0; ui.msg = ''; toast(`${c.name} ${old ? `replaces ${byId[old].name}` : `joins as ${slot}`}`, twin ? `The other ${c.name} card moves to the bench.` : '');
+  ui.slot = null; save(); if (ui.bad) say(problem());
 }
 const ACTS = {
   'org-region'(b) { ui.org = ORGS.find(o => o.region === b.dataset.id).tag; draw(); },
@@ -443,22 +459,24 @@ const ACTS = {
   },
   'reveal-all'() { clearTimeout(building); EFFECTS.stop(); const o = report(); o.i = o.ids.length; save(); draw(); app.focus({ preventScroll: true }); },
   sign(b) { const id = b.dataset.id; if (canSign(S, id)) { sign(S, id); signed(id); } else makeRoom(id); },
-  'sell-sign'(b) { const { id, out } = b.dataset; if (sure(b) && sign(S, id, out)) signed(id, out); },
-  shortlist(b) { const id = b.dataset.id; shortlist(S, id); ui.msg = `${byId[id].name} is on your shortlist.`; save(); say(ui.msg); if (sheet.open) { from = null; sheet.close(); } go('scouting', true); app.focus({ preventScroll: true }); },
+  'sell-sign'(b) { const { id, out } = b.dataset; sure(out, () => { if (sign(S, id, out)) signed(id, out); }, id); },
+  'ask-no'() { ask.close(); },
+  'ask-ok'() { if (Date.now() - asked < 350) return; ask.close(); onYes(); },
+  shortlist(b) { const id = b.dataset.id; shortlist(S, id); ui.msg = ''; save(); toast(`${byId[id].name} is on your shortlist`, until()); if (sheet.open) { from = null; sheet.close(); } go('scouting', true); app.focus({ preventScroll: true }); },
   pass() { S.report = null; ui.msg = ''; save(); go('scouting'); app.focus({ preventScroll: true }); },
-  sell(b) { const id = b.dataset.id; if (!sure(b) || !sell(S, id)) return; const bad = problem(); ui.slot = null; ui.bad = !!bad; ui.msg = `${byId[id].name} is sold for ${coins(worth(id))}.${bad ? ` ${bad}` : ''}`; save(); say(ui.msg); from = null; sheet.close(); go('squad'); app.focus({ preventScroll: true }); },
+  sell(b) { const id = b.dataset.id; sure(id, () => { if (!sell(S, id)) return; ui.slot = null; ui.msg = ''; ui.bad = !!problem(); toast(`${byId[id].name} is sold`, `You get ${coins(worth(id))}.`); save(); from = null; sheet.close(); go('squad'); app.focus({ preventScroll: true }); }); },
   'end-test'() { go('designs'); },
-  'auto-start'() { S.squad = Object.fromEntries(S.report.ids.map(id => [byId[id].role, id])); S.report = null; ui.bad = !!problem(); ui.msg = problem() || 'Your first five is ready.'; save(); go(problem() ? 'squad' : 'home'); },
+  'auto-start'() { S.squad = Object.fromEntries(S.report.ids.map(id => [byId[id].role, id])); S.report = null; ui.bad = !!problem(); ui.msg = ''; if (!problem()) toast('Your first five is ready'); save(); go(problem() ? 'squad' : 'home'); },
   slot(b) { ui.slot = ui.slot === b.dataset.slot ? null : b.dataset.slot; ui.msg = ''; ui.bad = false; draw(); if (ui.slot) $('bench').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); },
   place(b) { const s = ui.slot; put(b.dataset.id, s); draw(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); document.querySelector(`[data-k="slot-${s}"]`)?.focus({ preventScroll: true }); },
-  auto() { const b = bestFive(S.owned); ui.slot = null; ui.bad = !b; if (b) { S.squad = b; ui.msg = 'This is your strongest five under the cap.'; save(); } else ui.msg = 'Meet your first five before you pick a squad.'; say(ui.msg); draw(); },
+  auto() { const b = bestFive(S.owned); ui.slot = null; ui.bad = !b; if (b) { S.squad = b; ui.msg = ''; toast('This is your strongest five under the cap'); save(); } else { ui.msg = 'Meet your first five before you pick a squad.'; say(ui.msg); } draw(); },
   sample(b) { sample = b.dataset.id; draw(); },
   design(b) { design = b.dataset.id; try { localStorage.setItem(LOOK, design); } catch {} say(`Cards now use ${DESIGNS[design].name}.`); draw(); },
   'test-report'() { const copy = { ...JSON.parse(JSON.stringify(S)), report: null, over: false, reports: 1 }; scout(copy); test = { ...copy.report, kind: 'test' }; reveal(); },
   detail(b) { detail(b.dataset.id); },
   close() { sheet.close(); },
   add(b) { const c = byId[b.dataset.id]; put(c.id, c.role); sheet.close(); go('squad'); },
-  drop(b) { const c = byId[S.squad[b.dataset.id]]; delete S.squad[b.dataset.id]; ui.msg = `${c.name} moves to the bench.`; ui.bad = false; save(); sheet.close(); go('squad'); },
+  drop(b) { const c = byId[S.squad[b.dataset.id]]; delete S.squad[b.dataset.id]; ui.msg = ''; toast(`${c.name} moves to the bench`); ui.bad = false; save(); sheet.close(); go('squad'); },
   mine() { ui.mine = !ui.mine; draw(); },
   'start-veto'() { const p = problem(); if (p) { ui.msg = p; say(p); return draw(); } match = Object.assign(startSeries(S), { feed: [], streak: 0 }); ui.map = null; ui.msg = ''; settle(); tick(); },
   map(b) { ui.map = b.dataset.id; ui.msg = ''; draw(); },
@@ -478,7 +496,7 @@ const ACTS = {
   'next-season'() { S.trophies.unshift({ season: S.season, line: headline(S), org: S.org }); newSeason(S, S.season + 1); reset(); go('home'); },
   'new-player'() { S = newSeason({ trophies: [], org: null }, 1); reset(); go('org'); },
   reset() { S = demo(); reset(); go('org'); },
-  skip() { if (!S.org) { say('Choose your org before you skip ahead.'); return go('org'); } if (S.over) return go('recap'); if (S.starter) { say('Meet your first five before you skip ahead.'); return go('home'); } S.report = null; S.squad = bestFive(S.owned) || S.squad; reset(); while (!S.over) { autoScout(S); autoMatch(S); } save(); go('recap'); },
+  skip() { if (!S.org) { toast('Choose your org before you skip ahead'); return go('org'); } if (S.over) return go('recap'); if (S.starter) { toast('Meet your first five before you skip ahead'); return go('home'); } S.report = null; S.squad = bestFive(S.owned) || S.squad; reset(); while (!S.over) { autoScout(S); autoMatch(S); } save(); go('recap'); },
 };
 function reset() { clearTimeout(timer); test = match = null; Object.assign(ui, { slot: null, msg: '', bad: false, q: '', role: 'all', focus: '', mine: false, org: null, map: null }); save(); }
 
@@ -514,9 +532,22 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 // After a reveal, stats wait until the pointer has left the card once.
 document.addEventListener('pointerout', e => { const f = e.target.closest?.('.flip'); if (f && !f.contains(e.relatedTarget)) delete f.dataset.quiet; });
 document.addEventListener('input', e => { const t = e.target; if (t.id === 'q') { ui.q = t.value; const p = t.selectionStart; draw(); const q = $('q'); q.focus({ preventScroll: true }); q.setSelectionRange(p, p); } });
-document.addEventListener('change', e => { const { id, value } = e.target; if (id in ui && id !== 'q') { ui[id] = value; draw(); $(id)?.focus({ preventScroll: true }); } });
+document.addEventListener('change', e => { const { id, name, value } = e.target; if (name === 'focus') { ui.focus = value; return draw(); } if (id in ui && id !== 'q') { ui[id] = value; draw(); $(id)?.focus({ preventScroll: true }); } });
 $('nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); test = null; go(a.hash.slice(1)); app.focus({ preventScroll: true }); } });
-sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); if (e.target === sheet && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) sheet.close(); });
+// On phones the sheet is a drawer: pull it down to close it, unless you're scrolling its content.
+{
+  let y = 0, t0 = 0, pull = null;
+  const phone = matchMedia('(max-width: 860px)'), show = n => { sheet.style.transform = n ? `translateY(${n}px)` : ''; sheet.style.setProperty('--pull', n / sheet.offsetHeight); };
+  sheet.addEventListener('touchstart', e => { pull = phone.matches && e.touches.length === 1 && sheet.scrollTop <= 0 ? 0 : null; y = e.touches[0].clientY; t0 = e.timeStamp; }, { passive: true });
+  sheet.addEventListener('touchmove', e => {
+    if (pull === null) return; const dy = e.touches[0].clientY - y;
+    if (!pull && dy < 4) { if (dy < -4) pull = null; return; }
+    if (e.cancelable) e.preventDefault(); pull = Math.max(1, dy); sheet.dataset.drag = ''; show(pull);
+  }, { passive: false });
+  const end = e => { if (!pull) return; const go = e.type === 'touchend' && (pull > sheet.offsetHeight * .3 || pull > 40 && pull / (e.timeStamp - t0) > .5); pull = null; delete sheet.dataset.drag; sheet.offsetHeight; show(0); if (go) sheet.close(); };
+  sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+}
 sheet.addEventListener('close', () => { if (from?.isConnected) from.focus({ preventScroll: true }); });
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== view && SCREENS[v]) go(v); });
 const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto && S.live.t ? S.live : null; go(location.hash.slice(1) || 'home'); };
