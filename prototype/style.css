@@ -231,7 +231,7 @@ button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{b
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 24px;padding:0}
 .steps li{display:grid;justify-items:center;gap:6px;padding-top:10px;border-top:2px solid var(--line);font:400 12px/16px var(--font-mono);color:var(--ink-muted)}.steps .mark{width:24px;height:24px}
 .steps li.did{border-color:var(--ink-muted)}.steps li[aria-current]{border-color:var(--ink);color:var(--ink)}.steps li:not(.did,[aria-current]) .mark{opacity:.45}
-.choices.two-up{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+.side-pick{position:absolute;inset:0;display:grid;align-content:center;gap:8px;padding:12px;background:rgb(0 0 0/.78);scroll-margin:80px 0}.side-pick p{margin:0 0 4px;text-align:center;font-size:14px;line-height:20px;color:var(--ink-muted)}.side-pick p b{display:block;font:600 16px/24px var(--font-sans);color:var(--ink)}.side-pick .btn{min-height:48px;justify-content:space-between}
 .confirm{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px;padding:16px 0;background:linear-gradient(transparent,var(--page) 30%)}
 .confirm .btn{min-width:200px}
 .series-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--line-subtle)}.series-head>:last-child{justify-self:end;text-align:right;flex-direction:row-reverse}.series-head b{font-size:16px;font-weight:500}
@@ -245,7 +245,6 @@ button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{b
 #turn:focus{outline:0}
 @media (max-width:860px){
   .map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.map-body{padding:10px 12px 12px}.map-body .bar{display:none}.map-body .vs{grid-template-columns:1fr auto}
-  .choices.two-up{grid-template-columns:minmax(0,1fr)}
   .confirm{bottom:calc(60px + env(safe-area-inset-bottom));padding:12px 0}.confirm .btn{flex:1;min-width:0}.confirm .error:empty{display:none}
   .series{grid-template-columns:minmax(0,1fr);gap:8px}.series li{display:grid;grid-template-columns:112px 1fr;align-items:center}.series .art{height:100%;aspect-ratio:auto}
   .on-map .art{height:200px}

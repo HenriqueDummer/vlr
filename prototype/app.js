@@ -213,19 +213,19 @@ function vetoView() {
     : t.act === 'ban' ? ['Ban a map', 'Take away a map that suits them more than you.'] : t.act === 'pick' ? ['Pick a map', 'Choose one you want to play. They choose which side to start on.']
     : [`Choose your side on ${t.map}`, `${m.maps.find(g => g.map === t.map).by ? 'They picked this map, so you choose the side.' : 'You had the first ban, so you choose the side on the last map.'} You swap after 12 rounds. Lead by three or more at halftime and you carry momentum into the second half.`];
   const steps = VETO.map((act, i) => ({ act, who: i % 2 ? rival(m.first) : m.first, map: m.veto[i]?.map })).concat({ act: 'last', map: m.veto[6]?.map });
-  const sideCard = side => { const y = sideScore(m.t.attrs, side), o = sideScore(m.o.attrs, flipSide(side)), a = MAPS[t.map].atk; return `<button class="choice" data-act="side" data-id="${side}" data-k="side-${side}" type="button"><b>Start on ${side}</b><span class="vs${y >= o ? ' lead' : ''}"><span>You</span><span class="bar"><i style="width:${y}%"></i></span><span>${y}</span></span><span class="vs${o >= y ? ' lead' : ''}"><span>Them</span><span class="bar"><i style="width:${o}%"></i></span><span>${o}</span></span><span class="muted">Your ${side} against their ${flipSide(side)}. ${side === 'attack' ? 'Attackers' : 'Defenders'} win ${side === 'attack' ? a : 100 - a}% of rounds here.</span></button>`; };
+  const sideButton = side => `<button class="btn" data-act="side" data-id="${side}" data-k="side-${side}" aria-label="Start on ${side}, you ${sideScore(m.t.attrs, side)}, them ${sideScore(m.o.attrs, flipSide(side))}" type="button"><b>${cap1(side)}</b><span class="mono muted">${sideScore(m.t.attrs, side)} : ${sideScore(m.o.attrs, flipSide(side))}</span></button>`;
   const tile = map => {
     const v = m.veto.find(x => x.map === map), g = m.maps.findIndex(x => x.map === map), y = mapScore(m.t.attrs, map), o = mapScore(m.o.attrs, map), can = mine && t.act !== 'side' && !v, on = can && ui.map === map;
     const label = !v || v.act === 'ban' ? '' : `Map ${g + 1}${v.act === 'pick' ? '' : `, ${picked(m.maps[g]).toLowerCase()}`}`;
     const by = verb => `<span class="by">${verb} by ${mark(v.who === 'you' ? S.org : m.o.tag)}<span class="sr">${v.who === 'you' ? 'you' : them}</span></span>`;
     const set = m.maps[g]?.side, chose = set && (m.maps[g].by ? rival(m.maps[g].by) : m.first);
     const badge = set ? `<span class="side-badge">${mark(chose === 'you' ? S.org : m.o.tag)}<span><span class="sr">${chose === 'you' ? 'You' : them} </span>picks ${chose === 'you' ? set : flipSide(set)}</span></span>` : '';
+    const pick = mine && t.act === 'side' && t.map === map ? `<div class="side-pick" role="group" aria-label="Your starting side on ${map}"><p><b>${map}</b>Start on</p>${sideButton('defense')}${sideButton('attack')}</div>` : '';
     const inner = `${art(map)}${badge}<span class="map-body"><b>${map}</b>${label ? `<span class="mono label">${label}</span>` : ''}${v?.act === 'ban' ? by('Banned') : v ? `${v.act === 'pick' ? by('Picked') : ''}` : `<span class="vs${y >= o ? ' lead' : ''}"><span>You</span><span class="bar"><i style="width:${y}%"></i></span><span>${y}</span></span><span class="vs${o >= y ? ' lead' : ''}"><span>Them</span><span class="bar"><i style="width:${o}%"></i></span><span>${o}</span></span>`}</span>`;
-    return can ? `<button class="map-tile" data-act="map" data-id="${map}" data-k="map-${map}" aria-pressed="${on}" type="button">${inner}</button>` : `<div class="map-tile" data-state="${v ? v.act : 'open'}">${inner}</div>`;
+    return can ? `<button class="map-tile" data-act="map" data-id="${map}" data-k="map-${map}" aria-pressed="${on}" type="button">${inner}</button>` : `<div class="map-tile" data-state="${v ? v.act : 'open'}">${inner}${pick}</div>`;
   };
   return `<div class="veto"><div class="head"><p class="mono muted">Map veto against ${them}</p><h1 tabindex="-1" id="turn">${title}</h1><p class="muted">${help}</p></div>
     <ol class="steps" aria-label="Veto order">${steps.map((x, i) => `<li${t && t.act !== 'side' && i === n ? ' aria-current="step"' : ''}${x.map ? ' class="did"' : ''}>${x.who ? mark(x.who === 'you' ? S.org : m.o.tag) : '<span class="mark"></span>'}<span>${x.act === 'last' ? 'Last' : cap1(x.act)}</span><span class="sr">${x.who ? `by ${x.who === 'you' ? 'you' : them}` : ''}${x.map ? `: ${x.map}` : ''}</span></li>`).join('')}</ol>
-    ${mine && t.act === 'side' ? `<div class="choices two-up">${sideCard('attack')}${sideCard('defense')}</div>` : ''}
     <div class="map-grid" role="group" aria-label="Maps">${Object.keys(MAPS).map(tile).join('')}</div>
     ${!t || mine && t.act !== 'side' ? `<div class="confirm"><p id="msg" class="error">${esc(ui.msg)}</p>${t ? `<button class="btn btn-primary btn-lg" data-act="veto-ok" data-k="veto-ok" type="button">${ui.map && open.includes(ui.map) ? `${cap1(t.act)} ${ui.map}` : `${cap1(t.act)} a map`}</button>` : '<button class="btn btn-primary btn-lg" data-act="to-plans" data-k="to-plans" type="button">Prepare map 1</button>'}</div>` : ''}</div>`;
 }
@@ -253,13 +253,14 @@ function round() {
 }
 function end() { const m = match; m.why = reason(m, m.maps[m.cur]); m.done = finishMatch(S, m); m.state = 'done'; save(); clearTimeout(timer); say(`${m.us > m.them ? 'Win' : 'Loss'}, ${m.us} to ${m.them}. ${m.why}`); }
 // After a step that needs you, move to the top and read out the new heading.
-function settle() { save(); draw(); scrollTo({ top: 0 }); $('turn')?.focus({ preventScroll: true }); }
+function settle() { save(); draw(); scrollTo({ top: 0 }); $('turn')?.focus({ preventScroll: true }); showSide(); }
+const showSide = () => document.querySelector('.side-pick')?.scrollIntoView({ block: 'nearest' });
 // Their veto moves and the rounds play on a timer, only while you are on this screen.
 function tick() {
   clearTimeout(timer); const m = match; if (!m || view !== 'match') return;
   if (m.state === 'veto' && turn(m)?.who === 'them') timer = setTimeout(() => {
     const t = turn(m); theirMove(m); const g = m.maps.find(x => x.map === t.map), did = m.veto.filter(v => v.act !== 'left').pop();
-    say(t.act === 'side' ? `They choose ${flipSide(g.side)} on ${t.map}, so you start on ${g.side}.` : `They ${t.act} ${did.map}.`); save(); draw(); tick();
+    say(t.act === 'side' ? `They choose ${flipSide(g.side)} on ${t.map}, so you start on ${g.side}.` : `They ${t.act} ${did.map}.`); save(); draw(); showSide(); tick();
   }, calm.matches ? 60 : 900);
   if (m.state === 'live') timer = setTimeout(() => { const cur = m.cur; round(); save(); if (m.cur !== cur || m.state === 'done') settle(); else draw(); if (m.state === 'half') { say('Halftime. Check your plan for the second half.'); document.querySelector('.half h2')?.focus({ preventScroll: true }); } tick(); }, calm.matches ? 60 : 300);
 }
