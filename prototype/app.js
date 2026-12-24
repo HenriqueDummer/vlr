@@ -40,7 +40,7 @@ function duel(t, o, big) {
     <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}</span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
     ${t.n ? `<p class="muted duel-sum">${ahead ? `You lead ${ahead} of 5 stats.` : 'They lead every stat.'} Bright means ahead.</p>` : ''}</section>`;
 }
-const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8 };
+const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), starter: (x, y) => x === y || x + y === 8 };
 function backArt(kind) { let on = '', off = ''; for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) BACKS[kind](x, y) ? on += dot(x, y) : off += dot(x, y); return `<svg viewBox="0 0 90 90" aria-hidden="true"><path class="unlit" d="${off}"/><path class="lit" d="${on}"/></svg>`; }
 
 // --- Pieces ---
@@ -68,7 +68,12 @@ function problem() {
   return '';
 }
 const report = () => test || S.report;
-const artOf = focus => !focus ? 'match' : ROLES.includes(focus) ? 'role' : 'region';
+// A focused report shows its role icon or region logo in dots. Roles take the glow color; regions keep their own.
+function focusArt(focus) {
+  if (!focus) return backArt('match');
+  const src = SCOUT_ART[focus][devicePixelRatio >= 1.5 ? 'dots' : 'coarse'];
+  return ROLES.includes(focus) ? `<span class="scout-art role" style="--art:url(${src})"></span>` : `<img class="scout-art" src="${src}" alt="">`;
+}
 const coins = n => `${num(n)} ${n === 1 ? 'coin' : 'coins'}`;
 // What it takes to sign someone, shown wherever a player is on offer.
 function offer(id, button = 'btn', withShortlist = false) {
@@ -133,7 +138,7 @@ const SCREENS = {
       : `<div><h2 class="title">${n ? `${n} ${n === 1 ? 'report' : 'reports'} ready` : 'No reports waiting'}</h2><p class="muted">You get one for every win, and one when an event starts.</p></div>${n ? `<label class="field"><span class="mono muted">Focus</span><select id="focus"><option value="">Anyone, free</option><optgroup label="Role, ${FOCUS_FEE} coins">${ROLES.map(opt).join('')}</optgroup><optgroup label="Region, ${FOCUS_FEE} coins">${REGIONS.map(opt).join('')}</optgroup></select></label><button class="btn btn-primary btn-lg" data-act="scout" data-k="scout" type="button"${broke ? ' disabled' : ''}>${aim ? `Open for ${FOCUS_FEE} coins` : 'Open report'}</button>${broke ? `<p class="muted">You need ${coins(FOCUS_FEE - S.coins)} more to choose a focus.</p>` : ''}` : '<button class="btn btn-primary btn-lg" data-go="home" type="button">Go to your next match</button>'}`;
     const c = S.short && byId[S.short.id];
     return `${head('Scouting', 'Each report finds five players you don’t have. Sign one, shortlist one or pass.')}${ui.msg ? `<p id="msg" style="margin:-12px 0 16px">${esc(ui.msg)}</p>` : ''}
-      <div class="hero"><section class="panel next scout"><div class="pack-art">${backArt(artOf(aim))}</div><div class="stack">${main}</div></section>
+      <div class="hero"><section class="panel next scout"><div class="pack-art">${focusArt(aim)}</div><div class="stack">${main}</div></section>
       <div class="stack"><section class="panel"><h2 class="section">Shortlist</h2>${c && !S.over ? `<div class="short-row">${card(c.id, 'detail')}<div><p class="muted">${until()}</p>${offer(c.id)}</div></div>` : '<p class="muted">Found someone you can’t afford? Shortlist them, and they wait while you save.</p>'}</section>
       <section class="panel between"><div><h2 class="section">${S.owned.length} of ${ROSTER} players</h2><p class="muted">${free ? `${free} free ${free === 1 ? 'spot' : 'spots'}` : 'Sell someone before you sign'}</p></div><button class="btn" data-go="squad" type="button">Squad</button></section></div></div>
       <section class="sec"><h2 class="section" style="margin-bottom:12px">Chances and fees</h2><div class="panel odds">${TIERS.map(k => `<div>${rarity(k)}<p class="stat" style="margin-top:4px">${ODDS[k]}%</p><p class="mono muted">Sign ${num(FEE[k])}</p><p class="mono muted">Sell ${num(FEE[k] / 2)}</p></div>`).join('')}</div>
@@ -185,7 +190,7 @@ function stage() {
   if (o.i >= n) return decide(o);
   const c = byId[o.ids[o.i]], big = TIERS.indexOf(c.rarity) > 1;
   return `<div class="stage"><h1 style="font-size:24px;line-height:32px;letter-spacing:-.96px">${esc(reportName(o))}</h1><div class="tray" aria-hidden="true">${o.ids.map((id, k) => k < o.i ? `<span class="seen" data-rarity="${byId[id].rarity}">${byId[id].overall}${pips(byId[id].rarity)}</span>` : `<span class="${k === o.i ? 'on' : ''}">${k + 1}</span>`).join('')}</div>
-    <button class="flip" id="flip" data-act="flip" data-open="false" data-k="flip" aria-label="Reveal player ${o.i + 1} of ${n}" type="button"><span class="flip-in"><span class="back"${big ? ` style="--glow:var(--${c.rarity})"` : ''}>${backArt(o.kind === 'starter' ? 'starter' : artOf(o.focus))}</span><span class="flip-front" aria-hidden="true">${card(c.id, '', 'span')}</span></span></button>
+    <button class="flip" id="flip" data-act="flip" data-open="false" data-k="flip" aria-label="Reveal player ${o.i + 1} of ${n}" type="button"><span class="flip-in"><span class="back"${big ? ` style="--glow:var(--${c.rarity})"` : ''}>${o.kind === 'starter' ? backArt('starter') : focusArt(o.focus)}</span><span class="flip-front" aria-hidden="true">${card(c.id, '', 'span')}</span></span></button>
     <p id="cap" class="muted" style="min-height:20px">Player ${o.i + 1} of ${n}. ${big ? 'This one glows.' : 'Press the card to reveal it.'}</p><button class="btn" data-act="reveal-all" type="button">Reveal all</button></div>`;
 }
 function decide(o) {
