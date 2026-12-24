@@ -34,10 +34,10 @@ function print(attrs, rows = 10) {
 // Two teams side by side: your numbers on the left, theirs on the right, and the side that leads is brighter.
 function duel(t, o, big) {
   const us = orgOf(S.org).name, plus = Math.round(t.chem / 12), side = (a, b) => a > b ? 'you' : b > a ? 'them' : 'even';
-  const rows = ATTRS.map(a => ({ a, y: t.attrs[a] || 0, t: o.attrs[a], on: a === 'support' ? 'both sides' : SIDES.attack.includes(a) ? 'attack' : 'defense' })), ahead = rows.filter(r => r.y > r.t).length;
+  const rows = ATTRS.map(a => ({ a, y: t.attrs[a] || 0, t: o.attrs[a] })), ahead = rows.filter(r => r.y > r.t).length;
   const team = (tag, name, n, note) => `<div class="duel-team">${big ? dots(tag) : ''}<div><p class="duel-name">${big ? '' : mark(tag)}<span>${esc(name)}</span></p><p class="duel-n">${n}</p><p class="mono muted">${note}</p></div></div>`;
   return `<section class="duel${big ? ' big' : ''}" aria-label="Team comparison"><div class="duel-top" data-lead="${side(t.rating + plus, o.power)}">${team(S.org, us, t.n ? t.rating : '–', plus ? `+${plus} chemistry` : 'No chemistry')}<p class="mono muted">Rating</p>${team(o.tag, o.name, o.power, '&nbsp;')}</div>
-    <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}. Counts on ${r.on}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}<small>${r.on}</small></span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
+    <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}</span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
     ${t.n ? `<p class="muted duel-sum">${ahead ? `You lead ${ahead} of 5 stats.` : 'They lead every stat.'} Bright means ahead.</p>` : ''}</section>`;
 }
 const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8 };

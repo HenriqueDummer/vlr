@@ -202,7 +202,6 @@ img.emblem{object-fit:contain}
 .duel ul{display:grid;gap:16px;list-style:none;margin:0;padding:0}
 .duel li>div:nth-child(2){display:grid;grid-template-columns:48px 1fr 48px;align-items:baseline;text-align:center}
 .duel li b{font:400 16px/24px var(--font-mono);color:var(--ink-muted);text-align:left}.duel li b:last-child{text-align:right}
-.duel li small{margin-left:8px;font:400 12px/16px var(--font-mono);color:var(--ink-muted)}
 .duel-bar{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
 .duel-bar>i{display:flex;height:6px;background:var(--surface-active);border-radius:3px;overflow:hidden}.duel-bar>i:first-child{justify-content:flex-end}
 .duel-bar i i{border-radius:3px;background:var(--line-control)}
