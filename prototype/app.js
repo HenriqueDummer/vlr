@@ -5,11 +5,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const KEY = 'vcg-demo-3', LOOK = 'vcg-card-design-2';
 let design = 'halftone', sample = 'aspas-2283';
 try { design = DESIGNS[localStorage.getItem(LOOK)] ? localStorage.getItem(LOOK) : design; } catch {}
-let S, view = 'home', ui = { slot: null, role: 'all', q: '', sort: 'overall', mine: false, msg: '', focus: '', org: null }, test = null, match = null, timer = 0, saver = null;
+let S, view = 'home', ui = { slot: null, role: 'all', q: '', sort: 'overall', mine: false, msg: '', focus: '', org: null }, test = null, match = null, parked = null, timer = 0, saver = null;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // A series in progress is saved too, so closing the page doesn't lose it.
-const save = () => { S.live = match && match.state !== 'done' ? match : null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+// During a test match, S is a copy and the real season waits in parked, so nothing is saved.
+const save = () => { if (parked) return; S.live = match && match.state !== 'done' ? match : null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const valid = s => s && 'org' in s && (!s.org || s.event) && Array.isArray(s.moves) && s.owned.every(i => byId[i]) ? s : null;
 const load = () => { try { return valid(JSON.parse(localStorage.getItem(KEY)?.replaceAll('"Kickoff"', '"LOCK//IN"'))); } catch { return null; } };
 const say = t => { $('say').textContent = t; };
@@ -177,7 +178,7 @@ const SCREENS = {
       ${S.trophies.length ? `<section class="sec"><h2 class="section">Past seasons</h2><ol class="list" style="margin-top:8px">${S.trophies.map(t => `<li><span class="team">${t.org ? mark(t.org) : ''}${esc(t.line)}</span><span class="mono muted" style="line-height:20px;white-space:nowrap">Season ${t.season}</span></li>`).join('')}</ol></section>` : ''}`;
   },
   match() {
-    if (match) return { veto: vetoView, plans: plansView, live: liveView, half: liveView, done: resultView }[match.state]();
+    if (match) return `${parked ? `<div class="test-bar"><p class="muted">Test match. Your season isn’t affected.</p><button class="btn" data-act="stop-test" data-k="stop-test" type="button">End test</button></div>` : ''}${{ veto: vetoView, plans: plansView, live: liveView, half: liveView, done: resultView }[match.state]()}`;
     if (S.over) return SCREENS.home();
     const bad = problem(), t = totals(S.squad), o = opponent(S), at = eventAt(S.day);
     return `<div class="live" style="max-width:860px"><div class="head"><p class="mono muted event-line">${EMBLEMS.icon(S.event.name)}${esc(S.event.name)}, day ${at.day}</p><h1>${esc(orgOf(S.org).name)} vs ${esc(o.name)}</h1><p class="muted">Best of three maps.${knows(S, o.tag) ? ` ${likes(o)}` : ''}</p></div>
@@ -302,6 +303,7 @@ function plansView() {
     <div class="head"><h1 tabindex="-1" id="turn">Map ${m.cur + 1}: ${g.map}</h1><p class="muted">You start on ${g.side}. ${g.map} rewards ${MAPS[g.map].keys.join(' and ')}.</p></div>${strip(m)}
     <div class="stack" style="gap:32px;margin-top:32px">${spy()}${[g.side, flipSide(g.side)].map(planPicker).join('')}<div><p id="msg" class="error" style="min-height:20px;margin-bottom:8px">${esc(ui.msg)}</p><button class="btn btn-primary btn-lg" data-act="play-map" data-k="play-map" type="button">Play map ${m.cur + 1}</button></div></div></div>`;
 }
+function star(a) { return match.five.map(id => byId[id]).sort((x, y) => y.attributes[a] - x.attributes[a])[0].name; }
 function reason(m, g) {
   const win = g.us > g.them, by = ['attack', 'defense'].map(side => ({ side, plan: m.plans[side], f: chance(m.t, m.o, { map: g.map, side, plan: m.plans[side] }) })), f = by[0].f, good = by.find(x => x.f.plan > 0), bad = by.find(x => x.f.plan < 0);
   if (win) return good ? `Your ${PLANS[good.plan].as} countered them on ${good.side}.` : f.map > 4 ? `${g.map} suited your five.` : f.gap > 3 ? 'Your five were stronger on paper, and it showed.' : g.lead > 0 ? 'You built a lead before halftime and carried the momentum.' : `A close one that ${star('clutch')} helped you hold.`;
@@ -378,13 +380,13 @@ function liveView() {
     <ol class="feed" id="live-log" aria-label="Rounds played, latest first">${[...(g.story || [])].reverse().map(t => `<li class="${t.big ? 'big' : ''}"><time>${t.us} : ${t.them}</time><p>${line(t)}</p></li>`).join('')}</ol></div>`;
 }
 function resultView() {
-  const m = match, d = m.done, e = d.end, tally = d.line, most = Math.max(...d.kills);
+  const m = match, d = m.done, e = parked ? null : d.end, tally = d.line, most = Math.max(...d.kills);
   return `<div class="live" style="max-width:860px"><div class="score"><h2 class="section">${mark(S.org)}${esc(orgOf(S.org).name)}</h2><p class="score-n">${m.us} : ${m.them}</p><h2 class="section">${mark(m.o.tag)}${esc(m.o.name)}</h2></div>
-    <div style="text-align:center;margin:20px 0 32px"><h1 tabindex="-1" id="turn"><span class="${d.win ? 'win' : 'loss'}">${d.win ? 'Win' : 'Loss'}</span></h1><p style="margin-top:4px">${esc(m.why)}</p><p class="muted">You earn ${d.coins} coins${d.report ? ' and a scouting report' : ''}.</p></div>${strip(m)}
+    <div style="text-align:center;margin:20px 0 32px"><h1 tabindex="-1" id="turn"><span class="${d.win ? 'win' : 'loss'}">${d.win ? 'Win' : 'Loss'}</span></h1><p style="margin-top:4px">${esc(m.why)}</p>${parked ? '' : `<p class="muted">You earn ${d.coins} coins${d.report ? ' and a scouting report' : ''}.</p>`}</div>${strip(m)}
     ${e ? `<section class="panel event-end" style="margin:24px 0">${EMBLEMS.star(e.event) || EMBLEMS.icon(e.event)}<div><h2 class="title">${ord(e.place)} at ${esc(e.event)}</h2><p class="muted">${e.bonus ? `You earn ${e.bonus} more coins. ` : ''}${e.missed ? `You needed the top 4 for ${e.missed}, so you play ${e.next} instead.` : e.next ? `Next up: ${e.next}.` : 'That was the last event of the season.'}${e.next ? ' A new event brings a free scouting report.' : ''}${lastChance(S) && !S.over ? ` It’s your last chance to sign ${esc(byId[S.short.id].name)}.` : ''}</p></div></section>` : ''}
     ${moments(m.maps.flatMap(g => g.story || []), 'Your best rounds', true)}
     <div class="result" style="margin-top:32px"><div><h2 class="section" style="margin-bottom:12px">Match MVP</h2>${card(d.mvp, 'detail')}</div><div><h2 class="section">Kills and deaths</h2><ol class="list" style="margin-top:12px">${d.five.map((id, i) => [byId[id], tally[i]]).sort((a, b) => b[1].k - a[1].k).map(([c, p]) => `<li><span style="flex:0 0 96px">${esc(c.name)}${p.c ? `<span class="mono muted" style="display:block;line-height:16px">${p.c} ${p.c === 1 ? 'clutch' : 'clutches'}</span>` : ''}</span><span class="bar" style="flex:1;align-self:center"><i style="width:${p.k / most * 100}%"></i></span><span class="mono" style="line-height:20px;width:64px;text-align:right">${p.k} / ${p.d}</span></li>`).join('')}</ol>
-    <div class="row" style="margin-top:24px">${S.over ? '<button class="btn btn-primary btn-lg" data-act="leave" data-to="recap" type="button">See your season</button>' : S.reports ? `<button class="btn btn-primary btn-lg" data-act="leave" data-to="scouting" type="button">Scout players</button><button class="btn btn-lg" data-act="leave" data-to="home" type="button">Next day</button>` : '<button class="btn btn-primary btn-lg" data-act="leave" data-to="home" type="button">Next day</button><button class="btn btn-lg" data-act="leave" data-to="squad" type="button">Edit squad</button>'}</div></div></div></div>`;
+    <div class="row" style="margin-top:24px">${parked ? '<button class="btn btn-primary btn-lg" data-act="test-match" type="button">Test another match</button>' : S.over ? '<button class="btn btn-primary btn-lg" data-act="leave" data-to="recap" type="button">See your season</button>' : S.reports ? `<button class="btn btn-primary btn-lg" data-act="leave" data-to="scouting" type="button">Scout players</button><button class="btn btn-lg" data-act="leave" data-to="home" type="button">Next day</button>` : '<button class="btn btn-primary btn-lg" data-act="leave" data-to="home" type="button">Next day</button><button class="btn btn-lg" data-act="leave" data-to="squad" type="button">Edit squad</button>'}</div></div></div></div>`;
 }
 
 // --- Recap image ---
@@ -448,7 +450,7 @@ function detail(id) {
   const sale = S.over ? '' : canSell(S, id) ? `<button class="btn" data-act="sell" data-id="${id}" type="button">Sell for ${num(worth(id))}</button>` : '', keep = S.over || sale ? '' : `<p class="muted" style="margin-top:12px">You can’t sell ${esc(c.name)} right now, because the rest couldn’t fill five roles under the cap.</p>`;
   sheet.innerHTML = `<div class="grab" aria-hidden="true"></div><div class="between" style="margin-bottom:16px"><h2 class="title" id="sheet-title">${esc(c.name)}</h2><button class="btn" data-act="close" type="button">Close</button></div><div class="detail" data-rarity="${c.rarity}">${card(id)}<div><p>${esc(c.team)}, ${esc(c.event)}</p><p class="muted">${c.placement ? `Finished ${ord(c.placement)}. ` : ''}Played mostly ${c.agents.map(a => a === 'kayo' ? 'KAY/O' : cap1(a)).join(', ')}.</p>
     <div style="margin:16px 0">${ATTRS.map(a => `<div class="attr"><span>${cap1(a)}</span><span class="bar"><i style="width:${c.attributes[a]}%"></i></span><span class="mono">${c.attributes[a]}</span></div>`).join('')}</div>
-    ${own ? S.over ? `<p class="muted">${at ? `Finished the season in your five as ${at}.` : 'Finished the season on your bench.'}</p>` : `<p class="muted">${at ? `In your five as ${at}.` : 'On your bench.'}</p><div class="row" style="margin-top:12px">${at ? `<button class="btn" data-act="drop" data-id="${at}" type="button">Move to bench</button>` : `<button class="btn btn-primary" data-act="add" data-id="${id}" type="button">Play as ${slot}</button>`}${sale}</div>${keep}`
+    ${parked ? '<p class="muted">You’re in a test match. End it to change your squad.</p>' : own ? S.over ? `<p class="muted">${at ? `Finished the season in your five as ${at}.` : 'Finished the season on your bench.'}</p>` : `<p class="muted">${at ? `In your five as ${at}.` : 'On your bench.'}</p><div class="row" style="margin-top:12px">${at ? `<button class="btn" data-act="drop" data-id="${at}" type="button">Move to bench</button>` : `<button class="btn btn-primary" data-act="add" data-id="${id}" type="button">Play as ${slot}</button>`}${sale}</div>${keep}`
       : offered ? offer(id, 'btn btn-primary', true) : S.short?.id === id && !S.over ? `<p class="muted">On your shortlist.</p>${offer(id, 'btn btn-primary')}` : `<p class="muted">Signing fee: ${coins(fee(id))}. Look for them in scouting reports.</p>`}</div></div>`;
   if (!sheet.open) sheet.showModal();
 }
@@ -564,16 +566,28 @@ const ACTS = {
   quick() { S.quick = !S.quick; save(); draw(); tick(); },
   pause() { ui.paused = !ui.paused; draw(); tick(); },
   'skip-match'() { clearTimeout(timer); EFFECTS.stop(); ui.paused = false; const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
+  // Straight to the first map: the veto and the plans are filled in at random.
+  'test-match'() {
+    endTest(); clearTimeout(timer); if (sheet.open) sheet.close();
+    let t = JSON.parse(JSON.stringify(S)); if (!t.org || t.over || problem()) t = midSeason(t.org || 'LOUD');
+    parked = { S, match }; S = Object.assign(t, { coins: Math.max(t.coins, 500), quick: S.quick }); match = startSeries(S);
+    for (let u; u = turn(match);) u.who === 'them' ? theirMove(match) : u.act === 'side' ? chooseSide(match, RANDOM.side()) : vetoMap(match, RANDOM.map(match));
+    match.plans = { attack: RANDOM.plan(match, 'attack'), defense: RANDOM.plan(match, 'defense') }; match.state = 'plans'; Object.assign(ui, { msg: '', map: null, paused: false });
+    go('match'); $('turn')?.focus({ preventScroll: true });
+  },
+  'stop-test'() { go('home'); app.focus({ preventScroll: true }); },
   leave(b) { match = null; go(b.dataset.to); },
   async image() {
     const m = $('msg'), blob = await new Promise(r => $('recap').toBlob(r, 'image/png')); m.textContent = 'Saving…';
     try { await saver.save({ filename: `season-${S.season}-recap.png`, data: blob }); m.textContent = 'Image saved.'; } catch { m.textContent = 'The image wasn’t saved. You can try again.'; }
   },
-  'next-season'() { S.trophies.unshift({ season: S.season, line: headline(S), org: S.org }); newSeason(S, S.season + 1); reset(); go('home'); },
-  'new-player'() { S = newSeason({ trophies: [], org: null }, 1); reset(); go('org'); },
-  reset() { S = demo(); reset(); go('org'); },
-  skip() { if (!S.org) { toast('Choose your org before you skip ahead'); return go('org'); } if (S.over) return go('recap'); if (S.starter) { toast('Meet your first five before you skip ahead'); return go('home'); } S.report = null; S.squad = bestFive(S.owned) || S.squad; reset(); while (!S.over) { autoScout(S); autoMatch(S); } save(); go('recap'); },
+  'next-season'() { endTest(); S.trophies.unshift({ season: S.season, line: headline(S), org: S.org }); newSeason(S, S.season + 1); reset(); go('home'); },
+  'new-player'() { endTest(); S = newSeason({ trophies: [], org: null }, 1); reset(); go('org'); },
+  reset() { endTest(); S = demo(); reset(); go('org'); },
+  skip() { endTest(); if (!S.org) { toast('Choose your org before you skip ahead'); return go('org'); } if (S.over) return go('recap'); if (S.starter) { toast('Meet your first five before you skip ahead'); return go('home'); } S.report = null; S.squad = bestFive(S.owned) || S.squad; reset(); while (!S.over) { autoScout(S); autoMatch(S); } save(); go('recap'); },
 };
+// Back to the real season, and to its match if one was in progress.
+function endTest() { if (!parked) return; clearTimeout(timer); EFFECTS.stop(); const { quick } = S; ({ S, match } = parked); parked = null; S.quick = quick; Object.assign(ui, { msg: '', map: null, paused: false }); save(); }
 function reset() { clearTimeout(timer); test = match = null; Object.assign(ui, { slot: null, msg: '', bad: false, q: '', role: 'all', focus: '', mine: false, org: null, map: null }); save(); }
 
 // Tints for the halftone cards: each filter turns white dots into one rarity color.
@@ -596,6 +610,7 @@ function draw() {
 }
 function go(v, keep) {
   if (!SCREENS[v]) v = 'home';
+  if (v !== 'match') endTest();
   if (!S.org && v !== 'designs' && !test) v = 'org';
   if (v === 'org' && S.org && S.results.length) v = 'home';   // too late to switch this season
   if (v !== view && !keep) { ui.slot = null; if (v !== 'squad' && !(v === 'scouting' && view === 'scouting')) ui.msg = ''; }
@@ -631,6 +646,6 @@ const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto &&
 // Saving files only works inside Claude; the button appears once it is ready.
 window.claude?.use?.('downloads').then(d => { saver = d; if (d && view === 'recap') draw(); }).catch(() => {});
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ S }));
+hot?.snapshot?.(() => ({ S: parked?.S || S }));
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 }
