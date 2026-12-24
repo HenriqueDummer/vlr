@@ -132,6 +132,8 @@ dialog::backdrop{background:#000000b8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Event emblems */
+:root{--stage:#f4434b}
+.emblem.red{fill:var(--stage)}
 .emblem{display:block;width:24px;height:24px;fill:currentColor;flex:none}
 .letters{display:block;height:16px;width:auto;fill:currentColor}
 .lockup{display:inline-flex;align-items:center;gap:10px;vertical-align:top}

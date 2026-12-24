@@ -54,18 +54,19 @@ const EMBLEMS = (() => {
   }
 
   const kind = name => name === 'LOCK//IN' ? 'lockin' : name === 'Champions' ? 'champions' : name.startsWith('Masters') ? 'masters' : name === 'Stage 1' ? 'stage1' : name === 'Stage 2' ? 'stage2' : 'cup';
+  const isStage = name => kind(name).startsWith('stage'), tone = name => isStage(name) ? ' red' : '';   // the two stages are red
   const cache = {}, words = {};
   const mark = name => cache[kind(name)] ??= path(MARKS[kind(name)]);
   const letters = (name, cut) => words[name + !!cut] ??= word(name, cut);
   const img = (src, cls, w, h) => `<img class="${cls}" src="${src}" width="${w}" height="${h}" alt="">`;
   return {
-    mark,
+    mark, isStage,
     logo: name => LOGOS[kind(name)],
     // The star alone, in dots. Only the official logos have one.
     star(name) { const l = LOGOS[kind(name)]; return l ? img(sharp() ? l.star : l.starCoarse, 'org-dots', 120, 120) : ''; },
     // The emblem alone. Decorative: the event name is always written next to it.
-    icon: name => LOGOS[kind(name)] ? img(LOGOS[kind(name)].mark, 'emblem', 24, 24) : `<svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="${mark(name)}"/></svg>`,
+    icon: name => LOGOS[kind(name)] ? img(LOGOS[kind(name)].mark, 'emblem', 24, 24) : `<svg class="emblem${tone(name)}" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="${mark(name)}"/></svg>`,
     // Emblem and lettering together, read out as the event name.
-    lockup: (name, big) => { const l = LOGOS[kind(name)]; if (l) return big ? `<span class="official">${img(sharp() ? l.full : l.fullCoarse, 'event-dots', 240, l.h)}<span${/\d/.test(name) ? '' : ' class="sr"'}>${name}</span></span>` : `<span class="official">${name}</span>`; const { w, d } = letters(name, big); return `<span class="lockup"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="${mark(name)}"/></svg><svg class="letters" viewBox="0 0 ${w} 100" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg><span class="sr">${name}</span></span>`; },
+    lockup: (name, big) => { const l = LOGOS[kind(name)]; if (l) return big ? `<span class="official">${img(sharp() ? l.full : l.fullCoarse, 'event-dots', 240, l.h)}<span${/\d/.test(name) ? '' : ' class="sr"'}>${name}</span></span>` : `<span class="official">${name}</span>`; const { w, d } = letters(name, big); return `<span class="lockup"><svg class="emblem${tone(name)}" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="${mark(name)}"/></svg><svg class="letters" viewBox="0 0 ${w} 100" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg><span class="sr">${name}</span></span>`; },
   };
 })();

@@ -20,7 +20,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - Card design: **halftone**, the player's photo printed as fine dots in the rarity color, with stats shown on hover.
 - **You represent a real org**, chosen from Riot's 32 partners for 2027 and 2028 (8 per region). Org logos use the same halftone effect, in white.
 - **Full map veto, attack and defense, and map images** in every match.
-- **LOCK//IN, Masters and Champions use the official VCT logos** in halftone, in their original colors (purple Masters, gold Champions). Only black lettering was recolored, to read on a dark page. The stages and cups keep our own drawings.
+- **LOCK//IN, Masters and Champions use the official VCT logos** in halftone, in their original colors (purple Masters, gold Champions). Only black lettering was recolored, to read on a dark page. The stages and cups keep our own drawings, with the stages in red.
 - **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person, and its picture uses the logos' halftone effect.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
@@ -45,13 +45,13 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 
 ## Design rules
 
-- Dark only. Black, white and gray interface; **color means rarity and nothing else**, except green and red beside the words Win and Loss, the three official event logos, the map images, and soft red on banned maps.
+- Dark only. Black, white and gray interface; **color means rarity and nothing else**, except green and red beside the words Win and Loss, the three official event logos, the map images, soft red on banned maps, and the red Stage 1 and Stage 2 icons.
 - Rarity also shows as one to four filled dots, for color-blind players.
 - Geist and Geist Mono. Newsreader only for one big moment per screen.
 - Comparing two teams: you on the left, them on the right, numbers at the ends, bars growing from the middle. Bright means ahead, gray means behind.
 - One primary button per screen, thin borders instead of shadows, sentence case, no emoji.
 - Must work at 390px wide, with 44px touch targets. Hover is never the only way to reach something: tapping a card opens its details.
-- No agent art, and no Riot branding beyond the three event logos and the map images, which keep their original colors under a light dot screen (banned maps turn red). Org logos are allowed, always white or gray: dots above 48px, solid `mark` below. Our own event drawings stay white or gray.
+- No agent art, and no Riot branding beyond the three event logos and the map images, which keep their original colors under a light dot screen (banned maps turn red). Org logos are allowed, always white or gray: dots above 48px, solid `mark` below. Our own event drawings stay white or gray, except the red stage icons.
 - The full rules are in `design-system/project/README.md`.
 
 ## Files
