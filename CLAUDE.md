@@ -24,7 +24,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person, and its picture uses the logos' halftone effect.
 - **Focused reports show the official Valorant role icons and VCT region logos** in halftone. Roles are white, or the rarity color when a card glows; regions keep their own colors. Flex and reports on anyone use our own icons.
 - **Opening a report is interactive.** You tear it open and turn each card by dragging or pressing, with halftone light effects that grow with rarity.
-- **You watch every round live**, as a kill feed with everyone still alive listed. Now and then your last player faces one, two or three opponents and you make the call. Opponents appear only by role, never as named players.
+- **Each round is one headline**, such as “Clean hit on A” or “aspas 4K”, because a full kill feed was too fast to follow. Highlights are bigger and stay longer, and your best rounds are listed after each map. Headlines play by themselves, with a pause button. Now and then your last player faces one, two or three opponents and you make the call. Opponents appear only by role, never as named players.
 - **The interface borrows from shadcn/ui**, copied by hand into the prototype: a dropdown with icons for the scouting focus, a drawer for player details on phones, a confirmation before selling a legendary, and toasts. Move to React, Tailwind and the real components when building the actual game. Cards, reports, veto and other game pieces stay custom.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
@@ -37,7 +37,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - Sides: 12 rounds each, then overtime swaps every round. Leading by 3 or more at halftime gives momentum. Attack uses firepower, entry and support; defense uses support, consistency and clutch.
 - Plans: one for attack and one for defense, changeable at halftime and between maps. Fast hits beat early fights, slow default beats retakes, fakes beat site holds; early fights beat slow default, site holds beat fast hits, retakes beat fakes. Always tell the player why they won or lost.
 - Clutch moments: at most one a half, in close games, and always on a tight match point. Each call uses one stat (firepower, clutch or support) and beats one thing the opponents can do, which is shown. Good calls are worth about one win a season; random ones change nothing. Skipping makes random calls.
-- A round takes about 3 seconds, or 1 on Fast. Kills, deaths and the MVP come from the rounds played.
+- An ordinary round shows for 1.5 seconds and a highlight for 2.8. A headline gives away a plan that counters yours at most once a half. Kills are still simulated: kills, deaths and the MVP come from the rounds played.
 - Spy tips: 50 coins for one team's favorite attack and defense plans, true all season. Sold before each map and at halftime. Losing to a counter also reveals a plan. In simulations, always countering is worth about 3 wins a season.
 - Maps: the seven from Champions 2026, with that event's real attack win rates from VLR. The two stats each map rewards are our own choice.
 - Reports: one per win and one when an event starts. One of the five is always rare or better, players come out in random order, a legendary is guaranteed within 10 reports, and choosing a role or region costs 100 coins. Coins are never sold for real money.

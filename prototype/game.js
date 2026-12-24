@@ -240,6 +240,7 @@ const MOMENTUM = 3;
 // Your players are listed by their place in the five. Theirs appear only by role, so nothing here is about a real team's players.
 const weighed = (list, w) => { let r = Math.random() * list.reduce((n, x) => n + w(x), 0); for (const x of list) if ((r -= w(x)) < 0) return x; return list[list.length - 1]; };
 const mixed = list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+const SITES = { Haven: ['A', 'B', 'C'], Lotus: ['A', 'B', 'C'] };   // the rest have two
 const GUN = [1.35, 1, .85, .95, 1.05];
 const aim = (m, us, i, attr) => us ? (byId[m.five[i]].attributes[attr] / 70) ** 1.8 : GUN[i];
 // One kill. keep is a player who survives for now.
@@ -257,7 +258,50 @@ function playOut(m, won) {
   else { mixed(seq); if (!left) { seq.splice(seq.indexOf(won), 1); seq.push(won); } }
   seq.forEach(us => kill(m, us)); now.won = won;
   now.end = !lose.length ? 'wiped' : won === (now.side === 'attack') ? 'spike' : Math.random() < .6 ? 'defused' : 'time';
+  now.story = tellRound(m);
 }
+// --- Headlines: one line for each round, about what decided it ---
+// {A} is the site that was hit and {B} another one.
+const LINES = {
+  fast: [['Clean hit on {A}', 'Straight through {A}', '{A} falls in seconds'], ['Stopped cold on {A}', 'The rush on {A} goes nowhere', '{A} was ready for you']],
+  slow: [['Patience opens up {A}', 'They crack, and {A} is yours', 'A slow push takes {A}'], ['No way into {A}', 'Too slow into {A}', 'The gap on {A} never comes']],
+  fake: [['Fake {B}, take {A}', 'They rotate, and {A} is open', 'Nobody home on {A}'], ['They don’t buy the fake', 'Caught on the way to {A}', 'The fake on {B} fools nobody']],
+  early: [['You win the early fights', 'They never reach {A}', 'Stopped before they get to {A}'], ['The early fights go their way', 'Caught pushing out from {A}', 'You push up, and they take {A}']],
+  stack: [['{A} holds', 'Nothing gets through on {A}', 'The hit on {A} breaks'], ['{A} breaks', 'They find the gap on {A}', 'You can’t hold {A}']],
+  retake: [['The retake on {A} works', 'You give up {A} and win it back', '{A} is yours again'], ['The retake on {A} fails', 'Too late to save {A}', 'No way back onto {A}']],
+};
+const CLOSE = { spike: [['The spike goes off on {A}', 'You hold {A} until it blows'], ['The spike goes off on {A}', 'They hold {A} until it blows']], defused: [['Spike defused on {A}'], ['Planted on {A}, then defused']], time: [['They run out of time'], ['You run out of time']] };
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five'];
+function clutchNote(m, won) {
+  const c = m.now.clutch, right = CALLS[c.call].beats === c.tell, was = TELLS[c.tell].was;
+  return c.auto ? '' : won ? right ? `Right call: they ${was}.` : `They ${was}, and it worked anyway.` : right ? 'It was the right call, but the fight went their way.' : `They ${was}, so “${Object.values(CALLS).find(x => x.beats === c.tell).name.toLowerCase()}” was the answer.`;
+}
+// big headlines stay on screen longer. weight ranks your best moments after the map.
+function tellRound(m) {
+  const now = m.now, g = m.maps[m.cur], { won, side, kills, site, other } = now, n = g.us + g.them, half = Math.floor(n / 12), plan = m.plans[side], name = i => byId[m.five[i]].name, done = g.story ||= [];
+  const fill = t => t.replace('{A}', site).replace('{B}', other), fresh = list => { const all = list.map(fill), left = all.filter(t => !done.slice(-8).some(x => x.title === t)); return pick(left.length ? left : all); };
+  const each = [0, 1, 2, 3, 4].map(i => kills.filter(k => k.us && k.by === i).length), most = Math.max(...each), star = each.indexOf(most), lost = kills.filter(k => !k.us).length;
+  let a = 5, b = 5, low = null; for (const k of kills) { k.us ? b-- : a--; if (b - a >= 2 && (!low || b - a > low[1] - low[0])) low = [a, b]; }
+  const run = done.slice(-3).length === 3 && done.slice(-3).every(x => x.won === won) && done[done.length - 4]?.won !== won, reads = g.reads ||= [], read = !reads.includes(half) && n % 12 >= 5 && now.f.plan === (won ? 1 : -1);
+  const big = (title, note, weight, hero = null) => ({ title, note, weight, hero, big: true }), hold = side === 'attack' ? `Takes ${site}` : `Holds ${site}`;
+  let t;
+  if (now.clutch) { const c = now.clutch; t = big(`${name(c.hero)} ${won ? 'wins' : 'falls in'} a 1v${c.against}`, clutchNote(m, won), won ? [0, 50, 80, 90][c.against] : 0, c.hero); }
+  else if (won && most === 5) t = big(`${name(star)} gets the ace`, `${hold} against all five.`, 100, star);
+  else if (won && most === 4) t = big(`${name(star)} 4K`, `${hold} almost alone.`, 70, star);
+  else if (won && low) t = big(`Won from ${low[0]} v ${low[1]}`, most > 1 ? `${name(star)} turns it around with ${COUNT[most]} kills.` : 'Everyone chips in.', 60, most > 1 ? star : null);
+  else if (won && !lost) t = big(`Flawless on ${site}`, 'You don’t lose a single player.', 40);
+  else if (read && Math.random() < .5) { reads.push(half); t = won ? big(`No answer to your ${PLANS[plan].as}`, 'Your plan is beating theirs.', 10) : big(`They read your ${PLANS[plan].as}`, `Their ${PLANS[counterTo(plan)].as} are the counter.`, 0); }
+  else {
+    const w = won ? 0 : 1, recent = done.slice(-6).map(x => x.title), close = CLOSE[now.end]?.[w].filter(x => !recent.includes(fill(x))) || [], first = kills[0];
+    t = { title: fresh(close.length && (now.end === 'time' || Math.random() < .5) ? close : LINES[plan][w]), big: false, hero: null, weight: won && most === 3 ? 20 : 0,
+      note: most === 3 ? `${name(star)} gets three${won ? '' : ', but it’s not enough'}.` : first.us === won && Math.random() < .5 ? `${won ? name(first.by) : `Their ${ROLES[first.by]}`} gets the first kill.` : '' };
+  }
+  if (run && !t.big) t.note = `${won ? 'You win' : 'They win'} four in a row.`;
+  const us = g.us + won, them = g.them + !won; if (us === 12 && them === 12) t.note = 'Overtime next: the first team two ahead wins.';
+  return { ...t, won, us, them, map: g.map };
+}
+// The best of what your side did, in the order it happened.
+const highlights = (stories, n = 3) => stories.map((s, i) => [s, i]).filter(([s]) => s.weight).sort((a, b) => b[0].weight - a[0].weight).slice(0, n).sort((a, b) => a[1] - b[1]).map(([s]) => s);
 // Clutch: your last player against one, two or three. You see what they're doing and make the call.
 // Each call uses one of the player's stats and answers one of the things they can do.
 const CALLS = {
@@ -279,7 +323,7 @@ function clutchTime(g) {
 }
 function beginRound(m) {
   const g = m.maps[m.cur], side = sideNow(g), f = chance(m.t, m.o, { map: g.map, side, plan: m.plans[side], lead: g.lead });
-  m.now = { side, f, us: [0, 1, 2, 3, 4], them: [0, 1, 2, 3, 4], kills: [], shown: 0 };
+  m.now = { side, f, us: [0, 1, 2, 3, 4], them: [0, 1, 2, 3, 4], kills: [] }; const [site, other] = mixed(SITES[g.map] ? [...SITES[g.map]] : ['A', 'B']); Object.assign(m.now, { site, other });
   if (!clutchTime(g)) return playOut(m, Math.random() < f.p);
   const hero = weighed([0, 1, 2, 3, 4], i => aim(m, true, i, 'clutch')), against = weighed([1, 2, 3], n => [0, 45, 42, 13][n]);
   mixed([...Array(4).fill(false), ...Array(5 - against).fill(true)]).forEach(us => kill(m, us, hero));
@@ -292,7 +336,7 @@ function playRound(m, call = () => pick(Object.keys(CALLS))) {
   if (!m.now) beginRound(m); if (waiting(m)) callClutch(m, call(m), true);
   const g = m.maps[m.cur], { side, f, won, kills, clutch } = m.now, tally = m.tally ||= { us: m.five.map(() => ({ k: 0, d: 0, c: 0 })), them: m.five.map(() => ({ k: 0, d: 0 })) };
   kills.forEach(k => { tally[k.us ? 'us' : 'them'][k.by].k++; tally[k.us ? 'them' : 'us'][k.on].d++; }); if (clutch && won) tally.us[clutch.hero].c++;
-  won ? g.us++ : g.them++; g.log.push([won, side]); m.now = null;
+  won ? g.us++ : g.them++; g.log.push([won, side]); (g.story ||= []).push(m.now.story); m.now = null;
   if (g.us + g.them === 12) g.lead = Math.abs(g.us - g.them) >= MOMENTUM ? Math.sign(g.us - g.them) : 0;
   const over = wonAt(g.us, g.them); if (over) g.us > g.them ? m.us++ : m.them++;
   return { won, side, f, over, clutch, half: !over && g.us + g.them === 12, done: over && Math.max(m.us, m.them) === 2 };
@@ -361,4 +405,4 @@ function headline(S) {
   if (last.place === 2 && worst.place > 2) return `From ${ord(worst.place)} at ${worst.event} to the Champions final`;
   return titles.length ? `Won ${titles[0].event} and finished ${ord(last.place)} at Champions` : `Fought all the way to ${ord(last.place)} at Champions`;
 }
-if (typeof module !== 'undefined') module.exports = { CALLS, TELLS, clutchChance, beginRound, callClutch, waiting, buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };
+if (typeof module !== 'undefined') module.exports = { highlights, CALLS, TELLS, clutchChance, beginRound, callClutch, waiting, buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };

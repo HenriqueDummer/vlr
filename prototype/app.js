@@ -270,8 +270,6 @@ function spy() {
 const mapLine = r => r.maps ? `<span class="map-line">${r.maps.map(g => `${g.map} ${g.us}:${g.them}`).join(', ')}</span>` : '';
 const art = map => `<span class="art"><img src="${MAP_ART[map]}" alt=""></span>`;
 const picked = g => g.by === 'you' ? 'Your pick' : g.by === 'them' ? 'Their pick' : 'Last map';
-const feed = s => { const g = match.maps[match.cur]; match.feed.unshift([`${g.us} : ${g.them}`, s]); };
-function star(a) { return match.five.map(id => byId[id]).sort((x, y) => y.attributes[a] - x.attributes[a])[0].name; }
 const seriesHead = m => `<div class="series-head"><span class="team">${mark(S.org)}<span>${esc(orgOf(S.org).name)}</span></span><b class="mono">${m.us} : ${m.them}</b><span class="team">${mark(m.o.tag)}<span>${esc(m.o.name)}</span></span></div>`;
 const strip = m => `<ol class="series" aria-label="Maps in this series">${m.maps.map((g, i) => { const n = g.us + g.them, over = wonAt(g.us, g.them); return `<li${i === m.cur && m.state !== 'done' ? ' aria-current="step"' : ''}${m.state === 'done' && !n ? ' class="unused"' : ''}>${art(g.map)}<div><p class="mono muted">Map ${i + 1}</p><p><b>${g.map}</b></p><p class="muted">${over ? `<span class="${g.us > g.them ? 'win' : 'loss'}">${g.us > g.them ? 'Win' : 'Loss'}</span> <span class="mono">${g.us} : ${g.them}</span>` : m.state === 'done' ? 'Not needed' : `${picked(g)}. ${g.side ? `Start on ${g.side}` : ''}`}</p></div></li>`; }).join('')}</ol>`;
 
@@ -300,7 +298,7 @@ function vetoView() {
 function plansView() {
   const m = match, g = m.maps[m.cur], last = m.maps[m.cur - 1];
   return `<div class="live" style="max-width:860px">${seriesHead(m)}
-    ${last ? `<section class="panel map-end"><h2 class="title"><span class="${last.us > last.them ? 'win' : 'loss'}">${last.us > last.them ? 'Win' : 'Loss'}</span> on ${last.map}, <span class="mono">${last.us} : ${last.them}</span></h2><p class="muted">${esc(reason(m, last))}</p></section>` : ''}
+    ${last ? `<section class="panel map-end"><h2 class="title"><span class="${last.us > last.them ? 'win' : 'loss'}">${last.us > last.them ? 'Win' : 'Loss'}</span> on ${last.map}, <span class="mono">${last.us} : ${last.them}</span></h2><p class="muted">${esc(reason(m, last))}</p>${moments(last.story || [], 'Your best rounds')}</section>` : ''}
     <div class="head"><h1 tabindex="-1" id="turn">Map ${m.cur + 1}: ${g.map}</h1><p class="muted">You start on ${g.side}. ${g.map} rewards ${MAPS[g.map].keys.join(' and ')}.</p></div>${strip(m)}
     <div class="stack" style="gap:32px;margin-top:32px">${spy()}${[g.side, flipSide(g.side)].map(planPicker).join('')}<div><p id="msg" class="error" style="min-height:20px;margin-bottom:8px">${esc(ui.msg)}</p><button class="btn btn-primary btn-lg" data-act="play-map" data-k="play-map" type="button">Play map ${m.cur + 1}</button></div></div></div>`;
 }
@@ -310,14 +308,8 @@ function reason(m, g) {
   return bad ? `They countered your ${PLANS[bad.plan].as} on ${bad.side}. Try ${PLANS[counterTo(m.o.plans[flipSide(bad.side)])].as} next time.` : f.map < -4 ? (g.by === 'you' ? `You picked ${g.map}, but it suited them better.` : `${g.map} suited them. Ban it next time.`) : f.gap < -3 ? `They were rated ${Math.round(-f.gap)} points higher, chemistry included.` : g.lead < 0 ? 'They led at halftime and carried the momentum.' : 'The odds were close, and they won the key rounds.';
 }
 function round() {
-  const m = match, g = m.maps[m.cur], r = playRound(m), n = g.us + g.them, P = PLANS[m.plans[r.side]];
-  m.streak = r.won ? Math.max(1, m.streak + 1) : Math.min(-1, m.streak - 1);
-  if (r.clutch) feed(clutchLine(m, r.clutch, r.won));
-  else if (n === 1) feed(r.won ? `${star('entry')} opens the pistol round for you.` : 'They take the pistol round.');
-  else if (m.streak === 4) feed(r.f.plan > 0 ? `Four in a row. They have no answer to your ${P.as}.` : `Four in a row, led by ${star('firepower')}.`);
-  else if (m.streak === -4) feed(r.f.plan < 0 ? `They win four straight. They know how to beat ${P.as}.` : r.f.gap < -3 ? 'They win four straight. They’re the stronger team on paper.' : 'They win four straight and find their rhythm.');
-  else if (n === 24 && !r.over) feed('Twelve each. Overtime: sides swap every round, and the first team two ahead wins.');
-  if (r.half) { m.state = 'half'; feed(`Halftime. ${g.us === g.them ? 'All square.' : `You’re ${g.us > g.them ? 'ahead' : 'behind'}.`}${g.lead ? ` ${g.lead > 0 ? 'You carry' : 'They carry'} the momentum.` : ''}`); }
+  const m = match, r = playRound(m), g = m.maps[m.cur];
+  if (r.half) m.state = 'half';
   if (r.done) end(); else if (r.over) { m.cur++; m.state = 'plans'; ui.msg = ''; say(`${g.us > g.them ? 'You win' : 'You lose'} ${g.map}, ${g.us} to ${g.them}.`); }
 }
 function end() { const m = match; m.why = reason(m, m.maps[m.cur]); m.done = finishMatch(S, m); m.state = 'done'; save(); clearTimeout(timer); say(`${m.us > m.them ? 'Win' : 'Loss'}, ${m.us} to ${m.them}. ${m.why}`); }
@@ -331,63 +323,67 @@ function tick() {
     const t = turn(m); theirMove(m); const g = m.maps.find(x => x.map === t.map), did = m.veto.filter(v => v.act !== 'left').pop();
     say(t.act === 'side' ? `They choose ${flipSide(g.side)} on ${t.map}, so you start on ${g.side}.` : `They ${t.act} ${did.map}.`); save(); draw(); showSide(); tick();
   }, calm.matches ? 60 : 900);
-  if (m.state !== 'live' || waiting(m) && m.now.shown >= m.now.kills.length) return;
-  const now = m.now, fast = S.fast, left = now && now.kills.length - now.shown, final = now?.clutch && now.shown >= 9 - now.clutch.against;
-  const pause = !now ? 0 : now.ended ? now.clutch ? 2800 : fast ? 220 : 750 : final ? 850 : fast ? 80 : 320;
-  if (!now || !now.ended) timer = setTimeout(() => {
-    if (!now) { beginRound(m); save(); patchLive(); }
-    else if (left) { now.shown++; if (waiting(m) && left === 1) { save(); draw(); say(`${byId[m.five[now.clutch.hero]].name} is alone against ${now.clutch.against}. ${tellLine(now.clutch)}`); $('clutch-title').focus({ preventScroll: true }); $('clutch').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); } else patchLive(); }
-    else { now.ended = true; patchLive(); if (now.clutch) { say(clutchLine(m, now.clutch, now.won)); const c = document.querySelector('#clutch .card'); if (now.won && c) EFFECTS.burst(c, c.dataset.rarity); } }
-    tick();
-  }, pause);
-  else timer = setTimeout(() => { const cur = m.cur; EFFECTS.stop(); round(); save(); if (m.cur !== cur || m.state === 'done') settle(); else draw(); if (m.state === 'half') { say('Halftime. Check your plan for the second half.'); document.querySelector('.half h2')?.focus({ preventScroll: true }); } tick(); }, pause);
+  if (m.state !== 'live' || ui.paused || waiting(m)) return;
+  const now = m.now;
+  timer = setTimeout(() => {
+    if (!now) beginRound(m);
+    else if (now.ended) {
+      const cur = m.cur; EFFECTS.stop(); round(); save();
+      if (m.cur !== cur || m.state === 'done') return settle();
+      if (m.state === 'half') { draw(); say('Halftime. Check your plan for the second half.'); return document.querySelector('.half h2')?.focus({ preventScroll: true }); }
+      beginRound(m);
+    }
+    showRound(); tick();
+  }, !now ? 500 : !now.ended ? 1200 : now.clutch ? 3500 : now.story.big ? 2800 : 1500);
 }
-// Only the moving parts are redrawn between kills, so buttons stay put while you press them.
+// Put the round on screen: its headline, or the clutch that needs your call.
+function showRound() {
+  const m = match, now = m.now, c = now.clutch;
+  if (waiting(m)) {
+    save(); draw(); say(`${byId[m.five[c.hero]].name} is alone against ${c.against}. ${tellLine(c)}`);
+    $('clutch-title').focus({ preventScroll: true }); return $('clutch').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  now.ended = true; save(); patchLive(); const t = now.story, big = document.querySelector('#live-round .card');
+  if (t.big) say(`${t.won ? 'Win' : 'Loss'}. ${t.title}. ${t.note}`);
+  if (big && t.won && (c || t.weight === 100)) EFFECTS.burst(big, big.dataset.rarity);
+}
+// Only the moving parts are redrawn between rounds, so buttons stay put while you press them.
 function patchLive() {
   const t = document.createElement('template'); t.innerHTML = liveView();
-  for (const id of ['live-score', 'live-round', 'live-dots']) { const a = $(id), b = t.content.getElementById(id); if (a && b) a.replaceWith(b); }
+  for (const id of ['live-score', 'live-round', 'live-dots', 'live-log']) { const a = $(id), b = t.content.getElementById(id); if (a && b) a.replaceWith(b); }
 }
 const tellLine = c => `They’re ${TELLS[c.tell].now}.`;
-function clutchLine(m, c, won) {
-  const name = byId[m.five[c.hero]].name, call = CALLS[c.call], right = call.beats === c.tell, was = TELLS[c.tell].was, vs = `1v${c.against}`;
-  if (c.auto) return `${name} ${won ? 'wins' : 'loses'} a ${vs}.`;
-  return won ? right ? `${name} wins the ${vs}. Right call: they ${was}.` : `${name} wins the ${vs} anyway, even though they ${was}.`
-    : right ? `${name} loses the ${vs}. It was the right call, but the fight went their way.` : `${name} loses the ${vs}. They ${was}, so “${Object.values(CALLS).find(x => x.beats === c.tell).name.toLowerCase()}” was the answer.`;
-}
-const ENDS = { wiped: w => w ? 'They’re all down' : 'Your five are down', spike: () => 'The spike explodes', defused: () => 'The spike is defused', time: () => 'Time runs out' };
-const roleIcon = r => `<i class="role-icon" style="--art:url(${SCOUT_ART[r].mark})"></i>`;
-const AIM = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>';
-// The round being played: who is still alive, and each kill, yours on the left and theirs on the right.
+const line = t => `<b>${esc(t.title)}${t.note ? '.' : ''}</b>${t.note ? ` <span class="muted">${esc(t.note)}</span>` : ''}`;
+// Your best rounds, shown after a map and after the match.
+const moments = (list, title, withMap) => { const top = highlights(list); return top.length ? `<section class="sec"><h2 class="section">${title}</h2><ol class="list" style="margin-top:8px">${top.map(t => `<li><span>${line(t)}</span><span class="mono muted" style="flex:none;line-height:20px;white-space:nowrap">${withMap ? `${t.map} ` : ''}${t.us} : ${t.them}</span></li>`).join('')}</ol></section>` : ''; };
+const wonWord = won => `<span class="${won ? 'win' : 'loss'}">${won ? 'Win' : 'Loss'}</span>`;
 function roundView(m) {
-  const now = m.now, seen = now ? now.kills.slice(0, now.shown) : [], down = us => new Set(seen.filter(k => k.us !== us).map(k => k.on)), mine = down(true), theirs = down(false), had = (us, i) => (m.tally?.[us ? 'us' : 'them'][i].k || 0) + seen.filter(k => k.us === us && k.by === i).length;
-  const c = now?.clutch, stand = c && now.shown >= 9 - c.against, who = (us, i) => us ? `<b>${esc(byId[m.five[i]].name)}</b>` : `<span class="foe">${roleIcon(ROLES[i])}${cap1(ROLES[i])}</span>`;
-  const row = (us, i) => `<li${(us ? mine : theirs).has(i) ? ' class="down"' : ''}>${who(us, i)}<span class="mono">${had(us, i)}</span></li>`;
-  const line = (k, i) => `<li class="${k.us ? 'ours' : 'theirs'}${i === seen.length - 1 && !now.ended ? ' new' : ''}">${who(k.us, k.by)}${AIM}${who(!k.us, k.on)}${k.n > 2 ? `<em>${k.n === 5 ? 'Ace' : `${k.n} kills`}</em>` : i === 0 ? '<em>First kill</em>' : k.trade ? '<em>Trade</em>' : ''}</li>`;
-  const end = now?.ended ? `<li class="end"><span class="${now.won ? 'win' : 'loss'}">${now.won ? 'Win' : 'Loss'}</span> ${ENDS[now.end](now.won)}</li>` : '', feedList = (list, label) => `<ol class="kills" aria-label="${label}">${end}${list.map(line).reverse().join('')}</ol>`;
-  if (stand) {
-    const hero = byId[m.five[c.hero]], extra = 9 - c.against;
-    return `<section id="live-round"><div id="clutch" class="clutch"${now.ended ? ' data-over' : ''}>${card(hero.id, '', 'div')}<div><p class="mono muted">Round ${roundNo(m)}, on ${now.side}</p><h2 class="moment-64" id="clutch-title" tabindex="-1"><span class="sr">Clutch: ${esc(hero.name)}, </span>1 v ${c.against}</h2>
-      ${c.call ? `<p><b>${CALLS[c.call].name}</b></p><p class="muted">${now.ended ? esc(clutchLine(m, c, now.won)) : 'Here it goes.'}</p>`
-      : `<p>${esc(hero.name)} is your last player alive. <b>${tellLine(c)}</b></p>`}</div>
-      ${c.call ? `<ol class="kills" aria-label="Kills in this clutch">${end}${now.kills.slice(extra, now.shown).map((k, i) => line(k, i + extra)).reverse().join('')}</ol>` : `<div class="calls" role="group" aria-label="Make the call">${Object.entries(CALLS).map(([k, x]) => `<button class="choice" data-act="call" data-id="${k}" data-k="call-${k}" type="button"><b>${x.name}</b><span class="muted">${x.note}</span><span class="state">${cap1(x.stat)} ${hero.attributes[x.stat]}</span></button>`).join('')}</div>`}</div></section>`;
+  const now = m.now, c = now?.clutch, t = now?.ended && now.story;
+  if (c) {
+    const hero = byId[m.five[c.hero]];
+    return `<section id="live-round"><div id="clutch" class="clutch"${t ? ' data-over' : ''}>${card(hero.id, '', 'div')}<div><p class="mono muted">${t ? `${wonWord(t.won)} ` : ''}Round ${roundNo(m)}, on ${now.side}</p><h2 class="moment-64" id="clutch-title" tabindex="-1"><span class="sr">Clutch: ${esc(hero.name)}, </span>1 v ${c.against}</h2>
+      ${t ? `<p><b>${esc(t.title)}</b></p><p class="muted">${esc(t.note)}</p>` : c.call ? `<p><b>${CALLS[c.call].name}</b></p><p class="muted">Here it goes.</p>` : `<p>${esc(hero.name)} is your last player alive. <b>${tellLine(c)}</b></p>`}</div>
+      ${c.call ? '' : `<div class="calls" role="group" aria-label="Make the call">${Object.entries(CALLS).map(([k, x]) => `<button class="choice" data-act="call" data-id="${k}" data-k="call-${k}" type="button"><b>${x.name}</b><span class="muted">${x.note}</span><span class="state">${cap1(x.stat)} ${hero.attributes[x.stat]}</span></button>`).join('')}</div>`}</div></section>`;
   }
-  return `<section id="live-round"><div class="lineups"><ul aria-label="Your five">${ROLES.map((_, i) => row(true, i)).join('')}</ul><p class="mono" aria-label="${5 - mine.size} of yours against ${5 - theirs.size} of theirs alive"><b>${5 - mine.size}</b> v <b>${5 - theirs.size}</b></p><ul aria-label="Their five, by role">${ROLES.map((_, i) => row(false, i)).join('')}</ul></div>${feedList(seen, 'Kills this round')}</section>`;
+  const hero = t && t.big && t.hero !== null ? byId[m.five[t.hero]] : null;
+  return `<section id="live-round"><div class="call-out${t?.big ? ' big' : ''}${t && !t.won ? ' lost' : ''}">${hero ? card(hero.id, '', 'div') : ''}<div>${t ? `<p class="mono muted">${wonWord(t.won)} Round ${roundNo(m)}</p><h2>${esc(t.title)}</h2><p class="muted">${esc(t.note)}</p>` : `<p class="mono muted">Round ${roundNo(m)}</p><h2>Here we go</h2>`}</div></div></section>`;
 }
 const roundNo = m => { const g = m.maps[m.cur]; return g.us + g.them + 1; };
 function liveView() {
   const m = match, g = m.maps[m.cur], half = m.state === 'half', now = half ? null : m.now, side = now ? now.side : sideNow(g), log = now?.ended ? [...g.log, [now.won, side]] : g.log, us = log.filter(([w]) => w).length, groups = [log.slice(0, 12), log.slice(12, 24), log.slice(24)];
-  return `<div class="live${half ? '' : ' playing'}">${seriesHead(m)}<div class="on-map">${art(g.map)}<div id="live-score"><p class="mono">Map ${m.cur + 1}, ${g.map}</p><h1 class="score-n"><span class="sr">Score on ${g.map}: </span>${us} : ${log.length - us}</h1><p class="mono">${half ? 'Halftime' : `Round ${roundNo(m)}, on ${side}, ${PLANS[m.plans[side]].as}`}</p></div></div>
-    ${half ? '' : `${roundView(m)}<div class="controls"><div class="seg" role="group" aria-label="Speed">${[['', 'Normal'], ['1', 'Fast']].map(([v, l]) => `<button class="btn" data-act="speed" data-id="${v}" data-k="speed-${v}" aria-pressed="${!!S.fast === !!v}" type="button">${l}</button>`).join('')}</div><button class="btn btn-ghost" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to map end'}</button></div>`}
+  return `<div class="live${half ? '' : ' playing'}">${seriesHead(m)}<div class="on-map">${art(g.map)}<div id="live-score"><p class="mono">Map ${m.cur + 1}, ${g.map}</p><h1 class="score-n"><span class="sr">Score on ${g.map}: </span>${us} : ${log.length - us}</h1><p class="mono">${half ? 'Halftime' : `On ${side}, ${PLANS[m.plans[side]].as}`}</p></div></div>
+    ${half ? '' : `${roundView(m)}<div class="controls">${waiting(m) ? '<p class="muted">The match waits for your call.</p>' : `<button class="btn" data-act="pause" data-k="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ui.paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>${ui.paused ? 'Resume' : 'Pause'}</button>`}<button class="btn btn-ghost" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to map end'}</button></div>`}
     <div id="live-dots"><div class="halves" role="img" aria-label="Rounds so far: ${log.map(([w]) => w ? 'won' : 'lost').join(', ') || 'none'}">${groups.map((r, i) => i && !r.length && (i === 2 || log.length < 12) ? '' : `<p><span class="mono muted">${i === 2 ? 'Overtime' : cap1(i ? flipSide(g.side) : g.side)}</span><span class="rounds">${r.map(([w]) => `<i class="${w ? 'w' : ''}"></i>`).join('')}</span></p>`).join('')}</div></div><p class="mono muted" style="margin-top:8px">Filled dots are rounds you won.${half ? '' : ' If you skip, your players make their own calls in a clutch.'}</p>
     ${half ? `<section class="half"><h2 class="title" tabindex="-1">${g.lead > 0 ? 'You have the momentum' : g.lead < 0 ? 'They have the momentum' : g.us === g.them ? 'All square' : 'Still close'}</h2><p class="muted">${g.lead ? `A lead of ${Math.abs(g.us - g.them)} makes the second half easier for ${g.lead > 0 ? 'you' : 'them'}. ` : ''}You move to ${side}.</p>${spy()}${planPicker(side)}<button class="btn btn-primary btn-lg" style="margin-top:16px" data-act="second" data-k="second" type="button">Play second half</button></section>` : ''}
-    <ol class="feed" id="live-log">${m.feed.map(([a, b]) => `<li><time>${a}</time><p>${esc(b)}</p></li>`).join('')}</ol></div>`;
+    <ol class="feed" id="live-log" aria-label="Rounds played, latest first">${[...(g.story || [])].reverse().map(t => `<li class="${t.big ? 'big' : ''}"><time>${t.us} : ${t.them}</time><p>${line(t)}</p></li>`).join('')}</ol></div>`;
 }
 function resultView() {
-  const m = match, d = m.done, e = d.end, line = d.line, most = Math.max(...d.kills);
+  const m = match, d = m.done, e = d.end, tally = d.line, most = Math.max(...d.kills);
   return `<div class="live" style="max-width:860px"><div class="score"><h2 class="section">${mark(S.org)}${esc(orgOf(S.org).name)}</h2><p class="score-n">${m.us} : ${m.them}</p><h2 class="section">${mark(m.o.tag)}${esc(m.o.name)}</h2></div>
     <div style="text-align:center;margin:20px 0 32px"><h1 tabindex="-1" id="turn"><span class="${d.win ? 'win' : 'loss'}">${d.win ? 'Win' : 'Loss'}</span></h1><p style="margin-top:4px">${esc(m.why)}</p><p class="muted">You earn ${d.coins} coins${d.report ? ' and a scouting report' : ''}.</p></div>${strip(m)}
     ${e ? `<section class="panel event-end" style="margin:24px 0">${EMBLEMS.star(e.event) || EMBLEMS.icon(e.event)}<div><h2 class="title">${ord(e.place)} at ${esc(e.event)}</h2><p class="muted">${e.bonus ? `You earn ${e.bonus} more coins. ` : ''}${e.missed ? `You needed the top 4 for ${e.missed}, so you play ${e.next} instead.` : e.next ? `Next up: ${e.next}.` : 'That was the last event of the season.'}${e.next ? ' A new event brings a free scouting report.' : ''}${lastChance(S) && !S.over ? ` It’s your last chance to sign ${esc(byId[S.short.id].name)}.` : ''}</p></div></section>` : ''}
-    <div class="result" style="margin-top:32px"><div><h2 class="section" style="margin-bottom:12px">Match MVP</h2>${card(d.mvp, 'detail')}</div><div><h2 class="section">Kills and deaths</h2><ol class="list" style="margin-top:12px">${d.five.map((id, i) => [byId[id], line[i]]).sort((a, b) => b[1].k - a[1].k).map(([c, p]) => `<li><span style="flex:0 0 96px">${esc(c.name)}${p.c ? `<span class="mono muted" style="display:block;line-height:16px">${p.c} ${p.c === 1 ? 'clutch' : 'clutches'}</span>` : ''}</span><span class="bar" style="flex:1;align-self:center"><i style="width:${p.k / most * 100}%"></i></span><span class="mono" style="line-height:20px;width:64px;text-align:right">${p.k} / ${p.d}</span></li>`).join('')}</ol>
+    ${moments(m.maps.flatMap(g => g.story || []), 'Your best rounds', true)}
+    <div class="result" style="margin-top:32px"><div><h2 class="section" style="margin-bottom:12px">Match MVP</h2>${card(d.mvp, 'detail')}</div><div><h2 class="section">Kills and deaths</h2><ol class="list" style="margin-top:12px">${d.five.map((id, i) => [byId[id], tally[i]]).sort((a, b) => b[1].k - a[1].k).map(([c, p]) => `<li><span style="flex:0 0 96px">${esc(c.name)}${p.c ? `<span class="mono muted" style="display:block;line-height:16px">${p.c} ${p.c === 1 ? 'clutch' : 'clutches'}</span>` : ''}</span><span class="bar" style="flex:1;align-self:center"><i style="width:${p.k / most * 100}%"></i></span><span class="mono" style="line-height:20px;width:64px;text-align:right">${p.k} / ${p.d}</span></li>`).join('')}</ol>
     <div class="row" style="margin-top:24px">${S.over ? '<button class="btn btn-primary btn-lg" data-act="leave" data-to="recap" type="button">See your season</button>' : S.reports ? `<button class="btn btn-primary btn-lg" data-act="leave" data-to="scouting" type="button">Scout players</button><button class="btn btn-lg" data-act="leave" data-to="home" type="button">Next day</button>` : '<button class="btn btn-primary btn-lg" data-act="leave" data-to="home" type="button">Next day</button><button class="btn btn-lg" data-act="leave" data-to="squad" type="button">Edit squad</button>'}</div></div></div></div>`;
 }
 
@@ -555,18 +551,18 @@ const ACTS = {
   add(b) { const c = byId[b.dataset.id]; put(c.id, c.role); sheet.close(); go('squad'); },
   drop(b) { const c = byId[S.squad[b.dataset.id]]; delete S.squad[b.dataset.id]; ui.msg = ''; toast(`${c.name} moves to the bench`); ui.bad = false; save(); sheet.close(); go('squad'); },
   mine() { ui.mine = !ui.mine; draw(); },
-  'start-veto'() { const p = problem(); if (p) { ui.msg = p; say(p); return draw(); } match = Object.assign(startSeries(S), { feed: [], streak: 0 }); ui.map = null; ui.msg = ''; settle(); tick(); },
+  'start-veto'() { const p = problem(); if (p) { ui.msg = p; say(p); return draw(); } match = startSeries(S); ui.map = null; ui.msg = ''; settle(); tick(); },
   map(b) { ui.map = b.dataset.id; ui.msg = ''; draw(); },
   'veto-ok'() { const t = turn(match); if (!ui.map || !vetoMap(match, ui.map)) { ui.msg = `Choose a map to ${t.act} first.`; say(ui.msg); return draw(); } ui.map = null; ui.msg = ''; settle(); tick(); },
   side(b) { chooseSide(match, b.dataset.id); settle(); tick(); },
   'to-plans'() { match.state = 'plans'; ui.msg = ''; settle(); },
   plan(b) { match.plans[b.dataset.side] = b.dataset.id; ui.msg = ''; save(); draw(); },
   tip() { if (!match || !buyTip(S, match.o.tag)) return; save(); draw(); say(likes(match.o)); $('spy-title')?.focus({ preventScroll: true }); },
-  'play-map'() { const m = match, no = ['attack', 'defense'].filter(s => !m.plans[s]); if (no.length) { ui.msg = `Choose a plan for ${no.join(' and ')} first.`; say(ui.msg); return draw(); } const g = m.maps[m.cur]; Object.assign(m, { state: 'live', feed: [], streak: 0 }); feed(`${picked(g)}: ${g.map}. You start on ${g.side} with ${PLANS[m.plans[g.side]].as}.`); settle(); tick(); },
-  second() { const g = match.maps[match.cur], side = sideNow(g); match.state = 'live'; feed(`You switch to ${side} with ${PLANS[match.plans[side]].as}.`); save(); draw(); tick(); },
-  call(b) { if (!callClutch(match, b.dataset.id)) return; save(); draw(); $('clutch-title')?.focus({ preventScroll: true }); tick(); },
-  speed(b) { S.fast = !!b.dataset.id; save(); draw(); tick(); },
-  'skip-match'() { clearTimeout(timer); EFFECTS.stop(); const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
+  'play-map'() { const m = match, no = ['attack', 'defense'].filter(s => !m.plans[s]); if (no.length) { ui.msg = `Choose a plan for ${no.join(' and ')} first.`; say(ui.msg); return draw(); } const g = m.maps[m.cur]; m.state = 'live'; ui.paused = false; settle(); tick(); },
+  second() { const g = match.maps[match.cur], side = sideNow(g); match.state = 'live'; ui.paused = false; save(); draw(); tick(); },
+  call(b) { if (!callClutch(match, b.dataset.id)) return; ui.paused = false; save(); draw(); $('clutch-title')?.focus({ preventScroll: true }); tick(); },
+  pause() { ui.paused = !ui.paused; draw(); tick(); },
+  'skip-match'() { clearTimeout(timer); EFFECTS.stop(); ui.paused = false; const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
   leave(b) { match = null; go(b.dataset.to); },
   async image() {
     const m = $('msg'), blob = await new Promise(r => $('recap').toBlob(r, 'image/png')); m.textContent = 'Saving…';
@@ -630,7 +626,7 @@ sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); 
 }
 sheet.addEventListener('close', () => { if (from?.isConnected) from.focus({ preventScroll: true }); });
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== view && SCREENS[v]) go(v); });
-const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto && S.live.t ? S.live : null; go(location.hash.slice(1) || 'home'); };
+const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto && S.live.t ? S.live : null; if (match?.now && !match.now.site) match.now = null; go(location.hash.slice(1) || 'home'); };
 // Saving files only works inside Claude; the button appears once it is ready.
 window.claude?.use?.('downloads').then(d => { saver = d; if (d && view === 'recap') draw(); }).catch(() => {});
 const hot = window.claude?.hot;
