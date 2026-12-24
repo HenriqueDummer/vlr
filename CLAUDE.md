@@ -43,13 +43,13 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 
 ## Design rules
 
-- Dark only. Black, white and gray interface; **color means rarity and nothing else**, except green and red beside the words Win and Loss, and the three official event logos.
+- Dark only. Black, white and gray interface; **color means rarity and nothing else**, except green and red beside the words Win and Loss, the three official event logos, and the map images.
 - Rarity also shows as one to four filled dots, for color-blind players.
 - Geist and Geist Mono. Newsreader only for one big moment per screen.
 - Comparing two teams: you on the left, them on the right, numbers at the ends, bars growing from the middle. Bright means ahead, gray means behind.
 - One primary button per screen, thin borders instead of shadows, sentence case, no emoji.
 - Must work at 390px wide, with 44px touch targets. Hover is never the only way to reach something: tapping a card opens its details.
-- No agent art, and no Riot branding beyond the three event logos and the map images, which are always gray with a light dot screen. Org logos are allowed, always white or gray: dots above 48px, solid `mark` below. Our own event drawings stay white or gray.
+- No agent art, and no Riot branding beyond the three event logos and the map images, which keep their original colors under a light dot screen. Org logos are allowed, always white or gray: dots above 48px, solid `mark` below. Our own event drawings stay white or gray.
 - The full rules are in `design-system/project/README.md`.
 
 ## Files
