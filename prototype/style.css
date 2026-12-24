@@ -224,7 +224,7 @@ img.emblem{object-fit:contain}
 button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{background:var(--surface-raised)}.map-tile[aria-pressed=true]{border-color:var(--ink);background:var(--surface-raised)}
 .map-body{display:grid;gap:4px;padding:12px 14px 14px;align-content:start}.map-body b{font:600 16px/24px var(--font-sans);letter-spacing:-.32px}.map-body .label{color:var(--ink)}
 .keys{font-size:12px;line-height:16px}.keys:nth-last-child(2){margin-top:6px}
-[data-state=ban]{border-style:dashed}[data-state=ban] .art{filter:brightness(.35)}[data-state=ban] b{color:var(--ink-muted);text-decoration:line-through}[data-state=ban] .map-body{flex:1;grid-template-rows:auto 1fr}
+[data-state=ban]{border-color:color-mix(in srgb,var(--loss) 50%,transparent)}[data-state=ban] .art{isolation:isolate}[data-state=ban] .art img{filter:grayscale(1) brightness(.7)}[data-state=ban] .art::before{content:"";position:absolute;inset:0;z-index:1;background:var(--loss);mix-blend-mode:multiply}[data-state=ban] b{color:var(--ink-muted);text-decoration:line-through}[data-state=ban] .map-body{flex:1;grid-template-rows:auto 1fr}
 .banned{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:end;font:500 14px/20px var(--font-sans)}.banned .mark{width:40px;height:40px}
 [data-state=pick],[data-state=left]{border-color:var(--ink-muted)}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 24px;padding:0}
