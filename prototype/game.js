@@ -273,7 +273,7 @@ const LINES = {
 const CLOSE = { spike: [['The spike goes off on {A}', 'You hold {A} until it blows'], ['The spike goes off on {A}', 'They hold {A} until it blows']], defused: [['Spike defused on {A}'], ['Planted on {A}, then defused']], time: [['They run out of time'], ['You run out of time']] };
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five'];
 function clutchNote(m, won) {
-  const c = m.now.clutch, right = CALLS[c.call].beats === c.tell, was = TELLS[c.tell].was;
+  const c = m.now.clutch, right = CALLS[c.call].beats === c.tell, was = tellOf(c).was;
   return c.auto ? '' : won ? right ? `Right call: they ${was}.` : `They ${was}, and it worked anyway.` : right ? 'It was the right call, but the fight went their way.' : `They ${was}, so “${Object.values(CALLS).find(x => x.beats === c.tell).name.toLowerCase()}” was the answer.`;
 }
 // big headlines stay on screen longer. weight ranks your best moments after the map.
@@ -305,11 +305,14 @@ const highlights = (stories, n = 3) => stories.map((s, i) => [s, i]).filter(([s]
 // Clutch: your last player against one, two or three. You see what they're doing and make the call.
 // Each call uses one of the player's stats and answers one of the things they can do.
 const CALLS = {
-  duel: { name: 'Take the duel', stat: 'firepower', beats: 'split', note: 'Best when they split up.' },
-  clock: { name: 'Wait them out', stat: 'clutch', beats: 'rush', note: 'Best when they rush.' },
-  fake: { name: 'Fake and move', stat: 'support', beats: 'hold', note: 'Best when they sit and wait.' },
+  duel: { name: 'Take the duel', stat: 'firepower', beats: 'split' },
+  clock: { name: 'Wait them out', stat: 'clutch', beats: 'rush' },
+  fake: { name: 'Fake and move', stat: 'support', beats: 'hold' },
 };
-const TELLS = { split: { now: 'splitting up', was: 'split up' }, rush: { now: 'rushing in', was: 'rushed in' }, hold: { now: 'sitting and waiting', was: 'sat and waited' } };
+// What they are doing. One opponent can't split up, so a 1v1 has its own moment to take the duel.
+const TELLS = { split: { now: 'splitting up', was: 'split up', when: 'split up' }, rush: { now: 'rushing in', was: 'rushed in', when: 'rush' }, hold: { now: 'sitting and waiting', was: 'sat and waited', when: 'sit and wait' } };
+const SOLO = { ...TELLS, split: { now: 'reloading', was: 'were reloading', when: 'reload' } };
+const tellOf = (c, tell = c.tell) => (c.against === 1 ? SOLO : TELLS)[tell];
 const LAST = [0, .52, .38, .22];   // the starting odds against one, two and three
 function clutchChance(m, call) {
   const { hero, tell } = m.now.clutch, c = CALLS[call];
@@ -405,4 +408,4 @@ function headline(S) {
   if (last.place === 2 && worst.place > 2) return `From ${ord(worst.place)} at ${worst.event} to the Champions final`;
   return titles.length ? `Won ${titles[0].event} and finished ${ord(last.place)} at Champions` : `Fought all the way to ${ord(last.place)} at Champions`;
 }
-if (typeof module !== 'undefined') module.exports = { highlights, CALLS, TELLS, clutchChance, beginRound, callClutch, waiting, buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };
+if (typeof module !== 'undefined') module.exports = { highlights, CALLS, tellOf, clutchChance, beginRound, callClutch, waiting, buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };

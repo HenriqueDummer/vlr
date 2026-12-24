@@ -352,7 +352,7 @@ function patchLive() {
   const t = document.createElement('template'); t.innerHTML = liveView();
   for (const id of ['live-score', 'live-round', 'live-dots', 'live-log']) { const a = $(id), b = t.content.getElementById(id); if (a && b) a.replaceWith(b); }
 }
-const tellLine = c => `They’re ${TELLS[c.tell].now}.`;
+const tellLine = c => `${c.against === 1 ? 'Your opponent is' : 'They’re'} ${tellOf(c).now}.`;
 const line = t => `<b>${esc(t.title)}${t.note ? '.' : ''}</b>${t.note ? ` <span class="muted">${esc(t.note)}</span>` : ''}`;
 // Your best rounds, shown after a map and after the match.
 const moments = (list, title, withMap) => { const top = highlights(list); return top.length ? `<section class="sec"><h2 class="section">${title}</h2><ol class="list" style="margin-top:8px">${top.map(t => `<li><span>${line(t)}</span><span class="mono muted" style="flex:none;line-height:20px;white-space:nowrap">${withMap ? `${t.map} ` : ''}${t.us} : ${t.them}</span></li>`).join('')}</ol></section>` : ''; };
@@ -363,7 +363,7 @@ function roundView(m) {
     const hero = byId[m.five[c.hero]];
     return `<section id="live-round"><div id="clutch" class="clutch"${t ? ' data-over' : ''}>${card(hero.id, '', 'div')}<div><p class="mono muted">${t ? `${wonWord(t.won)} ` : ''}Round ${roundNo(m)}, on ${now.side}</p><h2 class="moment-64" id="clutch-title" tabindex="-1"><span class="sr">Clutch: ${esc(hero.name)}, </span>1 v ${c.against}</h2>
       ${t ? `<p><b>${esc(t.title)}</b></p><p class="muted">${esc(t.note)}</p>` : c.call ? `<p><b>${CALLS[c.call].name}</b></p><p class="muted">Here it goes.</p>` : `<p>${esc(hero.name)} is your last player alive. <b>${tellLine(c)}</b></p>`}</div>
-      ${c.call ? '' : `<div class="calls" role="group" aria-label="Make the call">${Object.entries(CALLS).map(([k, x]) => `<button class="choice" data-act="call" data-id="${k}" data-k="call-${k}" type="button"><b>${x.name}</b><span class="muted">${x.note}</span><span class="state">${cap1(x.stat)} ${hero.attributes[x.stat]}</span></button>`).join('')}</div>`}</div></section>`;
+      ${c.call ? '' : `<div class="calls" role="group" aria-label="Make the call">${Object.entries(CALLS).map(([k, x]) => `<button class="choice" data-act="call" data-id="${k}" data-k="call-${k}" type="button"><b>${x.name}</b><span class="muted">Best when they ${tellOf(c, x.beats).when}.</span><span class="state">${cap1(x.stat)} ${hero.attributes[x.stat]}</span></button>`).join('')}</div>`}</div></section>`;
   }
   const hero = t && t.big && t.hero !== null ? byId[m.five[t.hero]] : null;
   return `<section id="live-round"><div class="call-out${t?.big ? ' big' : ''}${t && !t.won ? ' lost' : ''}">${hero ? card(hero.id, '', 'div') : ''}<div>${t ? `<p class="mono muted">${wonWord(t.won)} Round ${roundNo(m)}</p><h2>${esc(t.title)}</h2><p class="muted">${esc(t.note)}</p>` : `<p class="mono muted">Round ${roundNo(m)}</p><h2>Here we go</h2>`}</div></div></section>`;
