@@ -242,8 +242,10 @@ button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{b
 .on-map>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center}
 .halves{display:grid;gap:8px;margin-top:24px;min-height:44px}.halves p{display:grid;grid-template-columns:72px 1fr;align-items:center}.halves .rounds{margin:0;min-height:18px;align-items:center}
 .map-line{display:block;margin-top:2px;color:var(--ink-muted);font-size:13px;line-height:18px}.list .map-line{grid-column:2}
-#turn:focus{outline:0}
+#turn:focus,#spy-title:focus{outline:0}
+.spy{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 20px;align-items:center}.spy svg{display:block;width:72px}.spy p{margin-top:4px}.half .spy{margin:16px 0}
 @media (max-width:860px){
+  .spy{grid-template-columns:56px minmax(0,1fr);column-gap:16px}.spy svg{width:56px}.spy .btn{grid-column:1/-1;margin-top:12px;min-height:44px}
   .map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.map-body{padding:10px 12px 12px}.map-body .bar{display:none}.map-body .vs{grid-template-columns:1fr auto}
   .confirm{bottom:calc(60px + env(safe-area-inset-bottom));padding:12px 0}.confirm .btn{flex:1;min-width:0}.confirm .error:empty{display:none}
   .series{grid-template-columns:minmax(0,1fr);gap:8px}.series li{display:grid;grid-template-columns:112px 1fr;align-items:center}.series .art{height:100%;aspect-ratio:auto}

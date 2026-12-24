@@ -186,6 +186,10 @@ function opponent(S) {
   ATTRS.forEach((a, k) => { attrs[a] = Math.max(35, Math.min(98, t.power + USUAL[a] + [attack, defense].reduce((n, p) => n + (PLANS[p].uses.includes(a) ? 5 : 0), -4) + lot(a + S.season + t.tag) % 7 - 3)); });
   return { tag: t.tag, name: t.name, plans: { attack, defense }, power: t.power, attrs };
 }
+// The spy sells how a team plays. Teams keep their style all season, so one tip lasts until the next season.
+const TIP_FEE = 50;
+const knows = (S, tag) => !!S.tips?.includes(tag);
+function buyTip(S, tag) { if (knows(S, tag) || S.coins < TIP_FEE) return false; S.coins -= TIP_FEE; (S.tips ||= []).push(tag); return true; }
 const EDGE = .05;   // a small push for the player, tuned with simulated seasons
 // Your chance to win one round, and each reason behind it. lead is 1 if you carried momentum out of the first half, -1 if they did.
 function chance(tot, opp, { map, side, plan, lead = 0 }) {
@@ -272,7 +276,7 @@ function finishMatch(S, m) {
   if (S.day === DAYS) { S.over = true; S.final = { ...S.squad }; } else { S.day++; if (at.day === EVENTS[at.i].days) { startEvent(S); S.reports++; } }   // one free report per event, so a losing run never leaves you without options
   return r;
 }
-function newSeason(S, n) { Object.assign(S, { season: n, day: 1, over: false, qualified: true, squad: {}, owned: [], coins: 300, reports: 1, starter: 1, report: null, short: null, moves: [], lost: [], pity: 0, mvps: {}, results: [], places: [], final: null }); if (S.org) startEvent(S); return S; }
+function newSeason(S, n) { Object.assign(S, { season: n, day: 1, over: false, qualified: true, squad: {}, owned: [], coins: 300, reports: 1, starter: 1, report: null, short: null, moves: [], lost: [], tips: [], pity: 0, mvps: {}, results: [], places: [], final: null }); if (S.org) startEvent(S); return S; }
 // You can pick or change your org until the first match of a season.
 function joinOrg(S, tag) { if (S.results.length || !orgOf(tag)) return false; S.org = tag; startEvent(S); return true; }
 function midSeason(org) {
@@ -302,4 +306,4 @@ function headline(S) {
   if (last.place === 2 && worst.place > 2) return `From ${ord(worst.place)} at ${worst.event} to the Champions final`;
   return titles.length ? `Won ${titles[0].event} and finished ${ord(last.place)} at Champions` : `Fought all the way to ${ord(last.place)} at Champions`;
 }
-if (typeof module !== 'undefined') module.exports = { newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };
+if (typeof module !== 'undefined') module.exports = { buyTip, knows, TIP_FEE, newSeason, midSeason, bestFive, totals, openStarter, scout, sign, sell, canSell, canSign, makesRoom, shortlist, lastChance, autoScout, transferStory, fee, worth, FEE, ROSTER, autoMatch, opponent, chance, startSeries, turn, vetoMap, chooseSide, theirMove, playRound, mapScore, sideScore, counterTo, plansFor, mapsLeft, headline, PLANS, ORGS, joinOrg, rivals, EVENTS, TIERS, byId, ord, place, finishMatch, eventAt };

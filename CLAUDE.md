@@ -21,6 +21,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - **You represent a real org**, chosen from Riot's 32 partners for 2027 and 2028 (8 per region). Org logos use the same halftone effect, in white.
 - **Full map veto, attack and defense, and map images** in every match.
 - **LOCK//IN, Masters and Champions use the official VCT logos** in halftone, in their original colors (purple Masters, gold Champions). Only black lettering was recolored, to read on a dark page. The stages and cups keep our own drawings.
+- **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
 ## Working defaults (Claude's proposals, open to change)
@@ -31,6 +32,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - Match: best of three with the VCT veto: ban, ban, pick, pick, ban, ban, and the last map decides. The higher-placed team goes first. Whoever didn't pick a map chooses the starting side; on the last map, the team that went first does.
 - Sides: 12 rounds each, then overtime swaps every round. Leading by 3 or more at halftime gives momentum. Attack uses firepower, entry and support; defense uses support, consistency and clutch.
 - Plans: one for attack and one for defense, changeable at halftime and between maps. Fast hits beat early fights, slow default beats retakes, fakes beat site holds; early fights beat slow default, site holds beat fast hits, retakes beat fakes. Always tell the player why they won or lost.
+- Spy tips: 50 coins for one team's favorite attack and defense plans, true all season. Sold before each map and at halftime. Losing to a counter also reveals a plan. In simulations, always countering is worth about 3 wins a season.
 - Maps: the seven from Champions 2026, with that event's real attack win rates from VLR. The two stats each map rewards are our own choice.
 - Reports: one per win and one when an event starts. The fifth player is rare or better, a legendary is guaranteed within 10 reports, and choosing a role or region costs 100 coins. Coins are never sold for real money.
 - Signing fees: common 100, rare 250, epic 600, legendary 1,500. Selling returns half. A sale is blocked if the rest couldn't field a legal five.

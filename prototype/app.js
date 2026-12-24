@@ -40,7 +40,8 @@ function duel(t, o, big) {
     <ul>${rows.map(r => `<li data-lead="${side(r.y, r.t)}"><span class="sr">${cap1(r.a)}: ${esc(us)} ${r.y}, ${esc(o.name)} ${r.t}. Counts on ${r.on}.</span><div aria-hidden="true"><b>${r.y || '–'}</b><span>${cap1(r.a)}<small>${r.on}</small></span><b>${r.t}</b></div><div class="duel-bar" aria-hidden="true"><i><i style="width:${r.y}%"></i></i><i><i style="width:${r.t}%"></i></i></div></li>`).join('')}</ul>
     ${t.n ? `<p class="muted duel-sum">${ahead ? `You lead ${ahead} of 5 stats.` : 'They lead every stat.'} Bright means ahead.</p>` : ''}</section>`;
 }
-const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8 };
+const BACKS = { match: (x, y) => [2, 4].includes(Math.abs(x - 4) + Math.abs(y - 4)), role: (x, y) => x % 4 === 0 || y % 4 === 0, region: (x, y) => { const d = Math.hypot(x - 4, y - 4); return d > 3.4 && d < 4.5 || x === 4 || y === 4; }, starter: (x, y) => x === y || x + y === 8, spy: (x, y) => SPY[y][x] === '#' };
+const SPY = ['..#####..', '..#####..', '#########', '.........', '#########', '###...###', '.........', '..#...#..', '###.#.###'];   // a hat, dark glasses and a collar
 function backArt(kind) { let on = '', off = ''; for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) BACKS[kind](x, y) ? on += dot(x, y) : off += dot(x, y); return `<svg viewBox="0 0 90 90" aria-hidden="true"><path class="unlit" d="${off}"/><path class="lit" d="${on}"/></svg>`; }
 
 // --- Pieces ---
@@ -105,7 +106,7 @@ const SCREENS = {
     else if (S.starter || S.report?.kind === 'starter') next = `<div><p class="mono muted">Season ${S.season}, day 1</p><h1>Meet your first five</h1><p class="muted" style="margin-top:8px">One player for each role, for free, and at least one epic. After that, you scout and sign your own.</p>${S.starter ? `<p class="org-line">${mark(S.org)}<span>You represent ${esc(orgOf(S.org).name)}.</span><button class="btn btn-ghost" data-go="org" type="button">Change</button></p>` : ''}</div><div class="pack-art">${backArt('starter')}</div><button class="btn btn-primary btn-lg" data-act="open-starter" type="button">Meet them</button>`;
     else {
       const o = opponent(S);
-      next = `<div class="versus"><div><p class="mono muted event-line">${EMBLEMS.icon(S.event.name)}${esc(S.event.name)}, day ${at.day} of ${EVENTS[at.i].days}</p><h1>${esc(o.name)}</h1><p class="muted" style="margin-top:4px">${likes(o)}</p></div>${dots(o.tag)}</div>${duel(t, o)}
+      next = `<div class="versus"><div><p class="mono muted event-line">${EMBLEMS.icon(S.event.name)}${esc(S.event.name)}, day ${at.day} of ${EVENTS[at.i].days}</p><h1>${esc(o.name)}</h1><p class="muted" style="margin-top:4px">${knows(S, o.tag) ? likes(o) : 'You don’t know how they play yet.'}</p></div>${dots(o.tag)}</div>${duel(t, o)}
       ${bad && !match ? `<div><p style="margin-bottom:12px">${bad}</p><button class="btn btn-primary btn-lg btn-block" data-go="squad" type="button">Fix your five</button></div>` : `<button class="btn btn-primary btn-lg btn-block" data-go="match" type="button">${match ? 'Continue match' : 'Prepare match'}</button>`}`;
     }
     const last = S.results[S.results.length - 1];
@@ -175,7 +176,7 @@ function delta(c, slot) {
 }
 function planPicker(side) {
   const m = match, theirs = m.o.plans[flipSide(side)];
-  return `<fieldset class="choices"><legend>Your plan on ${side}</legend><p class="help">They like ${PLANS[theirs].as} on ${flipSide(side)}.</p>${plansFor(side).map(k => { const p = PLANS[k]; return `<button class="choice" data-act="plan" data-side="${side}" data-id="${k}" data-k="plan-${k}" aria-pressed="${m.plans[side] === k}" type="button"><b>${p.name}</b><span class="muted">${p.note} Beats ${PLANS[p.beats].as}, loses to ${PLANS[counterTo(k)].as}.</span><span class="state">${p.uses.map(a => `${cap1(a)} ${m.t.attrs[a]}`).join(', ')}</span></button>`; }).join('')}</fieldset>`;
+  return `<fieldset class="choices"><legend>Your plan on ${side}</legend>${knows(S, m.o.tag) ? `<p class="help">They like ${PLANS[theirs].as} on ${flipSide(side)}.</p>` : ''}${plansFor(side).map(k => { const p = PLANS[k]; return `<button class="choice" data-act="plan" data-side="${side}" data-id="${k}" data-k="plan-${k}" aria-pressed="${m.plans[side] === k}" type="button"><b>${p.name}</b><span class="muted">${p.note} Beats ${PLANS[p.beats].as}, loses to ${PLANS[counterTo(k)].as}.</span><span class="state">${p.uses.map(a => `${cap1(a)} ${m.t.attrs[a]}`).join(', ')}</span></button>`; }).join('')}</fieldset>`;
 }
 
 // --- Opening a report ---
@@ -199,6 +200,12 @@ function reveal() { ui.msg = ''; save(); go('scouting', true); $('flip')?.focus(
 
 // --- Match: veto, plans, rounds ---
 const likes = o => `They like ${PLANS[o.plans.attack].as} on attack and ${PLANS[o.plans.defense].as} on defense.`;
+// The spy: pay to learn how they play, before a map or at halftime.
+function spy() {
+  const o = match.o, known = knows(S, o.tag), broke = S.coins < TIP_FEE;
+  return `<section class="panel spy" aria-labelledby="spy-title">${backArt('spy')}<div><h2 class="section" id="spy-title" tabindex="-1">The spy</h2>${known ? `<p>${likes(o)}</p><p class="muted">“You didn’t hear it from me.”</p>`
+    : `<p>“I hear things. For a price, I’ll tell you how they play.”</p><p class="muted">${broke ? `A tip costs ${coins(TIP_FEE)}, and you have ${num(S.coins)}.` : `Covers attack and defense, and stays true all season.`}</p>`}</div>${known ? '' : `<button class="btn" data-act="tip" data-k="tip" type="button"${broke ? ' disabled' : ''}>Buy tip, ${coins(TIP_FEE)}</button>`}</section>`;
+}
 const mapLine = r => r.maps ? `<span class="map-line">${r.maps.map(g => `${g.map} ${g.us}:${g.them}`).join(', ')}</span>` : '';
 const art = map => `<span class="art"><img src="${MAP_ART[map]}" alt=""></span>`;
 const picked = g => g.by === 'you' ? 'Your pick' : g.by === 'them' ? 'Their pick' : 'Last map';
@@ -234,7 +241,7 @@ function plansView() {
   return `<div class="live" style="max-width:860px">${seriesHead(m)}
     ${last ? `<section class="panel map-end"><h2 class="title"><span class="${last.us > last.them ? 'win' : 'loss'}">${last.us > last.them ? 'Win' : 'Loss'}</span> on ${last.map}, <span class="mono">${last.us} : ${last.them}</span></h2><p class="muted">${esc(reason(m, last))}</p></section>` : ''}
     <div class="head"><h1 tabindex="-1" id="turn">Map ${m.cur + 1}: ${g.map}</h1><p class="muted">You start on ${g.side}. ${g.map} rewards ${MAPS[g.map].keys.join(' and ')}.</p></div>${strip(m)}
-    <div class="stack" style="gap:32px;margin-top:32px">${[g.side, flipSide(g.side)].map(planPicker).join('')}<div><p id="msg" class="error" style="min-height:20px;margin-bottom:8px">${esc(ui.msg)}</p><button class="btn btn-primary btn-lg" data-act="play-map" data-k="play-map" type="button">Play map ${m.cur + 1}</button></div></div></div>`;
+    <div class="stack" style="gap:32px;margin-top:32px">${spy()}${[g.side, flipSide(g.side)].map(planPicker).join('')}<div><p id="msg" class="error" style="min-height:20px;margin-bottom:8px">${esc(ui.msg)}</p><button class="btn btn-primary btn-lg" data-act="play-map" data-k="play-map" type="button">Play map ${m.cur + 1}</button></div></div></div>`;
 }
 function reason(m, g) {
   const win = g.us > g.them, by = ['attack', 'defense'].map(side => ({ side, plan: m.plans[side], f: chance(m.t, m.o, { map: g.map, side, plan: m.plans[side] }) })), f = by[0].f, good = by.find(x => x.f.plan > 0), bad = by.find(x => x.f.plan < 0);
@@ -268,7 +275,7 @@ function liveView() {
   const m = match, g = m.maps[m.cur], half = m.state === 'half', side = sideNow(g), groups = [g.log.slice(0, 12), g.log.slice(12, 24), g.log.slice(24)];
   return `<div class="live">${seriesHead(m)}<div class="on-map">${art(g.map)}<div><p class="mono">Map ${m.cur + 1}, ${g.map}</p><h1 class="score-n"><span class="sr">Score on ${g.map}: </span>${g.us} : ${g.them}</h1><p class="mono">${half ? 'Halftime' : `On ${side}, ${PLANS[m.plans[side]].as}`}</p></div></div>
     <div class="halves" role="img" aria-label="Rounds so far: ${g.log.map(([w]) => w ? 'won' : 'lost').join(', ') || 'none'}">${groups.map((r, i) => i && !r.length && (i === 2 || g.log.length < 12) ? '' : `<p><span class="mono muted">${i === 2 ? 'Overtime' : cap1(i ? flipSide(g.side) : g.side)}</span><span class="rounds">${r.map(([w]) => `<i class="${w ? 'w' : ''}"></i>`).join('')}</span></p>`).join('')}</div><p class="mono muted" style="margin-top:8px">Filled dots are rounds you won.</p>
-    ${half ? `<section class="half"><h2 class="title" tabindex="-1">${g.lead > 0 ? 'You have the momentum' : g.lead < 0 ? 'They have the momentum' : g.us === g.them ? 'All square' : 'Still close'}</h2><p class="muted">${g.lead ? `A lead of ${Math.abs(g.us - g.them)} makes the second half easier for ${g.lead > 0 ? 'you' : 'them'}. ` : ''}You move to ${side}.</p>${planPicker(side)}<button class="btn btn-primary btn-lg" style="margin-top:16px" data-act="second" data-k="second" type="button">Play second half</button></section>` : `<div style="margin-top:16px"><button class="btn" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to the end of the map'}</button></div>`}
+    ${half ? `<section class="half"><h2 class="title" tabindex="-1">${g.lead > 0 ? 'You have the momentum' : g.lead < 0 ? 'They have the momentum' : g.us === g.them ? 'All square' : 'Still close'}</h2><p class="muted">${g.lead ? `A lead of ${Math.abs(g.us - g.them)} makes the second half easier for ${g.lead > 0 ? 'you' : 'them'}. ` : ''}You move to ${side}.</p>${spy()}${planPicker(side)}<button class="btn btn-primary btn-lg" style="margin-top:16px" data-act="second" data-k="second" type="button">Play second half</button></section>` : `<div style="margin-top:16px"><button class="btn" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to the end of the map'}</button></div>`}
     <ol class="feed">${m.feed.map(([a, b]) => `<li><time>${a}</time><p>${esc(b)}</p></li>`).join('')}</ol></div>`;
 }
 function resultView() {
@@ -412,6 +419,7 @@ const ACTS = {
   side(b) { chooseSide(match, b.dataset.id); settle(); tick(); },
   'to-plans'() { match.state = 'plans'; ui.msg = ''; settle(); },
   plan(b) { match.plans[b.dataset.side] = b.dataset.id; ui.msg = ''; save(); draw(); },
+  tip() { if (!match || !buyTip(S, match.o.tag)) return; save(); draw(); say(likes(match.o)); $('spy-title')?.focus({ preventScroll: true }); },
   'play-map'() { const m = match, no = ['attack', 'defense'].filter(s => !m.plans[s]); if (no.length) { ui.msg = `Choose a plan for ${no.join(' and ')} first.`; say(ui.msg); return draw(); } const g = m.maps[m.cur]; Object.assign(m, { state: 'live', feed: [], streak: 0 }); feed(`${picked(g)}: ${g.map}. You start on ${g.side} with ${PLANS[m.plans[g.side]].as}.`); settle(); tick(); },
   second() { const g = match.maps[match.cur], side = sideNow(g); match.state = 'live'; feed(`You switch to ${side} with ${PLANS[match.plans[side]].as}.`); save(); draw(); tick(); },
   'skip-match'() { clearTimeout(timer); const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
