@@ -342,13 +342,16 @@ function tick() {
 function showRound() {
   const m = match, now = m.now, c = now.clutch;
   if (waiting(m)) {
-    save(); draw(); say(`${byId[m.five[c.hero]].name} is alone against ${c.against}. ${tellLine(c)}`);
+    save(); draw(); enter(); say(`${byId[m.five[c.hero]].name} is alone against ${c.against}. ${tellLine(c)}`);
     $('clutch-title').focus({ preventScroll: true }); return $('clutch').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   }
   now.ended = true; save(); patchLive(); const t = now.story, big = document.querySelector('#live-round .card');
   if (t.big) say(`${t.won ? 'Win' : 'Loss'}. ${t.title}. ${t.note}`);
   if (big && t.won && (c || t.weight === 100)) EFFECTS.burst(big, big.dataset.rarity);
+  if (!c) enter();
 }
+// Plays the entrance once, when a round first shows, and not again when you pause.
+const enter = () => document.querySelector('#live-round>div')?.classList.add('enter');
 // Only the moving parts are redrawn between rounds, so buttons stay put while you press them.
 function patchLive() {
   const t = document.createElement('template'); t.innerHTML = liveView();
@@ -566,14 +569,14 @@ const ACTS = {
   quick() { S.quick = !S.quick; save(); draw(); tick(); },
   pause() { ui.paused = !ui.paused; draw(); tick(); },
   'skip-match'() { clearTimeout(timer); EFFECTS.stop(); ui.paused = false; const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
-  // Straight to the first map: the veto and the plans are filled in at random.
+  // Straight into round 1: the veto and the plans are filled in at random.
   'test-match'() {
     endTest(); clearTimeout(timer); if (sheet.open) sheet.close();
     let t = JSON.parse(JSON.stringify(S)); if (!t.org || t.over || problem()) t = midSeason(t.org || 'LOUD');
     parked = { S, match }; S = Object.assign(t, { coins: Math.max(t.coins, 500), quick: S.quick }); match = startSeries(S);
     for (let u; u = turn(match);) u.who === 'them' ? theirMove(match) : u.act === 'side' ? chooseSide(match, RANDOM.side()) : vetoMap(match, RANDOM.map(match));
-    match.plans = { attack: RANDOM.plan(match, 'attack'), defense: RANDOM.plan(match, 'defense') }; match.state = 'plans'; Object.assign(ui, { msg: '', map: null, paused: false });
-    go('match'); $('turn')?.focus({ preventScroll: true });
+    match.plans = { attack: RANDOM.plan(match, 'attack'), defense: RANDOM.plan(match, 'defense') }; match.state = 'live'; Object.assign(ui, { msg: '', map: null, paused: false });
+    go('match'); app.focus({ preventScroll: true });
   },
   'stop-test'() { go('home'); app.focus({ preventScroll: true }); },
   leave(b) { match = null; go(b.dataset.to); },

@@ -102,7 +102,7 @@ python3 scripts/build_prototype.py      # -> system.css, cards.js and fonts
 python3 -m http.server -d prototype     # open the prototype at localhost:8000
 ```
 
-**Test a match** in the footer plays a match on a copy of the season, with a random veto and plans, and saves nothing.
+**Test a match** in the footer starts at round 1 on a copy of the season, with a random veto and plans, and saves nothing.
 
 After changing the prototype, test it in a browser at phone and desktop widths, then update the existing artifact instead of creating a new one.
 
