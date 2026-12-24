@@ -104,12 +104,13 @@ function drawer(pool) {
   };
   return { got, draw };
 }
-const order = got => got.sort((a, b) => TIERS.indexOf(a.rarity) - TIERS.indexOf(b.rarity) || a.overall - b.overall).map(c => c.id);
+// Cards come out in any order, so a great one can be first.
+const shuffled = got => { const ids = got.map(c => c.id); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } return ids; };
 // The free five at the start of a season: one per role, at least one epic.
 function openStarter(S) {
   const { got, draw } = drawer(CARDS), star = pick(ROLES);
   ROLES.forEach(r => draw(r === star ? 'epic' : Math.random() < .5 ? 'rare' : 'common', c => c.role === r));
-  S.starter = 0; S.owned = order(got); S.report = { kind: 'starter', ids: [...S.owned], i: 0 };
+  S.starter = 0; S.owned = shuffled(got); S.report = { kind: 'starter', ids: [...S.owned], i: 0 };
 }
 // focus is empty, a role or a region. Aiming a report costs coins.
 function scout(S, focus = '') {
@@ -119,7 +120,7 @@ function scout(S, focus = '') {
   for (let i = 0; i < 4; i++) draw(rollTier());
   draw(S.pity + 1 >= PITY ? 'legendary' : rollTier(1));
   S.reports--; S.coins -= cost; S.pity = got.some(c => c.rarity === 'legendary') ? 0 : S.pity + 1;
-  S.report = { kind: 'report', focus, ids: order(got), i: 0 };
+  S.report = { kind: 'report', focus, ids: shuffled(got), i: 0 };
   return true;
 }
 const log = (S, way, id, coins) => S.moves.push({ way, id, coins, event: S.event.name });

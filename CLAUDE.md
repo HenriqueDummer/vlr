@@ -36,7 +36,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - Plans: one for attack and one for defense, changeable at halftime and between maps. Fast hits beat early fights, slow default beats retakes, fakes beat site holds; early fights beat slow default, site holds beat fast hits, retakes beat fakes. Always tell the player why they won or lost.
 - Spy tips: 50 coins for one team's favorite attack and defense plans, true all season. Sold before each map and at halftime. Losing to a counter also reveals a plan. In simulations, always countering is worth about 3 wins a season.
 - Maps: the seven from Champions 2026, with that event's real attack win rates from VLR. The two stats each map rewards are our own choice.
-- Reports: one per win and one when an event starts. The fifth player is rare or better, a legendary is guaranteed within 10 reports, and choosing a role or region costs 100 coins. Coins are never sold for real money.
+- Reports: one per win and one when an event starts. One of the five is always rare or better, players come out in random order, a legendary is guaranteed within 10 reports, and choosing a role or region costs 100 coins. Coins are never sold for real money.
 - Signing fees: common 100, rare 250, epic 600, legendary 1,500. Selling returns half. A sale is blocked if the rest couldn't field a legal five.
 - Roster: 10 players, so 5 on the bench. Each season starts with a free five and 300 coins.
 - Shortlist: one player, kept until you play the first match of the next event.

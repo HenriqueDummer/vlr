@@ -141,7 +141,7 @@ const SCREENS = {
       <div class="stack"><section class="panel"><h2 class="section">Shortlist</h2>${c && !S.over ? `<div class="short-row">${card(c.id, 'detail')}<div><p class="muted">${until()}</p>${offer(c.id)}</div></div>` : '<p class="muted">Found someone you can’t afford? Shortlist them, and they wait while you save.</p>'}</section>
       <section class="panel between"><div><h2 class="section">${S.owned.length} of ${ROSTER} players</h2><p class="muted">${free ? `${free} free ${free === 1 ? 'spot' : 'spots'}` : 'Sell someone before you sign'}</p></div><button class="btn" data-go="squad" type="button">Squad</button></section></div></div>
       <section class="sec"><h2 class="section" style="margin-bottom:12px">Chances and fees</h2><div class="panel odds">${TIERS.map(k => `<div>${rarity(k)}<p class="stat" style="margin-top:4px">${ODDS[k]}%</p><p class="mono muted">Sign ${num(FEE[k])}</p><p class="mono muted">Sell ${num(FEE[k] / 2)}</p></div>`).join('')}</div>
-      <p class="muted" style="margin-top:12px">The fifth player is always rare or better: 67.5% rare, 25% epic and 7.5% legendary. You’re guaranteed to find a legendary within ${PITY - S.pity} ${PITY - S.pity === 1 ? 'report' : 'reports'}, unless your focus has none left. Coins can never be bought with real money.</p></section>
+      <p class="muted" style="margin-top:12px">The chances above are for four of the five players. The other is always rare or better: 67.5% rare, 25% epic and 7.5% legendary. They come out in random order. You’re guaranteed to find a legendary within ${PITY - S.pity} ${PITY - S.pity === 1 ? 'report' : 'reports'}, unless your focus has none left. Coins can never be bought with real money.</p></section>
       ${S.moves.length ? `<section class="sec"><h2 class="section">Your transfers</h2><ol class="list" style="margin-top:12px">${[...S.moves].reverse().slice(0, 8).map(m => `<li><span>${m.way === 'in' ? 'Signed' : 'Sold'} ${esc(byId[m.id].name)} <span class="muted">${esc(m.event)}</span></span><span class="mono" style="line-height:20px;white-space:nowrap">${m.way === 'in' ? '−' : '+'}${num(m.coins)}</span></li>`).join('')}</ol></section>` : ''}`;
   },
   players() {
@@ -187,7 +187,7 @@ const reportName = o => o.kind === 'starter' ? 'Your first five' : o.kind === 't
 function stage() {
   const o = report(), n = o.ids.length;
   if (o.i >= n) return decide(o);
-  const c = byId[o.ids[o.i]], big = TIERS.indexOf(c.rarity) > 1, art = o.kind === 'starter' ? backArt('starter') : focusArt(o.focus), best = byId[o.ids[n - 1]].rarity;
+  const c = byId[o.ids[o.i]], big = TIERS.indexOf(c.rarity) > 1, art = o.kind === 'starter' ? backArt('starter') : focusArt(o.focus), best = TIERS[Math.max(...o.ids.map(id => TIERS.indexOf(byId[id].rarity)))];
   // Sealed until you tear the strip. The light in the cut hints at the best card inside.
   if (!o.torn && !o.i) return `<div class="stage"><h1 class="title">${esc(reportName(o))}</h1>
     <button class="seal" id="seal" data-act="tear" data-k="seal" style="--leak:var(--${TIERS.indexOf(best) > 1 ? best : 'ink'})" aria-label="Open the report" type="button"><span class="seal-body">${art}<span class="mono muted">${n} players</span></span><span class="seal-cut"></span><span class="seal-strip"><span class="mono">Tear here</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
