@@ -87,6 +87,8 @@ function focusArt(focus) {
   const src = SCOUT_ART[focus || 'all'][devicePixelRatio >= 1.5 ? 'dots' : 'coarse'];
   return !REGIONS.includes(focus) ? `<span class="scout-art role" style="--art:url(${src})"></span>` : `<img class="scout-art" src="${src}" alt="">`;
 }
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const focusIcon = v => REGIONS.includes(v) ? `<img src="${SCOUT_ART[v].mark}" alt="">` : `<i style="--art:url(${SCOUT_ART[v || 'all'].mark})"></i>`;
 const coins = n => `${num(n)} ${n === 1 ? 'coin' : 'coins'}`;
 // What it takes to sign someone, shown wherever a player is on offer.
 function offer(id, button = 'btn', withShortlist = false) {
@@ -145,10 +147,11 @@ const SCREENS = {
   },
   scouting() {
     if (report()) return stage();
-    const n = S.reports, free = ROSTER - S.owned.length, aim = ui.focus, broke = aim && S.coins < FOCUS_FEE, tile = v => `<label class="toggle"><input type="radio" name="focus" value="${v}" data-k="focus-${v || 'all'}"${v === aim ? ' checked' : ''}>${REGIONS.includes(v) ? `<img src="${SCOUT_ART[v].mark}" alt="">` : `<i style="--art:url(${SCOUT_ART[v || 'all'].mark})"></i>`}<span>${v ? cap1(v) : 'Anyone'}</span></label>`;
+    const n = S.reports, free = ROSTER - S.owned.length, aim = ui.focus, broke = aim && S.coins < FOCUS_FEE, opt = v => `<li role="option" id="focus-${v || 'all'}" data-act="focus-pick" data-id="${v}" aria-selected="${v === aim}">${focusIcon(v)}<span>${v ? cap1(v) : 'Anyone'}</span>${v === aim ? TICK : ''}</li>`;
     const main = S.over ? `<div><h2 class="title">Transfers are closed</h2><p class="muted">Your roster is final. Scouting opens again next season.</p></div><button class="btn btn-primary btn-lg" data-go="recap" type="button">See your season</button>`
       : S.starter ? `<div><h2 class="title">Meet your first five</h2><p class="muted">One player for each role, for free.</p></div><button class="btn btn-primary btn-lg" data-act="open-starter" type="button">Meet them</button>`
-      : `<div><h2 class="title">${n ? `${n} ${n === 1 ? 'report' : 'reports'} ready` : 'No reports waiting'}</h2><p class="muted">You get one for every win, and one when an event starts.</p></div>${n ? `<fieldset class="toggles"><legend>Who to look for</legend><p class="muted">Anyone is free. A role or region costs ${FOCUS_FEE} coins.</p><div class="toggle-row">${['', ...ROLES].map(tile).join('')}</div><div class="toggle-row four">${REGIONS.map(tile).join('')}</div></fieldset><button class="btn btn-primary btn-lg" data-act="scout" data-k="scout" type="button"${broke ? ' disabled' : ''}>${aim ? `Open for ${FOCUS_FEE} coins` : 'Open report'}</button>${broke ? `<p class="muted">You need ${coins(FOCUS_FEE - S.coins)} more to choose a focus.</p>` : ''}` : '<button class="btn btn-primary btn-lg" data-go="home" type="button">Go to your next match</button>'}`;
+      : `<div><h2 class="title">${n ? `${n} ${n === 1 ? 'report' : 'reports'} ready` : 'No reports waiting'}</h2><p class="muted">You get one for every win, and one when an event starts.</p></div>${n ? `<div class="field"><span class="mono muted" id="focus-label">Focus</span><div class="select"><button class="select-btn" id="focus" data-act="focus-open" data-k="focus" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="focus-list" aria-labelledby="focus-label focus-now" type="button">${focusIcon(aim)}<span id="focus-now">${aim ? `${cap1(aim)}, ${FOCUS_FEE} coins` : 'Anyone, free'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="select-list" id="focus-list" role="listbox" aria-labelledby="focus-label" hidden>${opt('')}${[['Role', ROLES], ['Region', REGIONS]].map(([t, all]) => `<li role="group" aria-labelledby="focus-${t}"><p class="mono muted" id="focus-${t}">${t}, ${FOCUS_FEE} coins</p><ul role="presentation">${all.map(opt).join('')}</ul></li>`).join('')}</ul></div></div><button class="btn btn-primary btn-lg" data-act="scout" data-k="scout" type="button"${broke ? ' disabled' : ''}>${aim ? `Open for ${FOCUS_FEE} coins` : 'Open report'}</button>${broke ? `<p class="muted">You need ${coins(FOCUS_FEE - S.coins)} more to choose a focus.</p>` : ''}` : '<button class="btn btn-primary btn-lg" data-go="home" type="button">Go to your next match</button>'}`;
     const c = S.short && byId[S.short.id];
     return `${head('Scouting', 'Each report finds five players you don’t have. Sign one, shortlist one or pass.')}
       <div class="hero"><section class="panel next scout"><div class="pack-art">${focusArt(aim)}</div><div class="stack">${main}</div></section>
@@ -434,6 +437,35 @@ function signed(id, out) {
   save(); if (sheet.open) { from = null; sheet.close(); } go('squad'); app.focus({ preventScroll: true });
 }
 
+// The focus menu. The button keeps keyboard focus, and the arrow keys move a highlight through the options.
+function focusList(open, move = 0) {
+  const b = $('focus'), list = $('focus-list'); if (!b) return;
+  const all = [...list.querySelectorAll('[role=option]')];
+  if (open && list.hidden) {
+    const r = b.getBoundingClientRect(), nav = $('nav').getBoundingClientRect(), end = nav.top > innerHeight / 2 ? nav.top : innerHeight, under = end - r.bottom - 12, over = r.top - document.querySelector('.top').offsetHeight - 12, up = under < 260 && over > under;
+    list.hidden = false; list.dataset.up = up; list.style.maxHeight = `${Math.max(180, Math.min(420, up ? over : under))}px`;
+    light(all.find(o => o.getAttribute('aria-selected') === 'true'));
+  } else if (!open) { list.hidden = true; b.removeAttribute('aria-activedescendant'); }
+  b.setAttribute('aria-expanded', open);
+  if (open && move) light(all[Math.max(0, Math.min(all.length - 1, all.findIndex(o => 'on' in o.dataset) + move))]);
+  function light(o) { all.forEach(x => delete x.dataset.on); o.dataset.on = ''; b.setAttribute('aria-activedescendant', o.id); const t = o.offsetTop; if (t < list.scrollTop + 8) list.scrollTop = t - 32; else if (t + o.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = t + o.offsetHeight - list.clientHeight + 8; }
+}
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'focus' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const open = !$('focus-list').hidden, step = { ArrowDown: 1, ArrowUp: -1, Home: -99, End: 99 }[e.key], on = () => $('focus-list').querySelector('[data-on]');
+  if (step) focusList(true, open ? step : 0);
+  else if (open && (e.key === 'Enter' || e.key === ' ')) ACTS['focus-pick'](on());
+  else if (open && e.key === 'Escape') focusList(false);
+  else if (open && e.key === 'Tab') return focusList(false);
+  else if (/^[a-z]$/i.test(e.key)) {   // jump to the next option starting with that letter
+    focusList(true); const all = [...$('focus-list').querySelectorAll('[role=option]')], at = all.indexOf(on()), hit = [...all.slice(at + 1), ...all.slice(0, at + 1)].find(o => o.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+    if (hit) focusList(true, all.indexOf(hit) - at);
+  } else return;
+  e.preventDefault();
+});
+document.addEventListener('pointerdown', e => { if ($('focus-list')?.hidden === false && !e.target.closest('.select')) focusList(false); });
+document.addEventListener('pointermove', e => { const o = e.pointerType === 'mouse' && e.target.closest?.('#focus-list [role=option]'); if (o && !('on' in o.dataset)) { document.querySelectorAll('#focus-list [data-on]').forEach(x => delete x.dataset.on); o.dataset.on = ''; $('focus').setAttribute('aria-activedescendant', o.id); } });
+
 // --- Actions ---
 function put(id, slot) {
   const c = byId[id], old = S.squad[slot], twin = ROLES.find(r => r !== slot && S.squad[r] && byId[S.squad[r]].pid === c.pid);
@@ -447,6 +479,8 @@ const ACTS = {
   'org-look'(b) { ui.org = b.dataset.id; draw(); if (innerWidth <= 860) document.querySelector('.org-card').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' }); },
   'org-join'(b) { const tag = b.dataset.id; if (S.demo) S = midSeason(tag); else if (!joinOrg(S, tag)) return; ui.org = null; save(); say(`You represent ${orgOf(tag).name}.`); go('home'); app.focus({ preventScroll: true }); },
   'open-starter'() { if (!S.report) openStarter(S); reveal(); },
+  'focus-open'(b) { focusList(b.getAttribute('aria-expanded') !== 'true'); },
+  'focus-pick'(b) { ui.focus = b.dataset.id; focusList(false); $('focus').focus({ preventScroll: true }); draw(); },
   scout() { if (scout(S, ui.focus)) { ui.focus = ''; reveal(); } },
   tear(b) {
     if (b.dataset.torn) return; const o = report(); b.dataset.torn = '';
@@ -532,7 +566,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 // After a reveal, stats wait until the pointer has left the card once.
 document.addEventListener('pointerout', e => { const f = e.target.closest?.('.flip'); if (f && !f.contains(e.relatedTarget)) delete f.dataset.quiet; });
 document.addEventListener('input', e => { const t = e.target; if (t.id === 'q') { ui.q = t.value; const p = t.selectionStart; draw(); const q = $('q'); q.focus({ preventScroll: true }); q.setSelectionRange(p, p); } });
-document.addEventListener('change', e => { const { id, name, value } = e.target; if (name === 'focus') { ui.focus = value; return draw(); } if (id in ui && id !== 'q') { ui[id] = value; draw(); $(id)?.focus({ preventScroll: true }); } });
+document.addEventListener('change', e => { const { id, value } = e.target; if (id in ui && id !== 'q') { ui[id] = value; draw(); $(id)?.focus({ preventScroll: true }); } });
 $('nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); test = null; go(a.hash.slice(1)); app.focus({ preventScroll: true }); } });
 sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); if (e.target === sheet && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) sheet.close(); });
 // On phones the sheet is a drawer: pull it down to close it, unless you're scrolling its content.

@@ -138,13 +138,15 @@ dialog::backdrop{opacity:0;transition:opacity .2s,display .2s allow-discrete,ove
 .toast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px 8px 16px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--surface-raised);box-shadow:var(--shadow-floating);font-size:14px;line-height:20px;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:toast-in .25s cubic-bezier(.2,.7,.2,1);transition:opacity .2s}
 .toast b{font-weight:500}.toast[data-out]{opacity:0!important}.toast .btn{width:44px;min-height:44px;padding:0}.toast svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @keyframes toast-in{from{transform:translateY(var(--from,16px));opacity:0}}
-/* Pick one: icon buttons that act as radio buttons */
-.toggles{border:0;margin:0;padding:0;display:grid;gap:8px}.toggles legend{font:500 14px/20px var(--font-sans);padding:0}.toggles>p{font-size:14px;line-height:20px;margin:0}
-.toggle-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.toggle-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.toggle{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:68px;padding:8px 2px;border:1px solid var(--line);border-radius:var(--radius-control);color:var(--ink-muted);font:500 12px/16px var(--font-sans);cursor:pointer;touch-action:manipulation;transition:background-color .15s}
-.toggle:hover{background:var(--surface-raised)}.toggle input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
-.toggle i,.toggle img{width:24px;height:24px}.toggle i{background:currentColor;-webkit-mask:var(--art) 0 0/100% 100%;mask:var(--art) 0 0/100% 100%}
-.toggle:has(:checked){border-color:var(--ink);background:var(--surface-active);color:var(--ink)}.toggle:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+/* Dropdown with an icon in each option */
+.select{position:relative;-webkit-tap-highlight-color:transparent}
+.select-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line-control);border-radius:var(--radius-control);background:var(--page);color:var(--ink);font:400 16px/24px var(--font-sans);text-align:left;cursor:pointer;touch-action:manipulation}
+.select-btn>span{flex:1}.select svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.select i,.select img{width:24px;height:24px;flex:none}.select i{background:currentColor;-webkit-mask:var(--art) 0 0/100% 100%;mask:var(--art) 0 0/100% 100%}
+.select-list{position:absolute;z-index:4;top:calc(100% + 4px);left:0;right:0;margin:0;padding:4px;list-style:none;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--surface-raised);box-shadow:var(--shadow-floating)}
+.select-list[data-up=true]{top:auto;bottom:calc(100% + 4px)}.select-list ul{margin:0;padding:0;list-style:none}
+.select-list p{padding:12px 8px 4px;margin:0}.select-list [role=group]{border-top:1px solid var(--line-subtle);margin-top:4px}
+.select-list [role=option]{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:var(--radius-control);font-size:16px;line-height:24px;cursor:pointer}.select-list [role=option]>span{flex:1}.select-list [data-on]{background:var(--surface-active)}
 @media (prefers-reduced-motion:reduce){dialog,dialog::backdrop,.toast{transition:none!important;animation:none!important}}
 .detail{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px}
 .attr{display:grid;grid-template-columns:96px 1fr 28px;gap:12px;align-items:center;padding:6px 0}.attr>:last-child{text-align:right}

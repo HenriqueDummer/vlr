@@ -24,7 +24,7 @@ A free, non-profit browser game about competitive Valorant. You scout real pro p
 - **A spy sells tips.** How the opponent plays is hidden until you pay for it. The spy is never tied to a real org or person, and its picture uses the logos' halftone effect.
 - **Focused reports show the official Valorant role icons and VCT region logos** in halftone. Roles are white, or the rarity color when a card glows; regions keep their own colors. Flex and reports on anyone use our own icons.
 - **Opening a report is interactive.** You tear it open and turn each card by dragging or pressing, with halftone light effects that grow with rarity.
-- **The interface borrows from shadcn/ui**, copied by hand into the prototype: icon toggles, a drawer for player details on phones, a confirmation before selling a legendary, and toasts. Move to React, Tailwind and the real components when building the actual game. Cards, reports, veto and other game pieces stay custom.
+- **The interface borrows from shadcn/ui**, copied by hand into the prototype: a dropdown with icons for the scouting focus, a drawer for player details on phones, a confirmation before selling a legendary, and toasts. Move to React, Tailwind and the real components when building the actual game. Cards, reports, veto and other game pieces stay custom.
 - VLR.gg gave permission by email to use its data and player photos because the project is non-profit.
 
 ## Working defaults (Claude's proposals, open to change)
