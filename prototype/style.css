@@ -72,6 +72,32 @@ select,input{font:400 16px/24px var(--font-sans);color:var(--ink);background:var
 .stage{display:grid;justify-items:center;gap:20px;text-align:center}
 .stage .flip{width:min(260px,68vw)}
 .stage .flip .card{text-align:left}
+/* Opening a report: tear the strip, then turn each card. effects.js draws the light behind them. */
+.effects{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+.stage .flip,#cap{position:relative;z-index:21}
+#cap{min-height:60px;display:grid;align-content:center;gap:4px;transition:opacity .15s}.flip[data-building]~#cap,.flip[data-drag]~#cap{opacity:0}
+.won{font:600 20px/28px var(--font-sans);letter-spacing:-.4px;color:var(--tier)}.won[data-rarity=epic]{font-size:26px;line-height:32px}.won[data-rarity=legendary]{font:400 44px/44px var(--font-serif,Newsreader,Georgia,serif);letter-spacing:-1px}
+.seal{--cut:0;position:relative;margin-top:28px;width:min(260px,68vw);aspect-ratio:5/7;padding:0;border:0;background:none;color:var(--ink);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.seal-body,.seal-strip{position:absolute;left:0;right:0;border:1px solid var(--line);background:var(--surface);transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.seal-body{top:64px;bottom:0;display:grid;place-items:center;align-content:center;gap:20px;border-top:0;border-radius:0 0 var(--radius-panel) var(--radius-panel)}.seal-body svg{width:62%}
+.seal-strip{top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:1px dashed var(--line-control);border-radius:var(--radius-panel) var(--radius-panel) 0 0;transform-origin:100% 100%;transform:rotate(calc(var(--cut)*9deg)) translateY(calc(var(--cut)*-10px))}
+.seal-strip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+.seal-cut{position:absolute;top:62px;left:0;width:100%;height:4px;background:radial-gradient(circle,var(--leak) 1.4px,transparent 1.8px) 0 0/5px 4px;transform:scaleX(var(--cut));transform-origin:0 50%}
+.seal[data-drag]{cursor:grabbing}.seal[data-drag] .seal-strip{transition:none}
+.seal[data-torn] .seal-strip{transform:translate(60%,-90px) rotate(28deg);opacity:0}.seal[data-torn] .seal-cut{transform:none;transition:transform .2s}.seal[data-torn] .seal-body{transform:translateY(24px);opacity:0;transition-delay:.12s}
+.stage .flip{touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:deal .35s cubic-bezier(.2,.7,.2,1)}
+.stage .flip:not([data-open=true]){cursor:grab}.stage .flip[data-drag]{cursor:grabbing}.stage .flip[data-drag] .flip-in{transition:none}
+.back[data-glow]>*{animation:breathe 1.5s ease-in-out infinite}
+.flip[data-building=epic]{animation:shake .12s linear infinite}.flip[data-building=legendary]{animation:shake .09s linear infinite,swell 1.5s ease-in forwards}
+.flip[data-won=epic]{animation:slam .45s cubic-bezier(.2,.8,.2,1)}.flip[data-won=legendary]{animation:slam-big .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@keyframes deal{from{transform:translateY(28px);opacity:0}}
+@keyframes breathe{50%{opacity:.45}}
+@keyframes shake{25%{translate:2px -1px}75%{translate:-2px 1px}}
+@keyframes swell{to{scale:1.06}}
+@keyframes slam{0%{scale:1.08}}
+@keyframes slam-big{0%{scale:1.06}35%{scale:1.14}}
+@media (prefers-reduced-motion:reduce){.seal *,.stage .flip,.stage .flip *{animation:none!important}}
 .back .lit{stroke:var(--glow,var(--ink-muted))}.stage .back{border-color:var(--glow,var(--line))}
 .scout-art{display:block;width:120px;height:120px}.scout-art.role{background:var(--glow,var(--ink));-webkit-mask:var(--art) 0 0/100% 100%;mask:var(--art) 0 0/100% 100%}
 .tray{display:flex;gap:8px;justify-content:center}

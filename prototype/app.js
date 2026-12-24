@@ -187,10 +187,14 @@ const reportName = o => o.kind === 'starter' ? 'Your first five' : o.kind === 't
 function stage() {
   const o = report(), n = o.ids.length;
   if (o.i >= n) return decide(o);
-  const c = byId[o.ids[o.i]], big = TIERS.indexOf(c.rarity) > 1;
+  const c = byId[o.ids[o.i]], big = TIERS.indexOf(c.rarity) > 1, art = o.kind === 'starter' ? backArt('starter') : focusArt(o.focus), best = byId[o.ids[n - 1]].rarity;
+  // Sealed until you tear the strip. The light in the cut hints at the best card inside.
+  if (!o.torn && !o.i) return `<div class="stage"><h1 class="title">${esc(reportName(o))}</h1>
+    <button class="seal" id="seal" data-act="tear" data-k="seal" style="--leak:var(--${TIERS.indexOf(best) > 1 ? best : 'ink'})" aria-label="Open the report" type="button"><span class="seal-body">${art}<span class="mono muted">${n} players</span></span><span class="seal-cut"></span><span class="seal-strip"><span class="mono">Tear here</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
+    <p class="muted">Drag across the strip, or press it.</p><button class="btn" data-act="reveal-all" type="button">Reveal all</button></div>`;
   return `<div class="stage"><h1 style="font-size:24px;line-height:32px;letter-spacing:-.96px">${esc(reportName(o))}</h1><div class="tray" aria-hidden="true">${o.ids.map((id, k) => k < o.i ? `<span class="seen" data-rarity="${byId[id].rarity}">${byId[id].overall}${pips(byId[id].rarity)}</span>` : `<span class="${k === o.i ? 'on' : ''}">${k + 1}</span>`).join('')}</div>
-    <button class="flip" id="flip" data-act="flip" data-open="false" data-k="flip" aria-label="Reveal player ${o.i + 1} of ${n}" type="button"><span class="flip-in"><span class="back"${big ? ` style="--glow:var(--${c.rarity})"` : ''}>${o.kind === 'starter' ? backArt('starter') : focusArt(o.focus)}</span><span class="flip-front" aria-hidden="true">${card(c.id, '', 'span')}</span></span></button>
-    <p id="cap" class="muted" style="min-height:20px">Player ${o.i + 1} of ${n}. ${big ? 'This one glows.' : 'Press the card to reveal it.'}</p><button class="btn" data-act="reveal-all" type="button">Reveal all</button></div>`;
+    <button class="flip" id="flip" data-act="flip" data-open="false" data-k="flip" aria-label="Reveal player ${o.i + 1} of ${n}" type="button"><span class="flip-in"><span class="back"${big ? ` data-glow style="--glow:var(--${c.rarity})"` : ''}>${art}</span><span class="flip-front" aria-hidden="true">${card(c.id, '', 'span')}</span></span></button>
+    <div id="cap"><p class="muted">Player ${o.i + 1} of ${n}. ${big ? 'This one glows.' : 'Drag the card to turn it, or press it.'}</p></div><button class="btn" data-act="reveal-all" type="button">Reveal all</button></div>`;
 }
 function decide(o) {
   const five = under => `<div class="fives sum">${o.ids.map(id => `<div>${card(id, 'detail')}${under(id)}</div>`).join('')}</div>`, free = ROSTER - S.owned.length;
@@ -199,7 +203,44 @@ function decide(o) {
   return `${head('Sign one, or keep looking', `You have ${coins(S.coins)} and ${free ? `${free} free ${free === 1 ? 'spot' : 'spots'}` : 'no free spots'}. Under each player, you see what they’d change in your five.${S.short ? ` Shortlisting someone replaces ${esc(byId[S.short.id].name)}.` : ''}`)}${five(id => `<p class="under effect">${delta(byId[id], byId[id].role)}</p>${offer(id, 'btn', true)}`)}
     <div class="row" style="margin-top:24px"><button class="btn btn-lg" data-act="pass" type="button">Pass on all five</button><button class="btn btn-ghost btn-lg" data-go="squad" type="button">Check your squad first</button></div>`;
 }
-function reveal() { ui.msg = ''; save(); go('scouting', true); $('flip')?.focus({ preventScroll: true }); }
+function reveal() { ui.msg = ''; save(); go('scouting', true); ($('seal') || $('flip'))?.focus({ preventScroll: true }); }
+// Turn the card over. Epic and legendary cards build up first; pressing again skips the wait.
+const BUILD = { epic: 650, legendary: 1500 };
+let building = 0;
+function turnCard(b, way = 1) {
+  const o = report(), n = o.ids.length, c = byId[o.ids[o.i]], last = o.i === n - 1, wait = calm.matches || b.dataset.building ? 0 : BUILD[c.rarity];
+  clearTimeout(building);
+  if (wait) { b.dataset.building = c.rarity; EFFECTS.charge(b, c.rarity, wait); building = setTimeout(() => { if (b.isConnected) turnCard(b, way); }, wait); return; }
+  const t = `${c.name}, ${c.rarity} ${c.role}.`, next = last ? 'to see all five' : 'for the next one';
+  delete b.dataset.building; Object.assign(b.dataset, { open: 'true', quiet: '', won: c.rarity }); b.firstElementChild.style.transform = way < 0 ? 'rotateY(-180deg)' : '';
+  EFFECTS.burst(b, c.rarity);
+  b.setAttribute('aria-label', `${t} ${last ? 'See all five' : 'Next player'}`); say(t);
+  $('cap').innerHTML = `<p class="won" data-rarity="${c.rarity}">${cap1(c.rarity)}</p><p class="muted">${esc(c.name)}, ${c.role}. Press again ${next}.</p>`;
+}
+// Dragging: across the strip to tear the report open, or across a card to turn it.
+let drag = null, dragged = false;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest?.('#seal, #flip'); dragged = false;
+  if (b && e.button === 0 && !b.dataset.building && !b.dataset.torn && b.dataset.open !== 'true') drag = { b, x: e.clientX, w: b.offsetWidth, id: e.pointerId, n: 0 };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.b.isConnected) return drag = null;
+  const { b, w } = drag, dx = e.clientX - drag.x; if (!dragged && Math.abs(dx) < 6) return;
+  if (!dragged) { dragged = true; b.dataset.drag = ''; try { b.setPointerCapture(e.pointerId); } catch {} }
+  if (b.id === 'seal') { drag.n = Math.max(0, Math.min(1, dx / (w * .8))); b.style.setProperty('--cut', drag.n); }
+  else { drag.n = Math.max(-1, Math.min(1, dx / (w * 1.1))); b.firstElementChild.style.transform = `rotateY(${drag.n * 85}deg)`; EFFECTS.lean(b, byId[report().ids[report().i]].rarity, Math.abs(drag.n)); }
+});
+function drop(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { b, n } = drag, done = e.type === 'pointerup' && Math.abs(n) > .45; drag = null; if (!dragged || !b.isConnected) return;
+  delete b.dataset.drag;
+  if (b.id === 'seal') return done ? ACTS.tear(b) : b.style.setProperty('--cut', 0);
+  if (!done) { b.firstElementChild.style.transform = ''; EFFECTS.stop(); } else turnCard(b, n);
+}
+document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
+// The click that ends a drag is not a press.
+document.addEventListener('click', e => { if (dragged && e.detail && e.target.closest?.('#seal, #flip')) { e.stopImmediatePropagation(); e.preventDefault(); } dragged = false; }, true);
 
 // --- Match: veto, plans, rounds ---
 const likes = o => `They like ${PLANS[o.plans.attack].as} on attack and ${PLANS[o.plans.defense].as} on defense.`;
@@ -391,13 +432,16 @@ const ACTS = {
   'org-join'(b) { const tag = b.dataset.id; if (S.demo) S = midSeason(tag); else if (!joinOrg(S, tag)) return; ui.org = null; save(); say(`You represent ${orgOf(tag).name}.`); go('home'); app.focus({ preventScroll: true }); },
   'open-starter'() { if (!S.report) openStarter(S); reveal(); },
   scout() { if (scout(S, ui.focus)) { ui.focus = ''; reveal(); } },
+  tear(b) {
+    if (b.dataset.torn) return; const o = report(); b.dataset.torn = '';
+    setTimeout(() => { o.torn = true; if (!b.isConnected || report() !== o) return; save(); draw(); $('flip')?.focus({ preventScroll: true }); }, calm.matches ? 0 : 480);
+  },
   flip(b) {
     const o = report(), n = o.ids.length;
-    if (b.dataset.open === 'true') { o.i++; save(); draw(); if (o.i < n) $('flip').focus({ preventScroll: true }); else { app.focus({ preventScroll: true }); scrollTo({ top: 0 }); } return; }
-    const c = byId[o.ids[o.i]], last = o.i === n - 1, t = `${c.name}, ${c.rarity} ${c.role}.`; b.dataset.open = 'true'; b.dataset.quiet = '';
-    b.setAttribute('aria-label', `${t} ${last ? 'See all five' : 'Next player'}`); $('cap').textContent = `${t} Press again ${last ? 'to see all five' : 'for the next one'}.`; say(t);
+    if (b.dataset.open === 'true') { EFFECTS.stop(); o.i++; save(); draw(); if (o.i < n) $('flip').focus({ preventScroll: true }); else { app.focus({ preventScroll: true }); scrollTo({ top: 0 }); } return; }
+    turnCard(b);
   },
-  'reveal-all'() { const o = report(); o.i = o.ids.length; save(); draw(); app.focus({ preventScroll: true }); },
+  'reveal-all'() { clearTimeout(building); EFFECTS.stop(); const o = report(); o.i = o.ids.length; save(); draw(); app.focus({ preventScroll: true }); },
   sign(b) { const id = b.dataset.id; if (canSign(S, id)) { sign(S, id); signed(id); } else makeRoom(id); },
   'sell-sign'(b) { const { id, out } = b.dataset; if (sure(b) && sign(S, id, out)) signed(id, out); },
   shortlist(b) { const id = b.dataset.id; shortlist(S, id); ui.msg = `${byId[id].name} is on your shortlist.`; save(); say(ui.msg); if (sheet.open) { from = null; sheet.close(); } go('scouting', true); app.focus({ preventScroll: true }); },
@@ -410,7 +454,7 @@ const ACTS = {
   auto() { const b = bestFive(S.owned); ui.slot = null; ui.bad = !b; if (b) { S.squad = b; ui.msg = 'This is your strongest five under the cap.'; save(); } else ui.msg = 'Meet your first five before you pick a squad.'; say(ui.msg); draw(); },
   sample(b) { sample = b.dataset.id; draw(); },
   design(b) { design = b.dataset.id; try { localStorage.setItem(LOOK, design); } catch {} say(`Cards now use ${DESIGNS[design].name}.`); draw(); },
-  'test-report'() { const copy = { ...JSON.parse(JSON.stringify(S)), report: null, over: false, reports: 1 }; scout(copy); test = { ...copy.report, kind: 'test' }; go('scouting', true); $('flip')?.focus({ preventScroll: true }); },
+  'test-report'() { const copy = { ...JSON.parse(JSON.stringify(S)), report: null, over: false, reports: 1 }; scout(copy); test = { ...copy.report, kind: 'test' }; reveal(); },
   detail(b) { detail(b.dataset.id); },
   close() { sheet.close(); },
   add(b) { const c = byId[b.dataset.id]; put(c.id, c.role); sheet.close(); go('squad'); },
