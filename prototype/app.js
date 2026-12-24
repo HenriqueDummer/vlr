@@ -334,7 +334,7 @@ function tick() {
       beginRound(m);
     }
     showRound(); tick();
-  }, !now ? 500 : !now.ended ? 1200 : now.clutch ? 3500 : now.story.big ? 2800 : 1500);
+  }, !now ? 500 : !now.ended ? 1200 : (now.clutch ? [5000, 3500] : now.story.big ? [4500, 2800] : [3000, 1500])[S.quick ? 1 : 0]);
 }
 // Put the round on screen: its headline, or the clutch that needs your call.
 function showRound() {
@@ -372,7 +372,7 @@ const roundNo = m => { const g = m.maps[m.cur]; return g.us + g.them + 1; };
 function liveView() {
   const m = match, g = m.maps[m.cur], half = m.state === 'half', now = half ? null : m.now, side = now ? now.side : sideNow(g), log = now?.ended ? [...g.log, [now.won, side]] : g.log, us = log.filter(([w]) => w).length, groups = [log.slice(0, 12), log.slice(12, 24), log.slice(24)];
   return `<div class="live${half ? '' : ' playing'}">${seriesHead(m)}<div class="on-map">${art(g.map)}<div id="live-score"><p class="mono">Map ${m.cur + 1}, ${g.map}</p><h1 class="score-n"><span class="sr">Score on ${g.map}: </span>${us} : ${log.length - us}</h1><p class="mono">${half ? 'Halftime' : `On ${side}, ${PLANS[m.plans[side]].as}`}</p></div></div>
-    ${half ? '' : `${roundView(m)}<div class="controls">${waiting(m) ? '<p class="muted">The match waits for your call.</p>' : `<button class="btn" data-act="pause" data-k="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ui.paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>${ui.paused ? 'Resume' : 'Pause'}</button>`}<button class="btn btn-ghost" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to map end'}</button></div>`}
+    ${half ? '' : `${roundView(m)}<div class="controls">${waiting(m) ? '<p class="muted">The match waits for your call.</p>' : `<button class="btn" data-act="pause" data-k="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ui.paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>${ui.paused ? 'Resume' : 'Pause'}</button><button class="btn" data-act="quick" data-k="quick" aria-pressed="${!!S.quick}" type="button">Faster</button>`}<button class="btn btn-ghost" data-act="skip-match" data-k="skip-match" type="button">${g.log.length < 12 ? 'Skip to halftime' : 'Skip to map end'}</button></div>`}
     <div id="live-dots"><div class="halves" role="img" aria-label="Rounds so far: ${log.map(([w]) => w ? 'won' : 'lost').join(', ') || 'none'}">${groups.map((r, i) => i && !r.length && (i === 2 || log.length < 12) ? '' : `<p><span class="mono muted">${i === 2 ? 'Overtime' : cap1(i ? flipSide(g.side) : g.side)}</span><span class="rounds">${r.map(([w]) => `<i class="${w ? 'w' : ''}"></i>`).join('')}</span></p>`).join('')}</div></div><p class="mono muted" style="margin-top:8px">Filled dots are rounds you won.${half ? '' : ' If you skip, your players make their own calls in a clutch.'}</p>
     ${half ? `<section class="half"><h2 class="title" tabindex="-1">${g.lead > 0 ? 'You have the momentum' : g.lead < 0 ? 'They have the momentum' : g.us === g.them ? 'All square' : 'Still close'}</h2><p class="muted">${g.lead ? `A lead of ${Math.abs(g.us - g.them)} makes the second half easier for ${g.lead > 0 ? 'you' : 'them'}. ` : ''}You move to ${side}.</p>${spy()}${planPicker(side)}<button class="btn btn-primary btn-lg" style="margin-top:16px" data-act="second" data-k="second" type="button">Play second half</button></section>` : ''}
     <ol class="feed" id="live-log" aria-label="Rounds played, latest first">${[...(g.story || [])].reverse().map(t => `<li class="${t.big ? 'big' : ''}"><time>${t.us} : ${t.them}</time><p>${line(t)}</p></li>`).join('')}</ol></div>`;
@@ -561,6 +561,7 @@ const ACTS = {
   'play-map'() { const m = match, no = ['attack', 'defense'].filter(s => !m.plans[s]); if (no.length) { ui.msg = `Choose a plan for ${no.join(' and ')} first.`; say(ui.msg); return draw(); } const g = m.maps[m.cur]; m.state = 'live'; ui.paused = false; settle(); tick(); },
   second() { const g = match.maps[match.cur], side = sideNow(g); match.state = 'live'; ui.paused = false; save(); draw(); tick(); },
   call(b) { if (!callClutch(match, b.dataset.id)) return; ui.paused = false; save(); draw(); $('clutch-title')?.focus({ preventScroll: true }); tick(); },
+  quick() { S.quick = !S.quick; save(); draw(); tick(); },
   pause() { ui.paused = !ui.paused; draw(); tick(); },
   'skip-match'() { clearTimeout(timer); EFFECTS.stop(); ui.paused = false; const cur = match.cur; while (match.state === 'live') round(); if (match.state === 'half') { save(); draw(); document.querySelector('.half h2').focus({ preventScroll: true }); } else settle(); tick(); },
   leave(b) { match = null; go(b.dataset.to); },

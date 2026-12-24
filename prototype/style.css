@@ -307,7 +307,7 @@ button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{b
 @keyframes headline{from{transform:translateY(8px);opacity:0}}
 #live-round .card{position:relative;z-index:21}
 .feed .muted{color:var(--ink-muted)}.feed li b{font-weight:400}.feed .big b{font-weight:600}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.controls .btn{min-height:44px;white-space:nowrap}.controls svg{width:14px;height:14px;fill:currentColor}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.controls .btn{min-height:44px;white-space:nowrap}.controls .btn-ghost{margin-left:auto}.controls [aria-pressed=true]{border-color:var(--ink);background:var(--surface-raised)}.controls svg{width:14px;height:14px;fill:currentColor}
 .clutch{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 24px;margin-top:16px;padding:20px;align-items:center;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--surface);scroll-margin:72px 0 80px}
 .clutch[data-over]{position:relative;z-index:21}.clutch h2{margin:4px 0 12px;outline:0}.calls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.calls .choice{padding:12px}
 @media (prefers-reduced-motion:reduce){.call-out>div:last-child{animation:none}}
