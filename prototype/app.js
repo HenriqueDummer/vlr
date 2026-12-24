@@ -352,7 +352,7 @@ function patchLive() {
   const t = document.createElement('template'); t.innerHTML = liveView();
   for (const id of ['live-score', 'live-round', 'live-dots', 'live-log']) { const a = $(id), b = t.content.getElementById(id); if (a && b) a.replaceWith(b); }
 }
-const tellLine = c => `${c.against === 1 ? 'Your opponent is' : 'They’re'} ${tellOf(c).now}.`;
+const tellLine = c => { const [a, b] = c.reads.map(r => tellOf(c, r).now); return `${c.against === 1 ? 'Your opponent is' : 'They’re'} ${c.leans ? `probably ${a}, but could be ${b}` : `either ${a} or ${b}`}.`; };
 const line = t => `<b>${esc(t.title)}${t.note ? '.' : ''}</b>${t.note ? ` <span class="muted">${esc(t.note)}</span>` : ''}`;
 // Your best rounds, shown after a map and after the match.
 const moments = (list, title, withMap) => { const top = highlights(list); return top.length ? `<section class="sec"><h2 class="section">${title}</h2><ol class="list" style="margin-top:8px">${top.map(t => `<li><span>${line(t)}</span><span class="mono muted" style="flex:none;line-height:20px;white-space:nowrap">${withMap ? `${t.map} ` : ''}${t.us} : ${t.them}</span></li>`).join('')}</ol></section>` : ''; };
@@ -627,7 +627,7 @@ sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); 
 }
 sheet.addEventListener('close', () => { if (from?.isConnected) from.focus({ preventScroll: true }); });
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== view && SCREENS[v]) go(v); });
-const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto && S.live.t ? S.live : null; if (match?.now && !match.now.site) match.now = null; go(location.hash.slice(1) || 'home'); };
+const boot = d => { S = valid(d?.S) || load() || demo(); match = S.live?.veto && S.live.t ? S.live : null; if (match?.now && (!match.now.site || waiting(match) && !match.now.clutch.reads)) match.now = null; go(location.hash.slice(1) || 'home'); };
 // Saving files only works inside Claude; the button appears once it is ready.
 window.claude?.use?.('downloads').then(d => { saver = d; if (d && view === 'recap') draw(); }).catch(() => {});
 const hot = window.claude?.hot;

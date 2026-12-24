@@ -274,7 +274,7 @@ const CLOSE = { spike: [['The spike goes off on {A}', 'You hold {A} until it blo
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five'];
 function clutchNote(m, won) {
   const c = m.now.clutch, right = CALLS[c.call].beats === c.tell, was = tellOf(c).was;
-  return c.auto ? '' : won ? right ? `Right call: they ${was}.` : `They ${was}, and it worked anyway.` : right ? 'It was the right call, but the fight went their way.' : `They ${was}, so “${Object.values(CALLS).find(x => x.beats === c.tell).name.toLowerCase()}” was the answer.`;
+  return c.auto ? '' : won ? right ? `They ${was}, so it was the right call.` : `They ${was}, and it worked anyway.` : right ? `They ${was}. Right call, but the fight went their way.` : `They ${was}, so “${Object.values(CALLS).find(x => x.beats === c.tell).name.toLowerCase()}” was the answer.`;
 }
 // big headlines stay on screen longer. weight ranks your best moments after the map.
 function tellRound(m) {
@@ -302,7 +302,7 @@ function tellRound(m) {
 }
 // The best of what your side did, in the order it happened.
 const highlights = (stories, n = 3) => stories.map((s, i) => [s, i]).filter(([s]) => s.weight).sort((a, b) => b[0].weight - a[0].weight).slice(0, n).sort((a, b) => a[1] - b[1]).map(([s]) => s);
-// Clutch: your last player against one, two or three. You see what they're doing and make the call.
+// Clutch: your last player against one, two or three. You get an uncertain read on what they're doing and make the call.
 // Each call uses one of the player's stats and answers one of the things they can do.
 const CALLS = {
   duel: { name: 'Take the duel', stat: 'firepower', beats: 'split' },
@@ -314,9 +314,11 @@ const TELLS = { split: { now: 'splitting up', was: 'split up', when: 'split up' 
 const SOLO = { ...TELLS, split: { now: 'reloading', was: 'were reloading', when: 'reload' } };
 const tellOf = (c, tell = c.tell) => (c.against === 1 ? SOLO : TELLS)[tell];
 const LAST = [0, .52, .38, .22];   // the starting odds against one, two and three
+// Half of the reads lean one way, and are right 7 times in 10. The rest are a coin flip between two things.
+function read() { const [a, b] = mixed(Object.keys(TELLS)), leans = Math.random() < .5; return { reads: [a, b], leans, tell: Math.random() < (leans ? .7 : .5) ? a : b }; }
 function clutchChance(m, call) {
   const { hero, tell } = m.now.clutch, c = CALLS[call];
-  return Math.max(.05, Math.min(.9, LAST[m.now.them.length] + (m.now.f.p - .5) * .6 + (byId[m.five[hero]].attributes[c.stat] - 75) * .006 + (c.beats === tell ? .13 : -.04)));
+  return Math.max(.05, Math.min(.9, LAST[m.now.them.length] + (m.now.f.p - .5) * .6 + (byId[m.five[hero]].attributes[c.stat] - 75) * .006 + (c.beats === tell ? .18 : -.05)));
 }
 // At most one a half, in close games, and always on a tight match point.
 function clutchTime(g) {
@@ -330,7 +332,7 @@ function beginRound(m) {
   if (!clutchTime(g)) return playOut(m, Math.random() < f.p);
   const hero = weighed([0, 1, 2, 3, 4], i => aim(m, true, i, 'clutch')), against = weighed([1, 2, 3], n => [0, 45, 42, 13][n]);
   mixed([...Array(4).fill(false), ...Array(5 - against).fill(true)]).forEach(us => kill(m, us, hero));
-  m.now.clutch = { hero, against, tell: pick(Object.keys(TELLS)) };
+  m.now.clutch = { hero, against, ...read() };
 }
 const waiting = m => !!m.now?.clutch && !m.now.clutch.call;
 function callClutch(m, call, auto) { if (!waiting(m) || !CALLS[call]) return false; const p = clutchChance(m, call); Object.assign(m.now.clutch, { call, auto }); playOut(m, Math.random() < p); return true; }
