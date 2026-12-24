@@ -224,7 +224,8 @@ img.emblem{object-fit:contain}
 button.map-tile{cursor:pointer;touch-action:manipulation}button.map-tile:hover{background:var(--surface-raised)}.map-tile[aria-pressed=true]{border-color:var(--ink);background:var(--surface-raised)}
 .map-body{display:grid;gap:4px;padding:12px 14px 14px;align-content:start}.map-body b{font:600 16px/24px var(--font-sans);letter-spacing:-.32px}.map-body .label{color:var(--ink)}
 .keys{font-size:12px;line-height:16px}.keys:nth-last-child(2){margin-top:6px}
-[data-state=ban]{border-style:dashed}[data-state=ban] .art{filter:brightness(.35)}[data-state=ban] b{color:var(--ink-muted);text-decoration:line-through}[data-state=ban] .label{color:var(--ink-muted)}
+[data-state=ban]{border-style:dashed}[data-state=ban] .art{filter:brightness(.35)}[data-state=ban] b{color:var(--ink-muted);text-decoration:line-through}[data-state=ban] .map-body{flex:1;grid-template-rows:auto 1fr}
+.banned{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:end;font:500 14px/20px var(--font-sans)}.banned .mark{width:40px;height:40px}
 [data-state=pick],[data-state=left]{border-color:var(--ink-muted)}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 24px;padding:0}
 .steps li{display:grid;justify-items:center;gap:6px;padding-top:10px;border-top:2px solid var(--line);font:400 12px/16px var(--font-mono);color:var(--ink-muted)}.steps .mark{width:24px;height:24px}
